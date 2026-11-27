@@ -52,7 +52,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand-title {
@@ -66,30 +66,120 @@
     .brand-title span { color: var(--accent); }
     .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    .menu-wrapper {
+      position: relative;
+      flex-shrink: 0;
     }
 
-    .icon-btn {
+    .hamburger-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 10px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hamburger-btn.open {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hamburger-btn.auth-active::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 224px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 60;
+    }
+
+    .dropdown-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 11px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease;
     }
 
-    .icon-btn.auth-active {
-      border-color: var(--green);
+    .dropdown-item:hover {
+      background: var(--card-elevated);
+    }
+
+    .dropdown-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dropdown-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .dropdown-badge.active {
       background: rgba(34, 197, 94, 0.16);
+      color: var(--green);
+      border-color: var(--green);
     }
-
-    .icon-btn:active { transform: scale(0.96); }
 
     .day-tabs {
       display: flex;
@@ -390,12 +480,12 @@
 
     .set-row {
       display: grid;
-      grid-template-columns: 64px 1fr 56px;
+      grid-template-columns: 62px 1fr 44px 36px;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--card-elevated);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 12px;
     }
 
@@ -404,44 +494,44 @@
       border-color: var(--green);
     }
 
-    .set-title { font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+    .set-title { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
     .set-row.done .set-title { color: var(--green); }
 
     .reps-control {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .rep-btn {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .rep-val {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--text);
-      min-width: 62px;
+      min-width: 56px;
       text-align: center;
     }
 
     .check-btn {
-      width: 48px;
-      height: 44px;
+      width: 42px;
+      height: 40px;
       border-radius: 10px;
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       cursor: pointer;
       justify-self: end;
@@ -451,6 +541,53 @@
       background: var(--green);
       border-color: var(--green);
       color: var(--on-green);
+    }
+
+    .remove-set-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+
+    .remove-set-btn:hover:not(:disabled) {
+      border-color: #ef4444;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .remove-set-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .add-set-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px dashed var(--border);
+      background: var(--card-elevated);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .add-set-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .add-ex-btn {
@@ -906,11 +1043,49 @@
         <div class="brand-title">GYM <span>TRACKER</span> PRO</div>
         <div class="brand-sub">7 Days Program • Flexible Split</div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="accountBtn" onclick="openAccountModal()">🔐 Akun</button>
-        <button class="icon-btn" onclick="openThemeModal()">🎨 Tema</button>
-        <button class="icon-btn" onclick="openHistoryModal()">📜 Riwayat</button>
-        <button class="icon-btn" onclick="openBackupModal()">💾 Backup</button>
+      <div class="menu-wrapper" id="headerMenuWrapper">
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburgerBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          onclick="toggleHeaderMenu(event)"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="dropdown-menu" id="headerDropdownMenu" role="menu">
+          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openAccountModal)">
+            <span class="dropdown-item-left">
+              <span>🔐</span>
+              <span>Akun</span>
+            </span>
+            <span class="dropdown-badge" id="accountMenuBadge">Off</span>
+          </button>
+          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openThemeModal)">
+            <span class="dropdown-item-left">
+              <span>🎨</span>
+              <span>Tema</span>
+            </span>
+          </button>
+          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openHistoryModal)">
+            <span class="dropdown-item-left">
+              <span>📜</span>
+              <span>Riwayat</span>
+            </span>
+          </button>
+          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openBackupModal)">
+            <span class="dropdown-item-left">
+              <span>💾</span>
+              <span>Backup</span>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
     <div class="day-tabs" id="dayTabs"></div>
@@ -1208,15 +1383,50 @@
       }
     }
 
+    function setHeaderMenuOpen(open) {
+      const btn = document.getElementById("hamburgerBtn");
+      const menu = document.getElementById("headerDropdownMenu");
+      btn.classList.toggle("open", open);
+      menu.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    window.toggleHeaderMenu = function (event) {
+      event.stopPropagation();
+      const menu = document.getElementById("headerDropdownMenu");
+      setHeaderMenuOpen(!menu.classList.contains("open"));
+    };
+
+    window.selectMenuAction = function (fn) {
+      setHeaderMenuOpen(false);
+      if (typeof fn === "function") fn();
+    };
+
+    document.addEventListener("click", (event) => {
+      const wrapper = document.getElementById("headerMenuWrapper");
+      if (wrapper && !wrapper.contains(event.target)) {
+        setHeaderMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setHeaderMenuOpen(false);
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
     function updateAccountUI() {
-      const btn = document.getElementById("accountBtn");
+      const btn = document.getElementById("hamburgerBtn");
+      const badge = document.getElementById("accountMenuBadge");
       const statusBox = document.getElementById("accountStatusBox");
       const loggedOutView = document.getElementById("loggedOutView");
       const loggedInView = document.getElementById("loggedInView");
 
       if (!isFirebaseConfigured) {
-        btn.textContent = "🔐 Akun";
         btn.classList.remove("auth-active");
+        badge.textContent = "Lokal";
+        badge.classList.remove("active");
         statusBox.textContent = "Status: FIREBASE_CONFIG belum diisi di kode (masih mode lokal)";
         loggedOutView.style.display = "block";
         loggedInView.style.display = "none";
@@ -1225,14 +1435,16 @@
 
       if (currentUser) {
         const label = currentUser.email || "Akun Aktif";
-        btn.textContent = "✅ Akun";
         btn.classList.add("auth-active");
+        badge.textContent = "Aktif";
+        badge.classList.add("active");
         statusBox.textContent = `Login sebagai: ${label} • Cloud sync aktif`;
         loggedOutView.style.display = "none";
         loggedInView.style.display = "block";
       } else {
-        btn.textContent = "🔐 Akun";
         btn.classList.remove("auth-active");
+        badge.textContent = "Masuk";
+        badge.classList.remove("active");
         statusBox.textContent = "Status: Belum login (data tersimpan di HP ini saja)";
         loggedOutView.style.display = "block";
         loggedInView.style.display = "none";
@@ -1868,13 +2080,54 @@
     };
 
     function initSessionForExercise(ex) {
-      if (!appState.sessionLogs[ex.id]) {
-        appState.sessionLogs[ex.id] = Array.from({ length: ex.sets }, () => ({
+      if (!Array.isArray(appState.sessionLogs[ex.id]) || appState.sessionLogs[ex.id].length === 0) {
+        appState.sessionLogs[ex.id] = Array.from({ length: Math.max(1, ex.sets || 1) }, () => ({
           reps: ex.maxReps,
           done: false
         }));
       }
+      ex.sets = appState.sessionLogs[ex.id].length;
     }
+
+    window.addSetToExercise = function (dayNum, exId) {
+      const dayObj = appState.program.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      const ex = dayObj.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      initSessionForExercise(ex);
+      if (appState.sessionLogs[exId].length >= 20) {
+        alert("Maksimal 20 set per gerakan.");
+        return;
+      }
+
+      const lastSet = appState.sessionLogs[exId][appState.sessionLogs[exId].length - 1];
+      const nextReps = lastSet ? lastSet.reps : ex.maxReps;
+      appState.sessionLogs[exId].push({ reps: nextReps, done: false });
+      ex.sets = appState.sessionLogs[exId].length;
+
+      saveState(true);
+      renderMain();
+    };
+
+    window.removeSetFromExercise = function (dayNum, exId, setIdx) {
+      const dayObj = appState.program.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      const ex = dayObj.exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      initSessionForExercise(ex);
+      if (appState.sessionLogs[exId].length <= 1) {
+        alert("Minimal harus ada 1 set tersisa.");
+        return;
+      }
+
+      appState.sessionLogs[exId].splice(setIdx, 1);
+      ex.sets = appState.sessionLogs[exId].length;
+
+      saveState(true);
+      renderMain();
+    };
 
     function renderDayTabs() {
       const tabsEl = document.getElementById("dayTabs");
@@ -2063,9 +2316,21 @@
                   <button class="check-btn" onclick="toggleSetDone('${ex.id}', ${sIdx})">
                     ${s.done ? '✓' : '○'}
                   </button>
+                  <button
+                    type="button"
+                    class="remove-set-btn"
+                    onclick="removeSetFromExercise(${dayData.day}, '${ex.id}', ${sIdx})"
+                    title="Hapus Set ${sIdx + 1}"
+                    aria-label="Hapus Set ${sIdx + 1}"
+                    ${sets.length <= 1 ? 'disabled' : ''}
+                  >×</button>
                 </div>
               `).join("")}
             </div>
+
+            <button type="button" class="add-set-btn" onclick="addSetToExercise(${dayData.day}, '${ex.id}')">
+              + Tambah Set
+            </button>
           </div>
         `;
       });
