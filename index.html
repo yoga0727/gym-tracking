@@ -611,7 +611,77 @@
       margin-bottom: 14px;
     }
 
-    .special-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--text); }
+    .special-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .special-card h3 { font-size: 1.15rem; margin-bottom: 0; color: var(--text); }
+
+    .cardio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .cardio-row.done {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: var(--green);
+    }
+
+    .cardio-label {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cardio-label input {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cardio-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-icon-btn.danger:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
 
     .habit-item {
       display: flex;
@@ -629,6 +699,54 @@
     }
 
     .habit-item input { width: 22px; height: 22px; accent-color: var(--accent); }
+
+    .rec-box {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rec-box-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .rec-box-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .rec-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .rec-chip-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .rec-chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
 
     .finish-btn {
       width: 100%;
@@ -1198,6 +1316,27 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="cardioModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="cardioModalTitle">🏃 Atur Cardio Sesi Ini</h3>
+        <button class="close-modal" onclick="closeModal('cardioModal')">✕</button>
+      </div>
+
+      <div class="rec-box">
+        <div class="rec-box-title" id="cardioRecTitle">💡 Rekomendasi Terbaik Setelah Gym (Bulking)</div>
+        <div class="rec-box-desc" id="cardioRecDesc"></div>
+        <div class="rec-chips" id="cardioRecChips"></div>
+      </div>
+
+      <label style="font-size: 0.88rem; font-weight: 800;">Tulis / Edit Bebas Cardio Kamu:</label>
+      <input type="text" id="cardioCustomInput" class="custom-input" placeholder="Contoh: Treadmill Incline 8 • 15 Menit" />
+      <button class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 4px;" onclick="saveCardioItem()">
+        ✅ Simpan Cardio
+      </button>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="themeModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -1541,6 +1680,7 @@
           const cloudState = JSON.parse(snap.data().payloadJson);
           if (cloudState && cloudState.program) {
             appState = cloudState;
+            normalizeProgramCardio(appState.program);
             if (!appState.theme || !appState.theme.accentRgb) appState.theme = cloneTheme(PRESET_CONFIGS.black);
             labDraft = cloneTheme(appState.theme);
             currentDay = appState.selectedDay || 1;
@@ -1685,10 +1825,24 @@
       }
     };
 
+    function normalizeProgramCardio(programList) {
+      if (!Array.isArray(programList)) return;
+      programList.forEach(d => {
+        if (d.type !== "workout") return;
+        if (!Array.isArray(d.cardios)) {
+          d.cardios = d.treadmill
+            ? [{ id: `c_${d.day}_1`, text: d.treadmill, done: false }]
+            : [];
+        }
+        delete d.treadmill;
+      });
+    }
+
     let appState = loadState();
     let currentDay = appState.selectedDay || 1;
     let swapTarget = null;
     let swapMode = "today";
+    let cardioModalTarget = null;
     let rgbLabTarget = "accent";
     let labDraft = cloneTheme(appState.theme);
 
@@ -1727,14 +1881,17 @@
           if (!parsed.theme || !parsed.theme.accentRgb) {
             parsed.theme = cloneTheme(PRESET_CONFIGS.black);
           }
+          normalizeProgramCardio(parsed.program);
           return parsed;
         } catch (e) {}
       }
+      const initialProg = JSON.parse(JSON.stringify(DEFAULT_PROGRAM));
+      normalizeProgramCardio(initialProg);
       return {
         selectedDay: 1,
         restDuration: 180,
         theme: cloneTheme(PRESET_CONFIGS.black),
-        program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
+        program: initialProg,
         sessionLogs: {},
         tempOverrides: {},
         overloadFlags: {},
@@ -2129,6 +2286,109 @@
       renderMain();
     };
 
+    function getCardioRecommendation(dayNum) {
+      const isLegDay = dayNum === 3 || dayNum === 6;
+      if (isLegDay) {
+        return {
+          title: "💡 Rekomendasi Setelah Leg Day (Recovery & Fat Control)",
+          desc: "Setelah latihan kaki berat, pilih jalan kaki santai datar atau sepeda statis ringan 10–15 menit. Hindari incline tinggi/lari biar otot kaki cepat pulih dan nggak overtraining.",
+          options: [
+            "Jalan Kaki Santai (Treadmill Datar Speed 4.5–5): 15 Menit",
+            "Sepeda Statis Santai (Resistance Rendah): 15 Menit",
+            "Jalan Kaki Outdoor Santai (Cooling Down): 15–20 Menit"
+          ]
+        };
+      }
+      return {
+        title: "💡 Rekomendasi Terbaik Setelah Upper/Push/Pull (Bulking)",
+        desc: "Untuk bulking tapi perut tetap terjaga, Incline Walk (jalan menanjak santai) jauh lebih bagus daripada lari: membakar lemak stabil tanpa menguras tenaga & otot yang baru dilatih.",
+        options: [
+          "Treadmill Incline Walk (Incline 6–10 • Speed 4.5–5.5): 15–20 Menit",
+          "Jalan Kaki Santai (Treadmill Datar / Outdoor): 20 Menit",
+          "Sepeda Statis Zone 2 (Santai Konstan): 15 Menit"
+        ]
+      };
+    }
+
+    window.openCardioModal = function (dayNum, cardioId = null) {
+      const dayObj = appState.program.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      if (!Array.isArray(dayObj.cardios)) dayObj.cardios = [];
+
+      cardioModalTarget = { dayNum, cardioId };
+      const existing = cardioId ? dayObj.cardios.find(c => c.id === cardioId) : null;
+
+      document.getElementById("cardioModalTitle").textContent = existing
+        ? "✏️ Edit Cardio Sesi Ini"
+        : "➕ Tambah Cardio & Rekomendasi";
+      document.getElementById("cardioCustomInput").value = existing ? existing.text : "";
+
+      const rec = getCardioRecommendation(dayNum);
+      document.getElementById("cardioRecTitle").textContent = rec.title;
+      document.getElementById("cardioRecDesc").textContent = rec.desc;
+      document.getElementById("cardioRecChips").innerHTML = rec.options.map(opt => `
+        <button type="button" class="rec-chip-btn" onclick="pickCardioRecommendation('${opt.replace(/'/g, "\\'")}')">
+          ✨ Pakai: ${opt}
+        </button>
+      `).join("");
+
+      document.getElementById("cardioModal").classList.add("open");
+      setTimeout(() => document.getElementById("cardioCustomInput").focus(), 60);
+    };
+
+    window.pickCardioRecommendation = function (text) {
+      document.getElementById("cardioCustomInput").value = text;
+    };
+
+    window.saveCardioItem = function () {
+      if (!cardioModalTarget) return;
+      const val = document.getElementById("cardioCustomInput").value.trim();
+      if (!val) {
+        alert("Isi dulu nama/durasi cardio-nya atau pilih salah satu rekomendasi di atas.");
+        return;
+      }
+
+      const dayObj = appState.program.find(d => d.day === cardioModalTarget.dayNum);
+      if (!dayObj) return;
+      if (!Array.isArray(dayObj.cardios)) dayObj.cardios = [];
+
+      if (cardioModalTarget.cardioId) {
+        const item = dayObj.cardios.find(c => c.id === cardioModalTarget.cardioId);
+        if (item) item.text = val;
+      } else {
+        dayObj.cardios.push({
+          id: `c_${dayObj.day}_${Date.now()}`,
+          text: val,
+          done: false
+        });
+      }
+
+      saveState(true);
+      closeModal("cardioModal");
+      renderMain();
+    };
+
+    window.toggleCardioDone = function (dayNum, cardioId, checked) {
+      const dayObj = appState.program.find(d => d.day === dayNum);
+      if (!dayObj || !Array.isArray(dayObj.cardios)) return;
+      const item = dayObj.cardios.find(c => c.id === cardioId);
+      if (!item) return;
+      item.done = !!checked;
+      saveState(false);
+      renderMain();
+    };
+
+    window.deleteCardioItem = function (dayNum, cardioId) {
+      const dayObj = appState.program.find(d => d.day === dayNum);
+      if (!dayObj || !Array.isArray(dayObj.cardios)) return;
+      const item = dayObj.cardios.find(c => c.id === cardioId);
+      if (!item) return;
+      if (!confirm(`Hapus cardio "${item.text}" dari Day ${dayNum}?`)) return;
+      dayObj.cardios = dayObj.cardios.filter(c => c.id !== cardioId);
+      saveState(true);
+      renderMain();
+    };
+
     function renderDayTabs() {
       const tabsEl = document.getElementById("dayTabs");
       tabsEl.innerHTML = appState.program.map(d => `
@@ -2219,6 +2479,8 @@
         `;
         return;
       }
+
+      if (!Array.isArray(dayData.cardios)) dayData.cardios = [];
 
       let totalSets = 0;
       let doneSets = 0;
@@ -2341,18 +2603,32 @@
         </button>
       `;
 
-      if (dayData.treadmill) {
-        const tmDone = !!appState.dailyHabits[`tm_${dayData.day}`];
-        html += `
-          <div class="special-card">
+      html += `
+        <div class="special-card">
+          <div class="special-card-head">
             <h3>🏃 Cardio Sesi Ini</h3>
-            <label class="habit-item">
-              <input type="checkbox" ${tmDone ? 'checked' : ''} onchange="toggleHabit('tm_${dayData.day}', 'done', this.checked)">
-              <span>${dayData.treadmill}</span>
-            </label>
+            <button type="button" class="edit-title-btn" onclick="openCardioModal(${dayData.day})">💡 Rekomendasi & Tambah</button>
           </div>
-        `;
-      }
+          ${dayData.cardios.length
+            ? dayData.cardios.map(c => `
+                <div class="cardio-row ${c.done ? 'done' : ''}">
+                  <label class="cardio-label">
+                    <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCardioDone(${dayData.day}, '${c.id}', this.checked)">
+                    <span>${c.text}</span>
+                  </label>
+                  <div class="cardio-actions">
+                    <button type="button" class="mini-icon-btn" onclick="openCardioModal(${dayData.day}, '${c.id}')" title="Edit Cardio">✏️</button>
+                    <button type="button" class="mini-icon-btn danger" onclick="deleteCardioItem(${dayData.day}, '${c.id}')" title="Hapus Cardio">🗑️</button>
+                  </div>
+                </div>
+              `).join("")
+            : `<p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">Belum ada cardio di jadwal hari ini. Tap <strong>💡 Rekomendasi & Tambah</strong> untuk memilih treadmill / jalan kaki.</p>`
+          }
+          <button type="button" class="add-set-btn" onclick="openCardioModal(${dayData.day})">
+            + Tambah / Lihat Rekomendasi Cardio
+          </button>
+        </div>
+      `;
 
       html += `
         <button class="finish-btn" onclick="finishWorkout(${dayData.day})">
@@ -2396,11 +2672,8 @@
     };
 
     window.toggleHabit = function (key, subKey, val) {
-      if (key.startsWith("tm_")) appState.dailyHabits[key] = val;
-      else {
-        if (!appState.dailyHabits[key]) appState.dailyHabits[key] = {};
-        appState.dailyHabits[key][subKey] = val;
-      }
+      if (!appState.dailyHabits[key]) appState.dailyHabits[key] = {};
+      appState.dailyHabits[key][subKey] = val;
       saveState(false);
     };
 
@@ -2443,7 +2716,15 @@
         delete appState.tempOverrides[ex.id];
       });
 
-      appState.dailyHabits[`tm_${dayNum}`] = false;
+      if (Array.isArray(dayObj.cardios)) {
+        dayObj.cardios.forEach(c => {
+          if (c.done) {
+            summaryLines.push(`🏃 Cardio: ${c.text}`);
+            c.done = false;
+          }
+        });
+      }
+
       const headingLabel = dayObj.title ? `${dayObj.title} (Pertemuan ke-${appState.daySessionCounts[dayKey]})` : `Day ${dayNum} (Pertemuan ke-${appState.daySessionCounts[dayKey]})`;
       appState.history.unshift({
         date: new Date().toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
@@ -2586,7 +2867,8 @@
         }
         return {
           ...d,
-          exercises: []
+          exercises: [],
+          cardios: []
         };
       });
 
@@ -2620,6 +2902,7 @@
         const parsed = JSON.parse(raw);
         if (!parsed.program) throw new Error("Format tidak valid");
         appState = parsed;
+        normalizeProgramCardio(appState.program);
         if (!appState.theme || !appState.theme.accentRgb) appState.theme = cloneTheme(PRESET_CONFIGS.black);
         labDraft = cloneTheme(appState.theme);
         currentDay = appState.selectedDay || 1;
