@@ -1084,12 +1084,15 @@
         <button class="close-modal" onclick="closeModal('backupModal')">✕</button>
       </div>
       <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
-        Data otomatis tersimpan di HP ini. Gunakan Export JSON untuk cadangan ke WhatsApp/Notes agar riwayat angkatan dan hitungan pertemuan tidak hilang.
+        Data otomatis tersimpan di HP ini. Download file .json atau copy JSON sebelum reset agar riwayat dan progres tidak hilang.
       </p>
-      <button class="finish-btn" style="padding: 12px; font-size: 0.95rem; margin-bottom: 12px;" onclick="exportData()">📤 Copy Data Backup (JSON)</button>
+      <button class="finish-btn" style="padding: 12px; font-size: 0.95rem; margin-bottom: 10px;" onclick="downloadJsonFile()">⬇️ Download File Backup (.json)</button>
+      <button class="secondary-action-btn" style="margin-top: 0; margin-bottom: 12px;" onclick="exportData()">📤 Copy Data Backup (JSON)</button>
       <label style="font-size: 0.9rem; font-weight: 700;">Restore dari Backup JSON:</label>
       <textarea id="importJsonArea" class="custom-input" rows="4" placeholder="Paste kode JSON backup di sini..."></textarea>
       <button class="alt-option" style="text-align: center; background: var(--accent); border-color: var(--accent); color: var(--on-accent);" onclick="importData()">📥 Restore Data Sekarang</button>
+      <hr style="border-color: var(--border); margin: 14px 0;">
+      <button class="del-btn" style="width: 100%; padding: 12px; font-size: 0.92rem; font-weight: 800;" onclick="resetAllEmptyFromScratch()">🧹 Reset Kosong Total (Mulai dari Awal)</button>
     </div>
   </div>
 
@@ -2029,6 +2032,20 @@
       document.getElementById(id).classList.remove("open");
     }
 
+    function downloadJsonFile() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `gym-tracker-backup-${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function exportData() {
       const jsonStr = JSON.stringify(appState);
       navigator.clipboard.writeText(jsonStr).then(() => {
@@ -2036,6 +2053,45 @@
       }).catch(() => {
         prompt("Copy kode backup di bawah ini:", jsonStr);
       });
+    }
+
+    function resetAllEmptyFromScratch() {
+      const yakin1 = confirm("Yakin mau mengosongkan SEMUA latihan (Day 1–7), riwayat, dan progres jadi kosong total?");
+      if (!yakin1) return;
+      const yakin2 = confirm("Konfirmasi terakhir: semua data saat ini akan dihapus dan lu akan mulai isi satu per satu dari awal. Lanjutkan?");
+      if (!yakin2) return;
+
+      const emptyProgram = DEFAULT_PROGRAM.map(d => {
+        if (d.type === "rest") {
+          return { ...d };
+        }
+        return {
+          ...d,
+          exercises: []
+        };
+      });
+
+      appState = {
+        selectedDay: 1,
+        restDuration: restDuration || 180,
+        theme: cloneTheme(appState.theme),
+        program: emptyProgram,
+        sessionLogs: {},
+        tempOverrides: {},
+        overloadFlags: {},
+        stagnantTracker: {},
+        daySessionCounts: {},
+        lastRecords: {},
+        history: [],
+        dailyHabits: {}
+      };
+
+      currentDay = 1;
+      saveState();
+      renderDayTabs();
+      renderMain();
+      closeModal("backupModal");
+      alert("Semua gerakan & riwayat sudah dikosongkan. Silakan tap '+ Tambah Gerakan' untuk mulai ngisi dari awal.");
     }
 
     function importData() {
