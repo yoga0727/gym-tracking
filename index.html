@@ -12,13 +12,14 @@
       --border: #292932;
       --text: #f5f5f7;
       --muted: #9ca3af;
-      --red: #ef4444;
-      --red-dark: #991b1b;
-      --red-glow: rgba(239, 68, 68, 0.22);
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.18);
+      --accent-glow: rgba(239, 68, 68, 0.24);
+      --on-accent: #ffffff;
       --amber: #f59e0b;
-      --amber-dark: #78350f;
       --green: #22c55e;
       --green-dark: #14532d;
+      --on-green: #052e16;
     }
 
     * {
@@ -34,11 +35,12 @@
       color: var(--text);
       padding-bottom: 165px;
       line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* HEADER */
     header {
-      background: linear-gradient(180deg, #17171e 0%, #0a0a0c 100%);
+      background: var(--card);
       padding: 16px 16px 12px;
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -51,17 +53,19 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 900;
       letter-spacing: 0.6px;
       text-transform: uppercase;
+      color: var(--text);
     }
 
     .brand-title span {
-      color: var(--red);
+      color: var(--accent);
     }
 
     .brand-sub {
@@ -71,16 +75,18 @@
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .icon-btn {
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 11px;
+      padding: 8px 10px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -101,7 +107,7 @@
 
     .day-tab {
       flex: 0 0 auto;
-      background: var(--card);
+      background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--muted);
       padding: 10px 15px;
@@ -113,10 +119,10 @@
     }
 
     .day-tab.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-      box-shadow: 0 4px 14px var(--red-glow);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     /* MAIN CONTAINER */
@@ -127,12 +133,13 @@
     }
 
     .day-banner {
-      background: linear-gradient(135deg, #1d1316 0%, #131317 100%);
-      border: 1px solid #382024;
-      border-left: 5px solid var(--red);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 16px;
+      box-shadow: 0 4px 16px var(--accent-soft);
     }
 
     .day-banner-top {
@@ -145,19 +152,19 @@
     .day-banner h2 {
       font-size: 1.3rem;
       font-weight: 900;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
     .day-banner p {
       font-size: 0.95rem;
-      color: #d1d5db;
+      color: var(--muted);
     }
 
     .session-badge {
-      background: #23232c;
-      border: 1px solid #363644;
-      color: #e5e7eb;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.78rem;
@@ -180,7 +187,7 @@
     .progress-bar {
       width: 100%;
       height: 8px;
-      background: #25252e;
+      background: var(--card-elevated);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -203,7 +210,7 @@
 
     /* ALERT STATES: RED (OVERLOAD / 8x STAGNAN) & AMBER (4x STAGNAN) */
     .exercise-card.alert-red {
-      border: 2px solid var(--red);
+      border: 2px solid #ef4444;
       background: linear-gradient(180deg, rgba(239, 68, 68, 0.15) 0%, var(--card) 55%);
       box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
     }
@@ -227,8 +234,8 @@
     }
 
     .alert-banner.red {
-      background: var(--red);
-      color: #fff;
+      background: #ef4444;
+      color: #ffffff;
     }
 
     .alert-banner.amber {
@@ -237,8 +244,8 @@
     }
 
     .alert-apply-btn {
-      background: #fff;
-      color: #111;
+      background: #ffffff;
+      color: #111111;
       border: none;
       padding: 7px 11px;
       border-radius: 8px;
@@ -259,8 +266,8 @@
 
     .ex-num {
       display: inline-block;
-      background: var(--red);
-      color: #fff;
+      background: var(--accent);
+      color: var(--on-accent);
       font-size: 0.8rem;
       font-weight: 800;
       padding: 2px 8px;
@@ -272,7 +279,7 @@
     .ex-name {
       font-size: 1.18rem;
       font-weight: 800;
-      color: #fff;
+      color: var(--text);
       display: inline;
       vertical-align: middle;
     }
@@ -281,7 +288,7 @@
       display: inline-block;
       background: rgba(245, 158, 11, 0.2);
       border: 1px solid var(--amber);
-      color: #fcd34d;
+      color: var(--text);
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 7px;
@@ -292,7 +299,8 @@
 
     .ex-meta {
       font-size: 0.95rem;
-      color: #d1d5db;
+      color: var(--text);
+      opacity: 0.88;
       margin-top: 6px;
       font-weight: 600;
     }
@@ -306,7 +314,7 @@
     .swap-btn {
       background: var(--card-elevated);
       border: 1px solid var(--border);
-      color: #e5e7eb;
+      color: var(--text);
       padding: 8px 11px;
       border-radius: 10px;
       font-size: 0.85rem;
@@ -338,7 +346,7 @@
     .weight-display {
       font-size: 1.45rem;
       font-weight: 900;
-      color: #fff;
+      color: var(--text);
     }
 
     .weight-controls {
@@ -348,9 +356,9 @@
     }
 
     .step-btn {
-      background: #272730;
-      border: 1px solid #3c3c4a;
-      color: #fff;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
       min-width: 68px;
       height: 46px;
       border-radius: 11px;
@@ -360,9 +368,9 @@
     }
 
     .step-btn.plus {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: var(--red);
-      color: #fca5a5;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
     }
 
     .step-btn:active {
@@ -382,14 +390,14 @@
       grid-template-columns: 64px 1fr 56px;
       align-items: center;
       gap: 10px;
-      background: #0f0f13;
+      background: var(--card-elevated);
       border: 1px solid var(--border);
       padding: 8px 12px;
       border-radius: 12px;
     }
 
     .set-row.done {
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.16);
       border-color: var(--green);
     }
 
@@ -415,8 +423,8 @@
       height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--card-elevated);
-      color: #fff;
+      background: var(--card);
+      color: var(--text);
       font-size: 1.25rem;
       font-weight: 800;
       cursor: pointer;
@@ -425,6 +433,7 @@
     .rep-val {
       font-size: 1.15rem;
       font-weight: 800;
+      color: var(--text);
       min-width: 62px;
       text-align: center;
     }
@@ -433,8 +442,8 @@
       width: 48px;
       height: 44px;
       border-radius: 10px;
-      border: 2px solid #3f3f4e;
-      background: var(--card-elevated);
+      border: 2px solid var(--border);
+      background: var(--card);
       color: var(--muted);
       font-size: 1.25rem;
       font-weight: 900;
@@ -445,7 +454,7 @@
     .set-row.done .check-btn {
       background: var(--green);
       border-color: var(--green);
-      color: #052e16;
+      color: var(--on-green);
     }
 
     /* TREADMILL & REST CARDS */
@@ -460,7 +469,7 @@
     .special-card h3 {
       font-size: 1.15rem;
       margin-bottom: 6px;
-      color: #fff;
+      color: var(--text);
     }
 
     .habit-item {
@@ -468,12 +477,13 @@
       align-items: center;
       gap: 12px;
       padding: 12px;
-      background: #0f0f13;
+      background: var(--card-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-top: 8px;
       font-size: 1rem;
       font-weight: 600;
+      color: var(--text);
       cursor: pointer;
     }
 
@@ -487,7 +497,7 @@
     .finish-btn {
       width: 100%;
       background: linear-gradient(135deg, var(--green) 0%, #16a34a 100%);
-      color: #042f14;
+      color: var(--on-green);
       border: none;
       padding: 16px;
       border-radius: 14px;
@@ -509,11 +519,11 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #15151c;
+      background: var(--card);
       border-top: 2px solid var(--border);
       padding: 10px 14px 12px;
       z-index: 50;
-      box-shadow: 0 -8px 25px rgba(0,0,0,0.7);
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.35);
       transition: background 0.25s, border-color 0.25s;
     }
 
@@ -524,7 +534,13 @@
     .timer-dock.finished {
       background: var(--green-dark);
       border-top-color: var(--green);
+      color: #ffffff;
       animation: pulseAlert 0.6s infinite alternate;
+    }
+
+    .timer-dock.finished .timer-status,
+    .timer-dock.finished .timer-clock {
+      color: #ffffff;
     }
 
     @keyframes pulseAlert {
@@ -554,10 +570,6 @@
       color: var(--muted);
     }
 
-    .timer-dock.finished .timer-status {
-      color: #86efac;
-    }
-
     .timer-clock-row {
       display: flex;
       align-items: center;
@@ -567,15 +579,16 @@
     .timer-clock {
       font-size: 1.65rem;
       font-weight: 900;
+      color: var(--text);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.5px;
       cursor: pointer;
     }
 
     .custom-time-btn {
-      background: #24242f;
-      border: 1px solid #383848;
-      color: #e5e7eb;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 4px 8px;
       border-radius: 7px;
       font-size: 0.75rem;
@@ -591,9 +604,9 @@
     }
 
     .preset-chip {
-      background: #23232e;
-      border: 1px solid #353545;
-      color: #d1d5db;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 4px 8px;
       border-radius: 6px;
       font-size: 0.74rem;
@@ -602,9 +615,9 @@
     }
 
     .preset-chip.active-preset {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
 
     .timer-actions {
@@ -625,20 +638,21 @@
     }
 
     .t-start {
-      background: var(--red);
-      color: #fff;
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
     .t-reset {
-      background: #2a2a35;
-      color: #fff;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
     /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -653,6 +667,7 @@
     .modal-box {
       background: var(--card);
       border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 18px;
       width: 100%;
       max-width: 480px;
@@ -671,16 +686,85 @@
     .modal-header h3 {
       font-size: 1.15rem;
       font-weight: 800;
+      color: var(--text);
     }
 
     .close-modal {
-      background: #272730;
-      border: none;
-      color: #fff;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
       width: 34px;
       height: 34px;
       border-radius: 8px;
       font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .theme-preset-btn {
+      background: var(--card-elevated);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .theme-preset-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .rgb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .rgb-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .rgb-field input {
+      width: 100%;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+    }
+
+    .color-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .color-picker-input {
+      width: 56px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
       cursor: pointer;
     }
 
@@ -692,7 +776,7 @@
     }
 
     .mode-btn {
-      background: #1b1b22;
+      background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--muted);
       padding: 10px 8px;
@@ -704,9 +788,9 @@
     }
 
     .mode-btn.selected {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: var(--red);
-      color: #fff;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
     }
 
     .alt-option {
@@ -714,7 +798,7 @@
       text-align: left;
       background: var(--card-elevated);
       border: 1px solid var(--border);
-      color: #fff;
+      color: var(--text);
       padding: 12px 14px;
       border-radius: 12px;
       margin-bottom: 8px;
@@ -723,17 +807,13 @@
       cursor: pointer;
     }
 
-    .alt-option:active {
-      border-color: var(--red);
-    }
-
     .custom-input {
       width: 100%;
       padding: 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0e0e12;
-      color: #fff;
+      background: var(--card-elevated);
+      color: var(--text);
       font-size: 1rem;
       margin-top: 6px;
       margin-bottom: 10px;
@@ -761,10 +841,10 @@
       text-align: center;
       font-size: 1.25rem;
       font-weight: 900;
-      background: #0e0e12;
+      background: var(--card-elevated);
       border: 1px solid var(--border);
       border-radius: 10px;
-      color: #fff;
+      color: var(--text);
     }
 
     .history-item {
@@ -777,7 +857,7 @@
 
     .history-date {
       font-size: 0.82rem;
-      color: var(--red);
+      color: var(--accent);
       font-weight: 800;
     }
 
@@ -785,11 +865,12 @@
       font-size: 1rem;
       font-weight: 800;
       margin: 2px 0 6px;
+      color: var(--text);
     }
 
     .history-detail {
       font-size: 0.86rem;
-      color: #d1d5db;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -802,6 +883,7 @@
         <div class="brand-sub">7 Days Program • Flexible Split</div>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" onclick="openThemeModal()">🎨 Tema</button>
         <button class="icon-btn" onclick="openHistoryModal()">📜 Riwayat</button>
         <button class="icon-btn" onclick="openBackupModal()">💾 Backup</button>
       </div>
@@ -834,6 +916,54 @@
         <button class="t-btn t-start" id="timerStartBtn" onclick="toggleTimer()">Mulai</button>
         <button class="t-btn t-reset" onclick="resetTimer()">Reset</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL TEMA (MALAM, SIANG, PINK + CUSTOM RGB & HEX) -->
+  <div class="modal-backdrop" id="themeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎨 Tema & Warna Custom</h3>
+        <button class="close-modal" onclick="closeModal('themeModal')">✕</button>
+      </div>
+
+      <label style="font-size: 0.88rem; font-weight: 800; color: var(--muted);">Pilih Preset Tema:</label>
+      <div class="theme-grid" style="margin-top: 8px;">
+        <button class="theme-preset-btn" id="presetNightBtn" onclick="applyThemePreset('night')">🌙 Malam</button>
+        <button class="theme-preset-btn" id="presetDayBtn" onclick="applyThemePreset('day')">☀️ Siang</button>
+        <button class="theme-preset-btn" id="presetPinkBtn" onclick="applyThemePreset('pink')">🩷 Pink</button>
+      </div>
+
+      <hr style="border-color: var(--border); margin: 14px 0;">
+
+      <label style="font-size: 0.9rem; font-weight: 800;">Atur Warna Sendiri (RGB / HEX):</label>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">
+        Warna font otomatis menyesuaikan biar tetap jelas dan kontras dibaca.
+      </p>
+
+      <div class="color-row">
+        <input type="color" id="customColorPicker" class="color-picker-input" value="#ec4899" oninput="onColorPickerChange(this.value)" />
+        <input type="text" id="customHexInput" class="custom-input" style="margin: 0;" value="#EC4899" placeholder="#RRGGBB" oninput="onHexInputChange(this.value)" />
+      </div>
+
+      <div class="rgb-grid">
+        <div class="rgb-field">
+          <label>RED (0–255)</label>
+          <input type="number" id="rgbR" min="0" max="255" value="236" oninput="onRgbInputChange()" />
+        </div>
+        <div class="rgb-field">
+          <label>GREEN (0–255)</label>
+          <input type="number" id="rgbG" min="0" max="255" value="72" oninput="onRgbInputChange()" />
+        </div>
+        <div class="rgb-field">
+          <label>BLUE (0–255)</label>
+          <input type="number" id="rgbB" min="0" max="255" value="153" oninput="onRgbInputChange()" />
+        </div>
+      </div>
+
+      <button class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 8px;" onclick="saveCustomRgbTheme()">
+        ✨ Pakai Warna Custom Ini
+      </button>
     </div>
   </div>
 
@@ -914,7 +1044,7 @@
       <button class="finish-btn" style="padding: 12px; font-size: 0.95rem; margin-bottom: 12px;" onclick="exportData()">📤 Copy Data Backup (JSON)</button>
       <label style="font-size: 0.9rem; font-weight: 700;">Restore dari Backup JSON:</label>
       <textarea id="importJsonArea" class="custom-input" rows="4" placeholder="Paste kode JSON backup di sini..."></textarea>
-      <button class="alt-option" style="text-align: center; background: var(--red); border-color: var(--red);" onclick="importData()">📥 Restore Data Sekarang</button>
+      <button class="alt-option" style="text-align: center; background: var(--accent); border-color: var(--accent); color: var(--on-accent);" onclick="importData()">📥 Restore Data Sekarang</button>
     </div>
   </div>
 
@@ -1040,19 +1170,21 @@
           if (!parsed.daySessionCounts) parsed.daySessionCounts = {};
           if (!parsed.stagnantTracker) parsed.stagnantTracker = {};
           if (!parsed.tempOverrides) parsed.tempOverrides = {};
+          if (!parsed.theme) parsed.theme = { mode: "night", customHex: "#EC4899" };
           return parsed;
         } catch (e) {}
       }
       return {
         selectedDay: 1,
         restDuration: 180,
+        theme: { mode: "night", customHex: "#EC4899" },
         program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
-        sessionLogs: {},       // { exId: [{ reps, done }] }
-        tempOverrides: {},     // { exId: "Nama Gerakan Sementara Hari Ini" }
-        overloadFlags: {},     // { exId: true/false } -> tembus maxReps sesi terakhir
-        stagnantTracker: {},   // { exId: { lastWeight: number, sessionsAtWeight: number } }
-        daySessionCounts: {},  // { day_1: 4, day_2: 3, ... }
-        lastRecords: {},       // { exId: { weight, repsSummary, date } }
+        sessionLogs: {},
+        tempOverrides: {},
+        overloadFlags: {},
+        stagnantTracker: {},
+        daySessionCounts: {},
+        lastRecords: {},
         history: [],
         dailyHabits: {}
       };
@@ -1064,6 +1196,195 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
     }
 
+    // WARNA & KONTRAST FONT OTOMATIS
+    function clampByte(n) {
+      return Math.max(0, Math.min(255, Number.isFinite(n) ? Math.round(n) : 0));
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map(v => clampByte(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
+
+    function hexToRgb(hex) {
+      let clean = (hex || "").trim().replace(/^#/, "");
+      if (clean.length === 3) {
+        clean = clean.split("").map(c => c + c).join("");
+      }
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+      return {
+        r: parseInt(clean.slice(0, 2), 16),
+        g: parseInt(clean.slice(2, 4), 16),
+        b: parseInt(clean.slice(4, 6), 16)
+      };
+    }
+
+    // Relative luminance (WCAG) untuk menentukan warna font terbaik di atas background/aksen
+    function relativeLuminance(r, g, b) {
+      const toLin = c => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    }
+
+    function contrastingTextColor(r, g, b) {
+      return relativeLuminance(r, g, b) > 0.36 ? "#111318" : "#F8FAFC";
+    }
+
+    function mixRgb(r1, g1, b1, r2, g2, b2, weight) {
+      return {
+        r: clampByte(r1 * (1 - weight) + r2 * weight),
+        g: clampByte(g1 * (1 - weight) + g2 * weight),
+        b: clampByte(b1 * (1 - weight) + b2 * weight)
+      };
+    }
+
+    function applyThemeToDom() {
+      const root = document.documentElement;
+      const theme = appState.theme || { mode: "night", customHex: "#EC4899" };
+
+      if (theme.mode === "day") {
+        root.style.setProperty("--bg", "#f4f5f7");
+        root.style.setProperty("--card", "#ffffff");
+        root.style.setProperty("--card-elevated", "#ebedf2");
+        root.style.setProperty("--border", "#d1d5db");
+        root.style.setProperty("--text", "#111827");
+        root.style.setProperty("--muted", "#4b5563");
+        root.style.setProperty("--accent", "#dc2626");
+        root.style.setProperty("--accent-soft", "rgba(220, 38, 38, 0.14)");
+        root.style.setProperty("--accent-glow", "rgba(220, 38, 38, 0.22)");
+        root.style.setProperty("--on-accent", "#ffffff");
+      } else if (theme.mode === "pink") {
+        root.style.setProperty("--bg", "#fdf2f8");
+        root.style.setProperty("--card", "#ffffff");
+        root.style.setProperty("--card-elevated", "#fce7f3");
+        root.style.setProperty("--border", "#f9a8d4");
+        root.style.setProperty("--text", "#3b0724");
+        root.style.setProperty("--muted", "#831843");
+        root.style.setProperty("--accent", "#ec4899");
+        root.style.setProperty("--accent-soft", "rgba(236, 72, 153, 0.16)");
+        root.style.setProperty("--accent-glow", "rgba(236, 72, 153, 0.28)");
+        root.style.setProperty("--on-accent", "#ffffff");
+      } else if (theme.mode === "custom") {
+        const rgb = hexToRgb(theme.customHex) || { r: 236, g: 72, b: 153 };
+        const lum = relativeLuminance(rgb.r, rgb.g, rgb.b);
+        const isLightCustom = lum > 0.35;
+
+        const bgRgb = isLightCustom
+          ? mixRgb(rgb.r, rgb.g, rgb.b, 255, 255, 255, 0.86)
+          : mixRgb(rgb.r, rgb.g, rgb.b, 10, 10, 14, 0.86);
+        const cardRgb = isLightCustom
+          ? { r: 255, g: 255, b: 255 }
+          : mixRgb(rgb.r, rgb.g, rgb.b, 18, 18, 24, 0.78);
+        const elevRgb = isLightCustom
+          ? mixRgb(rgb.r, rgb.g, rgb.b, 245, 245, 248, 0.85)
+          : mixRgb(rgb.r, rgb.g, rgb.b, 28, 28, 36, 0.72);
+        const borderRgb = isLightCustom
+          ? mixRgb(rgb.r, rgb.g, rgb.b, 200, 200, 210, 0.65)
+          : mixRgb(rgb.r, rgb.g, rgb.b, 60, 60, 72, 0.65);
+
+        const textHex = contrastingTextColor(cardRgb.r, cardRgb.g, cardRgb.b);
+        const mutedHex = isLightCustom ? "#4b5563" : "#b8beca";
+        const accentHex = rgbToHex(rgb.r, rgb.g, rgb.b);
+        const onAccentHex = contrastingTextColor(rgb.r, rgb.g, rgb.b);
+
+        root.style.setProperty("--bg", rgbToHex(bgRgb.r, bgRgb.g, bgRgb.b));
+        root.style.setProperty("--card", rgbToHex(cardRgb.r, cardRgb.g, cardRgb.b));
+        root.style.setProperty("--card-elevated", rgbToHex(elevRgb.r, elevRgb.g, elevRgb.b));
+        root.style.setProperty("--border", rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b));
+        root.style.setProperty("--text", textHex);
+        root.style.setProperty("--muted", mutedHex);
+        root.style.setProperty("--accent", accentHex);
+        root.style.setProperty("--accent-soft", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)`);
+        root.style.setProperty("--accent-glow", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.28)`);
+        root.style.setProperty("--on-accent", onAccentHex);
+      } else {
+        // Default Malam (Gelap + aksen merah)
+        root.style.setProperty("--bg", "#0a0a0c");
+        root.style.setProperty("--card", "#131317");
+        root.style.setProperty("--card-elevated", "#1b1b21");
+        root.style.setProperty("--border", "#292932");
+        root.style.setProperty("--text", "#f5f5f7");
+        root.style.setProperty("--muted", "#9ca3af");
+        root.style.setProperty("--accent", "#ef4444");
+        root.style.setProperty("--accent-soft", "rgba(239, 68, 68, 0.18)");
+        root.style.setProperty("--accent-glow", "rgba(239, 68, 68, 0.24)");
+        root.style.setProperty("--on-accent", "#ffffff");
+      }
+
+      updateThemeModalSelection();
+    }
+
+    function updateThemeModalSelection() {
+      const mode = appState.theme?.mode || "night";
+      document.getElementById("presetNightBtn").classList.toggle("selected", mode === "night");
+      document.getElementById("presetDayBtn").classList.toggle("selected", mode === "day");
+      document.getElementById("presetPinkBtn").classList.toggle("selected", mode === "pink");
+    }
+
+    function openThemeModal() {
+      const hex = appState.theme?.customHex || "#EC4899";
+      syncColorInputsFromHex(hex);
+      updateThemeModalSelection();
+      document.getElementById("themeModal").classList.add("open");
+    }
+
+    function syncColorInputsFromHex(hex) {
+      const rgb = hexToRgb(hex) || { r: 236, g: 72, b: 153 };
+      const cleanHex = rgbToHex(rgb.r, rgb.g, rgb.b);
+      document.getElementById("customColorPicker").value = cleanHex.toLowerCase();
+      document.getElementById("customHexInput").value = cleanHex;
+      document.getElementById("rgbR").value = rgb.r;
+      document.getElementById("rgbG").value = rgb.g;
+      document.getElementById("rgbB").value = rgb.b;
+    }
+
+    function onColorPickerChange(val) {
+      syncColorInputsFromHex(val);
+    }
+
+    function onHexInputChange(val) {
+      const rgb = hexToRgb(val);
+      if (!rgb) return;
+      document.getElementById("customColorPicker").value = rgbToHex(rgb.r, rgb.g, rgb.b).toLowerCase();
+      document.getElementById("rgbR").value = rgb.r;
+      document.getElementById("rgbG").value = rgb.g;
+      document.getElementById("rgbB").value = rgb.b;
+    }
+
+    function onRgbInputChange() {
+      const r = clampByte(parseInt(document.getElementById("rgbR").value, 10));
+      const g = clampByte(parseInt(document.getElementById("rgbG").value, 10));
+      const b = clampByte(parseInt(document.getElementById("rgbB").value, 10));
+      const hex = rgbToHex(r, g, b);
+      document.getElementById("customColorPicker").value = hex.toLowerCase();
+      document.getElementById("customHexInput").value = hex;
+    }
+
+    function applyThemePreset(mode) {
+      appState.theme = {
+        mode,
+        customHex: appState.theme?.customHex || "#EC4899"
+      };
+      saveState();
+      applyThemeToDom();
+    }
+
+    function saveCustomRgbTheme() {
+      const r = clampByte(parseInt(document.getElementById("rgbR").value, 10));
+      const g = clampByte(parseInt(document.getElementById("rgbG").value, 10));
+      const b = clampByte(parseInt(document.getElementById("rgbB").value, 10));
+      const hex = rgbToHex(r, g, b);
+      appState.theme = {
+        mode: "custom",
+        customHex: hex
+      };
+      saveState();
+      applyThemeToDom();
+      closeModal("themeModal");
+    }
+
+    // WORKOUT LOGIC
     function initSessionForExercise(ex) {
       if (!appState.sessionLogs[ex.id]) {
         appState.sessionLogs[ex.id] = Array.from({ length: ex.sets }, () => ({
@@ -1095,7 +1416,6 @@
       const stag = appState.stagnantTracker[ex.id];
       const sessionsAtSameWeight = (stag && stag.lastWeight === ex.weight) ? stag.sessionsAtWeight : 0;
 
-      // Prioritas 1: Sudah >= 8 pertemuan di beban yang sama (~2 bulan stagnan)
       if (sessionsAtSameWeight >= 8) {
         return {
           level: "red",
@@ -1103,7 +1423,6 @@
         };
       }
 
-      // Prioritas 2: Target reps tembus semua set di sesi terakhir
       if (hitMaxReps) {
         return {
           level: "red",
@@ -1111,7 +1430,6 @@
         };
       }
 
-      // Prioritas 3: Sudah >= 4 pertemuan di beban yang sama (~1 bulan)
       if (sessionsAtSameWeight >= 4) {
         return {
           level: "amber",
@@ -1142,7 +1460,7 @@
 
           <div class="special-card">
             <h3>🛌 Fokus Pemulihan Hari Ini</h3>
-            <p style="color: #d1d5db; font-size: 1rem; margin-top: 6px;">${dayData.note}</p>
+            <p style="color: var(--muted); font-size: 1rem; margin-top: 6px;">${dayData.note}</p>
           </div>
 
           <div class="special-card">
@@ -1169,7 +1487,6 @@
         return;
       }
 
-      // Hitung progress set hari ini
       let totalSets = 0;
       let doneSets = 0;
       dayData.exercises.forEach(ex => {
@@ -1315,7 +1632,6 @@
     }
 
     function toggleSetDone(exId, setIdx) {
-      // Tidak otomatis menyalakan timer (timer murni manual sesuai permintaan)
       const s = appState.sessionLogs[exId][setIdx];
       s.done = !s.done;
       saveState();
@@ -1332,13 +1648,11 @@
       saveState();
     }
 
-    // FINISH WORKOUT: HITUNG PERTEMUAN, STAGNAN 4x/8x, & PROGRESSIVE OVERLOAD
     function finishWorkout(dayNum) {
       const dayObj = appState.program.find(d => d.day === dayNum);
       let totalVolume = 0;
       const summaryLines = [];
 
-      // Tambah hitungan pertemuan Day ini (bebas tanggal/kalender)
       const dayKey = `day_${dayNum}`;
       appState.daySessionCounts[dayKey] = (appState.daySessionCounts[dayKey] || 0) + 1;
 
@@ -1361,12 +1675,10 @@
 
           summaryLines.push(`${usedName}: ${ex.weight} kg (${repsSummary})`);
 
-          // 1. Cek apakah semua set tembus batas atas reps target
           const allSetsDone = completedSets.length >= ex.sets;
           const hitTopReps = completedSets.every(s => s.reps >= ex.maxReps);
           appState.overloadFlags[ex.id] = (allSetsDone && hitTopReps);
 
-          // 2. Hitung sudah berapa pertemuan memakai beban yang persis sama
           const prevStag = appState.stagnantTracker[ex.id];
           if (prevStag && prevStag.lastWeight === ex.weight) {
             appState.stagnantTracker[ex.id] = {
@@ -1374,7 +1686,6 @@
               sessionsAtWeight: prevStag.sessionsAtWeight + 1
             };
           } else {
-            // Beban baru naik atau turun (misal habis sakit), reset hitungan ke 1
             appState.stagnantTracker[ex.id] = {
               lastWeight: ex.weight,
               sessionsAtWeight: 1
@@ -1382,13 +1693,11 @@
           }
         }
 
-        // Reset centang set & kembalikan reps ke target maksimal foto
         appState.sessionLogs[ex.id] = Array.from({ length: ex.sets }, () => ({
           reps: ex.maxReps,
           done: false
         }));
 
-        // Hapus override "Hari Ini Saja" agar sesi berikutnya kembali ke jadwal asli
         delete appState.tempOverrides[ex.id];
       });
 
@@ -1408,7 +1717,7 @@
       alert(`Mantap! ${dayObj.title} (Pertemuan ke-${appState.daySessionCounts[dayKey]}) tersimpan.\nTotal Volume: ${Math.round(totalVolume)} kg.`);
     }
 
-    // SWAP EXERCISE (2 FITUR: HARI INI SAJA vs PERMANEN DI JADWAL)
+    // SWAP EXERCISE
     function openSwapModal(dayNum, exId) {
       swapTarget = { dayNum, exId };
       setSwapMode("today");
@@ -1419,7 +1728,6 @@
       const altListEl = document.getElementById("altList");
       let optionsHtml = "";
 
-      // Jika sedang pakai override sementara, sediakan tombol kembali ke gerakan asli
       if (appState.tempOverrides[exId]) {
         optionsHtml += `
           <button class="alt-option" style="border-color: var(--amber);" onclick="resetTempOverride()">
@@ -1527,9 +1835,11 @@
         const parsed = JSON.parse(raw);
         if (!parsed.program) throw new Error("Format tidak valid");
         appState = parsed;
+        if (!appState.theme) appState.theme = { mode: "night", customHex: "#EC4899" };
         currentDay = appState.selectedDay || 1;
         restDuration = appState.restDuration || 180;
         saveState();
+        applyThemeToDom();
         resetTimer();
         renderDayTabs();
         renderMain();
@@ -1673,6 +1983,7 @@
     }
 
     // INIT APP
+    applyThemeToDom();
     renderDayTabs();
     renderMain();
     updateTimerUI();
