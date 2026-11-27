@@ -10,11 +10,11 @@
       --card: #131317;
       --card-elevated: #1b1b21;
       --border: #292932;
-      --text: #f5f5f7;
-      --muted: #9ca3af;
+      --text: #ffffff;
+      --muted: #b0b7c3;
       --accent: #ef4444;
-      --accent-soft: rgba(239, 68, 68, 0.18);
-      --accent-glow: rgba(239, 68, 68, 0.24);
+      --accent-soft: rgba(239, 68, 68, 0.2);
+      --accent-glow: rgba(239, 68, 68, 0.28);
       --on-accent: #ffffff;
       --amber: #f59e0b;
       --green: #22c55e;
@@ -33,7 +33,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 165px;
+      padding-bottom: 168px;
       line-height: 1.45;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -162,9 +162,9 @@
     }
 
     .session-badge {
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--on-accent);
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.78rem;
@@ -193,7 +193,7 @@
     }
     .progress-fill {
       height: 100%;
-      background: var(--green);
+      background: var(--accent);
       width: 0%;
       transition: width 0.25s ease;
     }
@@ -211,13 +211,13 @@
     /* ALERT STATES: RED (OVERLOAD / 8x STAGNAN) & AMBER (4x STAGNAN) */
     .exercise-card.alert-red {
       border: 2px solid #ef4444;
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.15) 0%, var(--card) 55%);
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.16) 0%, var(--card) 55%);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.22);
     }
 
     .exercise-card.alert-amber {
       border: 2px solid var(--amber);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, var(--card) 55%);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.15) 0%, var(--card) 55%);
       box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
     }
 
@@ -286,8 +286,8 @@
 
     .temp-tag {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid var(--amber);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
       color: var(--text);
       font-size: 0.72rem;
       font-weight: 800;
@@ -300,7 +300,7 @@
     .ex-meta {
       font-size: 0.95rem;
       color: var(--text);
-      opacity: 0.88;
+      opacity: 0.9;
       margin-top: 6px;
       font-weight: 600;
     }
@@ -368,9 +368,9 @@
     }
 
     .step-btn.plus {
-      background: var(--accent-soft);
+      background: var(--accent);
       border-color: var(--accent);
-      color: var(--text);
+      color: var(--on-accent);
     }
 
     .step-btn:active {
@@ -490,14 +490,14 @@
     .habit-item input {
       width: 22px;
       height: 22px;
-      accent-color: var(--green);
+      accent-color: var(--accent);
     }
 
     /* FINISH WORKOUT BUTTON */
     .finish-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--green) 0%, #16a34a 100%);
-      color: var(--on-green);
+      background: var(--accent);
+      color: var(--on-accent);
       border: none;
       padding: 16px;
       border-radius: 14px;
@@ -506,7 +506,7 @@
       letter-spacing: 0.4px;
       cursor: pointer;
       margin-top: 8px;
-      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
     .finish-btn:active {
@@ -520,7 +520,7 @@
       left: 0;
       right: 0;
       background: var(--card);
-      border-top: 2px solid var(--border);
+      border-top: 2px solid var(--accent);
       padding: 10px 14px 12px;
       z-index: 50;
       box-shadow: 0 -8px 25px rgba(0,0,0,0.35);
@@ -670,8 +670,8 @@
       color: var(--text);
       border-radius: 18px;
       width: 100%;
-      max-width: 480px;
-      max-height: 86vh;
+      max-width: 500px;
+      max-height: 88vh;
       overflow-y: auto;
       padding: 20px;
     }
@@ -702,8 +702,9 @@
 
     .theme-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-top: 8px;
       margin-bottom: 14px;
     }
 
@@ -711,9 +712,9 @@
       background: var(--card-elevated);
       border: 2px solid var(--border);
       color: var(--text);
-      padding: 11px 8px;
+      padding: 12px 10px;
       border-radius: 12px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -722,6 +723,30 @@
     .theme-preset-btn.selected {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .tinker-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .tinker-tab {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tinker-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
 
     .rgb-grid {
@@ -766,6 +791,19 @@
       border-radius: 10px;
       background: transparent;
       cursor: pointer;
+    }
+
+    .secondary-action-btn {
+      width: 100%;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
     }
 
     .mode-switch {
@@ -919,50 +957,65 @@
     </div>
   </div>
 
-  <!-- MODAL TEMA (MALAM, SIANG, PINK + CUSTOM RGB & HEX) -->
+  <!-- MODAL TEMA: TEMPLATE AWAL + PINK SEKALI KLIK + LAB RGB -->
   <div class="modal-backdrop" id="themeModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🎨 Tema & Warna Custom</h3>
+        <h3>🎨 Tema & Lab RGB</h3>
         <button class="close-modal" onclick="closeModal('themeModal')">✕</button>
       </div>
 
-      <label style="font-size: 0.88rem; font-weight: 800; color: var(--muted);">Pilih Preset Tema:</label>
-      <div class="theme-grid" style="margin-top: 8px;">
-        <button class="theme-preset-btn" id="presetNightBtn" onclick="applyThemePreset('night')">🌙 Malam</button>
-        <button class="theme-preset-btn" id="presetDayBtn" onclick="applyThemePreset('day')">☀️ Siang</button>
-        <button class="theme-preset-btn" id="presetPinkBtn" onclick="applyThemePreset('pink')">🩷 Pink</button>
+      <label style="font-size: 0.88rem; font-weight: 800; color: var(--muted);">Preset Cepat (Sekali Klik):</label>
+      <div class="theme-grid">
+        <button class="theme-preset-btn" id="presetBlackBtn" onclick="applyPreset('black')">🖤 Hitam (Awal)</button>
+        <button class="theme-preset-btn" id="presetPinkBtn" onclick="applyPreset('pink')">🩷 Pink (Cewek)</button>
+        <button class="theme-preset-btn" id="presetDayBtn" onclick="applyPreset('day')">☀️ Siang</button>
+        <button class="theme-preset-btn" id="presetSavedBtn" onclick="applyPreset('saved')">⭐ Racikan Gw</button>
       </div>
 
       <hr style="border-color: var(--border); margin: 14px 0;">
 
-      <label style="font-size: 0.9rem; font-weight: 800;">Atur Warna Sendiri (RGB / HEX):</label>
-      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">
-        Warna font otomatis menyesuaikan biar tetap jelas dan kontras dibaca.
+      <label style="font-size: 0.9rem; font-weight: 800;">Lab RGB (Utak-Atik Sendiri):</label>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 2px;">
+        Pilih bagian yang mau di-RGB, atau biarkan Font Otomatis biar teks selalu jelas.
       </p>
 
+      <div class="tinker-tabs">
+        <button class="tinker-tab active" id="tabTargetAccent" onclick="switchRgbTarget('accent')">🔴 Aksen / Tombol</button>
+        <button class="tinker-tab" id="tabTargetBg" onclick="switchRgbTarget('bg')">🌑 Latar / Card</button>
+        <button class="tinker-tab" id="tabTargetText" onclick="switchRgbTarget('text')">🔤 Warna Font</button>
+      </div>
+
       <div class="color-row">
-        <input type="color" id="customColorPicker" class="color-picker-input" value="#ec4899" oninput="onColorPickerChange(this.value)" />
-        <input type="text" id="customHexInput" class="custom-input" style="margin: 0;" value="#EC4899" placeholder="#RRGGBB" oninput="onHexInputChange(this.value)" />
+        <input type="color" id="labColorPicker" class="color-picker-input" value="#ef4444" oninput="onLabPickerChange(this.value)" />
+        <input type="text" id="labHexInput" class="custom-input" style="margin: 0;" value="#EF4444" placeholder="#RRGGBB" oninput="onLabHexChange(this.value)" />
       </div>
 
       <div class="rgb-grid">
         <div class="rgb-field">
           <label>RED (0–255)</label>
-          <input type="number" id="rgbR" min="0" max="255" value="236" oninput="onRgbInputChange()" />
+          <input type="number" id="labR" min="0" max="255" value="239" oninput="onLabRgbChange()" />
         </div>
         <div class="rgb-field">
           <label>GREEN (0–255)</label>
-          <input type="number" id="rgbG" min="0" max="255" value="72" oninput="onRgbInputChange()" />
+          <input type="number" id="labG" min="0" max="255" value="68" oninput="onLabRgbChange()" />
         </div>
         <div class="rgb-field">
           <label>BLUE (0–255)</label>
-          <input type="number" id="rgbB" min="0" max="255" value="153" oninput="onRgbInputChange()" />
+          <input type="number" id="labB" min="0" max="255" value="68" oninput="onLabRgbChange()" />
         </div>
       </div>
 
-      <button class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 8px;" onclick="saveCustomRgbTheme()">
-        ✨ Pakai Warna Custom Ini
+      <label class="habit-item" style="margin-top: 6px; padding: 10px 12px; font-size: 0.9rem;">
+        <input type="checkbox" id="autoFontCheckbox" onchange="toggleAutoFont(this.checked)" />
+        <span>Auto-sesuaikan warna font biar selalu kontras & jelas</span>
+      </label>
+
+      <button class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 10px;" onclick="saveAsMyCustomTheme()">
+        ⭐ Terapkan & Simpan ke "Racikan Gw"
+      </button>
+      <button class="secondary-action-btn" onclick="applyPreset('black')">
+        ↩️ Balik ke Hitam Merah Font Putih (Awal)
       </button>
     </div>
   </div>
@@ -1151,16 +1204,65 @@
 
     const STORAGE_KEY = "gym_tracker_yoga_final_v1";
 
+    // Preset RGB siap pakai
+    const PRESET_CONFIGS = {
+      // Hitam - Merah - Font Putih (Template Awal)
+      black: {
+        preset: "black",
+        accentRgb: { r: 239, g: 68, b: 68 },
+        bgRgb: { r: 10, g: 10, b: 12 },
+        textRgb: { r: 255, g: 255, b: 255 },
+        autoFont: false
+      },
+      // Pink siap pakai buat cewek (sekali klik)
+      pink: {
+        preset: "pink",
+        accentRgb: { r: 236, g: 72, b: 153 },
+        bgRgb: { r: 253, g: 242, b: 248 },
+        textRgb: { r: 59, g: 7, b: 36 },
+        autoFont: true
+      },
+      // Mode Siang terang
+      day: {
+        preset: "day",
+        accentRgb: { r: 220, g: 38, b: 38 },
+        bgRgb: { r: 244, g: 245, b: 247 },
+        textRgb: { r: 17, g: 24, b: 39 },
+        autoFont: true
+      }
+    };
+
     let appState = loadState();
     let currentDay = appState.selectedDay || 1;
     let swapTarget = null;
     let swapMode = "today"; // 'today' | 'permanent'
+    let rgbLabTarget = "accent"; // 'accent' | 'bg' | 'text'
+
+    // Draft sementara saat ngutak-ngatik di Lab RGB
+    let labDraft = cloneTheme(appState.theme);
 
     // TIMER STATE (MANUAL 1 DETIK - 1 JAM)
     let restDuration = appState.restDuration || 180;
     let timeLeft = restDuration;
     let timerInterval = null;
     let isTimerRunning = false;
+
+    function cloneTheme(t) {
+      const base = t || PRESET_CONFIGS.black;
+      return {
+        preset: base.preset || "black",
+        accentRgb: { ...(base.accentRgb || PRESET_CONFIGS.black.accentRgb) },
+        bgRgb: { ...(base.bgRgb || PRESET_CONFIGS.black.bgRgb) },
+        textRgb: { ...(base.textRgb || PRESET_CONFIGS.black.textRgb) },
+        autoFont: base.autoFont !== undefined ? !!base.autoFont : false,
+        savedCustom: base.savedCustom ? {
+          accentRgb: { ...base.savedCustom.accentRgb },
+          bgRgb: { ...base.savedCustom.bgRgb },
+          textRgb: { ...base.savedCustom.textRgb },
+          autoFont: !!base.savedCustom.autoFont
+        } : null
+      };
+    }
 
     function loadState() {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -1170,14 +1272,16 @@
           if (!parsed.daySessionCounts) parsed.daySessionCounts = {};
           if (!parsed.stagnantTracker) parsed.stagnantTracker = {};
           if (!parsed.tempOverrides) parsed.tempOverrides = {};
-          if (!parsed.theme) parsed.theme = { mode: "night", customHex: "#EC4899" };
+          if (!parsed.theme || !parsed.theme.accentRgb) {
+            parsed.theme = cloneTheme(PRESET_CONFIGS.black);
+          }
           return parsed;
         } catch (e) {}
       }
       return {
         selectedDay: 1,
         restDuration: 180,
-        theme: { mode: "night", customHex: "#EC4899" },
+        theme: cloneTheme(PRESET_CONFIGS.black),
         program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
         sessionLogs: {},
         tempOverrides: {},
@@ -1218,7 +1322,6 @@
       };
     }
 
-    // Relative luminance (WCAG) untuk menentukan warna font terbaik di atas background/aksen
     function relativeLuminance(r, g, b) {
       const toLin = c => {
         const s = c / 255;
@@ -1227,8 +1330,10 @@
       return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
     }
 
-    function contrastingTextColor(r, g, b) {
-      return relativeLuminance(r, g, b) > 0.36 ? "#111318" : "#F8FAFC";
+    function contrastingTextRgb(r, g, b) {
+      return relativeLuminance(r, g, b) > 0.36
+        ? { r: 17, g: 24, b: 39 }
+        : { r: 255, g: 255, b: 255 };
     }
 
     function mixRgb(r1, g1, b1, r2, g2, b2, weight) {
@@ -1239,148 +1344,208 @@
       };
     }
 
-    function applyThemeToDom() {
+    function renderThemeConfigToDom(cfg) {
       const root = document.documentElement;
-      const theme = appState.theme || { mode: "night", customHex: "#EC4899" };
+      const a = cfg.accentRgb;
+      const bg = cfg.bgRgb;
+      const isLightBg = relativeLuminance(bg.r, bg.g, bg.b) > 0.36;
 
-      if (theme.mode === "day") {
-        root.style.setProperty("--bg", "#f4f5f7");
-        root.style.setProperty("--card", "#ffffff");
-        root.style.setProperty("--card-elevated", "#ebedf2");
-        root.style.setProperty("--border", "#d1d5db");
-        root.style.setProperty("--text", "#111827");
-        root.style.setProperty("--muted", "#4b5563");
-        root.style.setProperty("--accent", "#dc2626");
-        root.style.setProperty("--accent-soft", "rgba(220, 38, 38, 0.14)");
-        root.style.setProperty("--accent-glow", "rgba(220, 38, 38, 0.22)");
-        root.style.setProperty("--on-accent", "#ffffff");
-      } else if (theme.mode === "pink") {
-        root.style.setProperty("--bg", "#fdf2f8");
-        root.style.setProperty("--card", "#ffffff");
-        root.style.setProperty("--card-elevated", "#fce7f3");
-        root.style.setProperty("--border", "#f9a8d4");
-        root.style.setProperty("--text", "#3b0724");
-        root.style.setProperty("--muted", "#831843");
-        root.style.setProperty("--accent", "#ec4899");
-        root.style.setProperty("--accent-soft", "rgba(236, 72, 153, 0.16)");
-        root.style.setProperty("--accent-glow", "rgba(236, 72, 153, 0.28)");
-        root.style.setProperty("--on-accent", "#ffffff");
-      } else if (theme.mode === "custom") {
-        const rgb = hexToRgb(theme.customHex) || { r: 236, g: 72, b: 153 };
-        const lum = relativeLuminance(rgb.r, rgb.g, rgb.b);
-        const isLightCustom = lum > 0.35;
+      // Khusus preset 'black' awal: persis hitam-merah-font putih
+      let cardRgb, elevRgb, borderRgb, textRgb, mutedRgb;
 
-        const bgRgb = isLightCustom
-          ? mixRgb(rgb.r, rgb.g, rgb.b, 255, 255, 255, 0.86)
-          : mixRgb(rgb.r, rgb.g, rgb.b, 10, 10, 14, 0.86);
-        const cardRgb = isLightCustom
-          ? { r: 255, g: 255, b: 255 }
-          : mixRgb(rgb.r, rgb.g, rgb.b, 18, 18, 24, 0.78);
-        const elevRgb = isLightCustom
-          ? mixRgb(rgb.r, rgb.g, rgb.b, 245, 245, 248, 0.85)
-          : mixRgb(rgb.r, rgb.g, rgb.b, 28, 28, 36, 0.72);
-        const borderRgb = isLightCustom
-          ? mixRgb(rgb.r, rgb.g, rgb.b, 200, 200, 210, 0.65)
-          : mixRgb(rgb.r, rgb.g, rgb.b, 60, 60, 72, 0.65);
-
-        const textHex = contrastingTextColor(cardRgb.r, cardRgb.g, cardRgb.b);
-        const mutedHex = isLightCustom ? "#4b5563" : "#b8beca";
-        const accentHex = rgbToHex(rgb.r, rgb.g, rgb.b);
-        const onAccentHex = contrastingTextColor(rgb.r, rgb.g, rgb.b);
-
-        root.style.setProperty("--bg", rgbToHex(bgRgb.r, bgRgb.g, bgRgb.b));
-        root.style.setProperty("--card", rgbToHex(cardRgb.r, cardRgb.g, cardRgb.b));
-        root.style.setProperty("--card-elevated", rgbToHex(elevRgb.r, elevRgb.g, elevRgb.b));
-        root.style.setProperty("--border", rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b));
-        root.style.setProperty("--text", textHex);
-        root.style.setProperty("--muted", mutedHex);
-        root.style.setProperty("--accent", accentHex);
-        root.style.setProperty("--accent-soft", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)`);
-        root.style.setProperty("--accent-glow", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.28)`);
-        root.style.setProperty("--on-accent", onAccentHex);
+      if (cfg.preset === "black" && bg.r === 10 && bg.g === 10 && bg.b === 12) {
+        cardRgb = { r: 19, g: 19, b: 23 };
+        elevRgb = { r: 27, g: 27, b: 33 };
+        borderRgb = { r: 41, g: 41, b: 50 };
+        textRgb = cfg.autoFont ? contrastingTextRgb(cardRgb.r, cardRgb.g, cardRgb.b) : cfg.textRgb;
+        mutedRgb = { r: 176, g: 183, b: 195 };
       } else {
-        // Default Malam (Gelap + aksen merah)
-        root.style.setProperty("--bg", "#0a0a0c");
-        root.style.setProperty("--card", "#131317");
-        root.style.setProperty("--card-elevated", "#1b1b21");
-        root.style.setProperty("--border", "#292932");
-        root.style.setProperty("--text", "#f5f5f7");
-        root.style.setProperty("--muted", "#9ca3af");
-        root.style.setProperty("--accent", "#ef4444");
-        root.style.setProperty("--accent-soft", "rgba(239, 68, 68, 0.18)");
-        root.style.setProperty("--accent-glow", "rgba(239, 68, 68, 0.24)");
-        root.style.setProperty("--on-accent", "#ffffff");
+        cardRgb = isLightBg
+          ? mixRgb(bg.r, bg.g, bg.b, 255, 255, 255, 0.78)
+          : mixRgb(bg.r, bg.g, bg.b, 255, 255, 255, 0.07);
+        elevRgb = isLightBg
+          ? mixRgb(bg.r, bg.g, bg.b, 255, 255, 255, 0.45)
+          : mixRgb(bg.r, bg.g, bg.b, 255, 255, 255, 0.14);
+        borderRgb = isLightBg
+          ? mixRgb(bg.r, bg.g, bg.b, 0, 0, 0, 0.16)
+          : mixRgb(bg.r, bg.g, bg.b, 255, 255, 255, 0.22);
+
+        textRgb = cfg.autoFont
+          ? contrastingTextRgb(cardRgb.r, cardRgb.g, cardRgb.b)
+          : cfg.textRgb;
+
+        mutedRgb = isLightBg
+          ? mixRgb(textRgb.r, textRgb.g, textRgb.b, 255, 255, 255, 0.35)
+          : mixRgb(textRgb.r, textRgb.g, textRgb.b, 0, 0, 0, 0.32);
       }
 
-      updateThemeModalSelection();
+      const onAccent = contrastingTextRgb(a.r, a.g, a.b);
+
+      root.style.setProperty("--bg", rgbToHex(bg.r, bg.g, bg.b));
+      root.style.setProperty("--card", rgbToHex(cardRgb.r, cardRgb.g, cardRgb.b));
+      root.style.setProperty("--card-elevated", rgbToHex(elevRgb.r, elevRgb.g, elevRgb.b));
+      root.style.setProperty("--border", rgbToHex(borderRgb.r, borderRgb.g, borderRgb.b));
+      root.style.setProperty("--text", rgbToHex(textRgb.r, textRgb.g, textRgb.b));
+      root.style.setProperty("--muted", rgbToHex(mutedRgb.r, mutedRgb.g, mutedRgb.b));
+      root.style.setProperty("--accent", rgbToHex(a.r, a.g, a.b));
+      root.style.setProperty("--accent-soft", `rgba(${a.r}, ${a.g}, ${a.b}, 0.2)`);
+      root.style.setProperty("--accent-glow", `rgba(${a.r}, ${a.g}, ${a.b}, 0.28)`);
+      root.style.setProperty("--on-accent", rgbToHex(onAccent.r, onAccent.g, onAccent.b));
+
+      updateThemeButtonsUI(cfg.preset);
     }
 
-    function updateThemeModalSelection() {
-      const mode = appState.theme?.mode || "night";
-      document.getElementById("presetNightBtn").classList.toggle("selected", mode === "night");
-      document.getElementById("presetDayBtn").classList.toggle("selected", mode === "day");
-      document.getElementById("presetPinkBtn").classList.toggle("selected", mode === "pink");
+    function updateThemeButtonsUI(activePreset) {
+      document.getElementById("presetBlackBtn").classList.toggle("selected", activePreset === "black");
+      document.getElementById("presetPinkBtn").classList.toggle("selected", activePreset === "pink");
+      document.getElementById("presetDayBtn").classList.toggle("selected", activePreset === "day");
+      document.getElementById("presetSavedBtn").classList.toggle("selected", activePreset === "saved");
+    }
+
+    function applyPreset(presetKey) {
+      const savedCustom = appState.theme?.savedCustom || null;
+
+      if (presetKey === "saved") {
+        if (!savedCustom) {
+          alert("Belum ada racikan tersimpan! Utak-atik RGB di bawah lalu klik 'Terapkan & Simpan ke Racikan Gw'.");
+          return;
+        }
+        appState.theme = {
+          preset: "saved",
+          accentRgb: { ...savedCustom.accentRgb },
+          bgRgb: { ...savedCustom.bgRgb },
+          textRgb: { ...savedCustom.textRgb },
+          autoFont: !!savedCustom.autoFont,
+          savedCustom
+        };
+      } else {
+        const p = PRESET_CONFIGS[presetKey] || PRESET_CONFIGS.black;
+        appState.theme = {
+          preset: p.preset,
+          accentRgb: { ...p.accentRgb },
+          bgRgb: { ...p.bgRgb },
+          textRgb: { ...p.textRgb },
+          autoFont: p.autoFont,
+          savedCustom
+        };
+      }
+
+      labDraft = cloneTheme(appState.theme);
+      saveState();
+      renderThemeConfigToDom(appState.theme);
+      syncLabInputsFromDraft();
     }
 
     function openThemeModal() {
-      const hex = appState.theme?.customHex || "#EC4899";
-      syncColorInputsFromHex(hex);
-      updateThemeModalSelection();
+      labDraft = cloneTheme(appState.theme);
+      rgbLabTarget = "accent";
+      updateLabTargetTabs();
+      syncLabInputsFromDraft();
+      updateThemeButtonsUI(appState.theme.preset);
       document.getElementById("themeModal").classList.add("open");
     }
 
-    function syncColorInputsFromHex(hex) {
-      const rgb = hexToRgb(hex) || { r: 236, g: 72, b: 153 };
-      const cleanHex = rgbToHex(rgb.r, rgb.g, rgb.b);
-      document.getElementById("customColorPicker").value = cleanHex.toLowerCase();
-      document.getElementById("customHexInput").value = cleanHex;
-      document.getElementById("rgbR").value = rgb.r;
-      document.getElementById("rgbG").value = rgb.g;
-      document.getElementById("rgbB").value = rgb.b;
+    function switchRgbTarget(target) {
+      rgbLabTarget = target;
+      updateLabTargetTabs();
+      syncLabInputsFromDraft();
     }
 
-    function onColorPickerChange(val) {
-      syncColorInputsFromHex(val);
+    function updateLabTargetTabs() {
+      document.getElementById("tabTargetAccent").classList.toggle("active", rgbLabTarget === "accent");
+      document.getElementById("tabTargetBg").classList.toggle("active", rgbLabTarget === "bg");
+      document.getElementById("tabTargetText").classList.toggle("active", rgbLabTarget === "text");
     }
 
-    function onHexInputChange(val) {
+    function getActiveDraftRgb() {
+      if (rgbLabTarget === "bg") return labDraft.bgRgb;
+      if (rgbLabTarget === "text") return labDraft.textRgb;
+      return labDraft.accentRgb;
+    }
+
+    function setActiveDraftRgb(r, g, b) {
+      const clean = { r: clampByte(r), g: clampByte(g), b: clampByte(b) };
+      if (rgbLabTarget === "bg") labDraft.bgRgb = clean;
+      else if (rgbLabTarget === "text") {
+        labDraft.textRgb = clean;
+        labDraft.autoFont = false;
+      } else {
+        labDraft.accentRgb = clean;
+      }
+      labDraft.preset = "custom_live";
+      renderThemeConfigToDom(labDraft);
+    }
+
+    function syncLabInputsFromDraft() {
+      const rgb = getActiveDraftRgb();
+      const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+      document.getElementById("labColorPicker").value = hex.toLowerCase();
+      document.getElementById("labHexInput").value = hex;
+      document.getElementById("labR").value = rgb.r;
+      document.getElementById("labG").value = rgb.g;
+      document.getElementById("labB").value = rgb.b;
+      document.getElementById("autoFontCheckbox").checked = !!labDraft.autoFont;
+    }
+
+    function onLabPickerChange(val) {
       const rgb = hexToRgb(val);
       if (!rgb) return;
-      document.getElementById("customColorPicker").value = rgbToHex(rgb.r, rgb.g, rgb.b).toLowerCase();
-      document.getElementById("rgbR").value = rgb.r;
-      document.getElementById("rgbG").value = rgb.g;
-      document.getElementById("rgbB").value = rgb.b;
+      document.getElementById("labHexInput").value = rgbToHex(rgb.r, rgb.g, rgb.b);
+      document.getElementById("labR").value = rgb.r;
+      document.getElementById("labG").value = rgb.g;
+      document.getElementById("labB").value = rgb.b;
+      setActiveDraftRgb(rgb.r, rgb.g, rgb.b);
     }
 
-    function onRgbInputChange() {
-      const r = clampByte(parseInt(document.getElementById("rgbR").value, 10));
-      const g = clampByte(parseInt(document.getElementById("rgbG").value, 10));
-      const b = clampByte(parseInt(document.getElementById("rgbB").value, 10));
+    function onLabHexChange(val) {
+      const rgb = hexToRgb(val);
+      if (!rgb) return;
+      document.getElementById("labColorPicker").value = rgbToHex(rgb.r, rgb.g, rgb.b).toLowerCase();
+      document.getElementById("labR").value = rgb.r;
+      document.getElementById("labG").value = rgb.g;
+      document.getElementById("labB").value = rgb.b;
+      setActiveDraftRgb(rgb.r, rgb.g, rgb.b);
+    }
+
+    function onLabRgbChange() {
+      const r = clampByte(parseInt(document.getElementById("labR").value, 10));
+      const g = clampByte(parseInt(document.getElementById("labG").value, 10));
+      const b = clampByte(parseInt(document.getElementById("labB").value, 10));
       const hex = rgbToHex(r, g, b);
-      document.getElementById("customColorPicker").value = hex.toLowerCase();
-      document.getElementById("customHexInput").value = hex;
+      document.getElementById("labColorPicker").value = hex.toLowerCase();
+      document.getElementById("labHexInput").value = hex;
+      setActiveDraftRgb(r, g, b);
     }
 
-    function applyThemePreset(mode) {
+    function toggleAutoFont(checked) {
+      labDraft.autoFont = !!checked;
+      if (labDraft.autoFont) {
+        const autoRgb = contrastingTextRgb(labDraft.bgRgb.r, labDraft.bgRgb.g, labDraft.bgRgb.b);
+        labDraft.textRgb = { ...autoRgb };
+        if (rgbLabTarget === "text") {
+          syncLabInputsFromDraft();
+        }
+      }
+      renderThemeConfigToDom(labDraft);
+    }
+
+    function saveAsMyCustomTheme() {
+      const savedCustom = {
+        accentRgb: { ...labDraft.accentRgb },
+        bgRgb: { ...labDraft.bgRgb },
+        textRgb: { ...labDraft.textRgb },
+        autoFont: !!labDraft.autoFont
+      };
       appState.theme = {
-        mode,
-        customHex: appState.theme?.customHex || "#EC4899"
+        preset: "saved",
+        accentRgb: { ...savedCustom.accentRgb },
+        bgRgb: { ...savedCustom.bgRgb },
+        textRgb: { ...savedCustom.textRgb },
+        autoFont: savedCustom.autoFont,
+        savedCustom
       };
       saveState();
-      applyThemeToDom();
-    }
-
-    function saveCustomRgbTheme() {
-      const r = clampByte(parseInt(document.getElementById("rgbR").value, 10));
-      const g = clampByte(parseInt(document.getElementById("rgbG").value, 10));
-      const b = clampByte(parseInt(document.getElementById("rgbB").value, 10));
-      const hex = rgbToHex(r, g, b);
-      appState.theme = {
-        mode: "custom",
-        customHex: hex
-      };
-      saveState();
-      applyThemeToDom();
+      renderThemeConfigToDom(appState.theme);
       closeModal("themeModal");
     }
 
@@ -1797,7 +1962,7 @@
     function openHistoryModal() {
       const listEl = document.getElementById("historyList");
       if (!appState.history.length) {
-        listEl.innerHTML = `<p style="color: var(--muted);">Belum ada riwayat latihan tersimpan. Selesaikan latihan hari ini lalu tekan tombol hijau di bagian bawah.</p>`;
+        listEl.innerHTML = `<p style="color: var(--muted);">Belum ada riwayat latihan tersimpan. Selesaikan latihan hari ini lalu tekan tombol di bagian bawah.</p>`;
       } else {
         listEl.innerHTML = appState.history.map(h => `
           <div class="history-item">
@@ -1835,11 +2000,14 @@
         const parsed = JSON.parse(raw);
         if (!parsed.program) throw new Error("Format tidak valid");
         appState = parsed;
-        if (!appState.theme) appState.theme = { mode: "night", customHex: "#EC4899" };
+        if (!appState.theme || !appState.theme.accentRgb) {
+          appState.theme = cloneTheme(PRESET_CONFIGS.black);
+        }
+        labDraft = cloneTheme(appState.theme);
         currentDay = appState.selectedDay || 1;
         restDuration = appState.restDuration || 180;
         saveState();
-        applyThemeToDom();
+        renderThemeConfigToDom(appState.theme);
         resetTimer();
         renderDayTabs();
         renderMain();
@@ -1983,7 +2151,7 @@
     }
 
     // INIT APP
-    applyThemeToDom();
+    renderThemeConfigToDom(appState.theme);
     renderDayTabs();
     renderMain();
     updateTimerUI();
