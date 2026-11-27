@@ -138,11 +138,31 @@
       gap: 8px;
     }
 
+    .day-banner-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .edit-title-btn {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .day-banner h2 {
       font-size: 1.3rem;
       font-weight: 900;
       color: var(--text);
       margin-bottom: 4px;
+      word-break: break-word;
     }
 
     .day-banner p { font-size: 0.95rem; color: var(--muted); }
@@ -902,6 +922,25 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="editTitleModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>✏️ Ubah / Hapus Judul Hari</h3>
+        <button class="close-modal" onclick="closeModal('editTitleModal')">✕</button>
+      </div>
+      <label style="font-size: 0.88rem; font-weight: 800;">Judul Hari (boleh dikosongin / dihapus):</label>
+      <input type="text" id="editDayTitleInput" class="custom-input" placeholder="Contoh: day 1 push+ trade mill" />
+      <label style="font-size: 0.88rem; font-weight: 800;">Subjudul / Fokus (opsional):</label>
+      <input type="text" id="editDaySubtitleInput" class="custom-input" placeholder="Contoh: Dada, Bahu, Triceps" />
+      <button class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 6px;" onclick="saveDayTitle()">
+        ✅ Simpan Judul
+      </button>
+      <button class="secondary-action-btn" onclick="resetDayTitleToDefault()">
+        ↩️ Balik ke Judul Asli
+      </button>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="addExModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -1245,6 +1284,36 @@
       appState.selectedDay = currentDay;
       appState.restDuration = restDuration;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function openEditTitleModal(dayNum) {
+      const dayObj = appState.program.find(d => d.day === dayNum);
+      if (!dayObj) return;
+      document.getElementById("editDayTitleInput").value = dayObj.title || "";
+      document.getElementById("editDaySubtitleInput").value = dayObj.subtitle || "";
+      document.getElementById("editTitleModal").classList.add("open");
+      setTimeout(() => document.getElementById("editDayTitleInput").focus(), 60);
+    }
+
+    function saveDayTitle() {
+      const dayObj = appState.program.find(d => d.day === currentDay);
+      if (!dayObj) return;
+      dayObj.title = document.getElementById("editDayTitleInput").value;
+      dayObj.subtitle = document.getElementById("editDaySubtitleInput").value;
+      saveState();
+      closeModal("editTitleModal");
+      renderMain();
+    }
+
+    function resetDayTitleToDefault() {
+      const dayObj = appState.program.find(d => d.day === currentDay);
+      const defObj = DEFAULT_PROGRAM.find(d => d.day === currentDay);
+      if (!dayObj || !defObj) return;
+      dayObj.title = defObj.title;
+      dayObj.subtitle = defObj.subtitle;
+      saveState();
+      closeModal("editTitleModal");
+      renderMain();
     }
 
     function clampByte(n) {
@@ -1604,10 +1673,13 @@
           <div class="day-banner">
             <div class="day-banner-top">
               <div>
-                <h2>${dayData.title}</h2>
-                <p>${dayData.subtitle}</p>
+                <h2>${dayData.title || ""}</h2>
+                ${dayData.subtitle ? `<p>${dayData.subtitle}</p>` : ""}
               </div>
-              <span class="session-badge">Rest Day</span>
+              <div class="day-banner-right">
+                <span class="session-badge">Rest Day</span>
+                <button class="edit-title-btn" onclick="openEditTitleModal(${dayData.day})">✏️ Edit Judul</button>
+              </div>
             </div>
           </div>
           <div class="special-card">
@@ -1651,10 +1723,13 @@
         <div class="day-banner">
           <div class="day-banner-top">
             <div>
-              <h2>${dayData.title}</h2>
-              <p>${dayData.subtitle}</p>
+              <h2>${dayData.title || ""}</h2>
+              ${dayData.subtitle ? `<p>${dayData.subtitle}</p>` : ""}
             </div>
-            <span class="session-badge">Pertemuan ke-${sessionCount + 1}</span>
+            <div class="day-banner-right">
+              <span class="session-badge">Pertemuan ke-${sessionCount + 1}</span>
+              <button class="edit-title-btn" onclick="openEditTitleModal(${dayData.day})">✏️ Edit Judul</button>
+            </div>
           </div>
           <div class="progress-wrap">
             <div class="progress-label">
@@ -1847,16 +1922,17 @@
       });
 
       appState.dailyHabits[`tm_${dayNum}`] = false;
+      const headingLabel = dayObj.title ? `${dayObj.title} (Pertemuan ke-${appState.daySessionCounts[dayKey]})` : `Day ${dayNum} (Pertemuan ke-${appState.daySessionCounts[dayKey]})`;
       appState.history.unshift({
         date: new Date().toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
-        dayTitle: `${dayObj.title} (Pertemuan ke-${appState.daySessionCounts[dayKey]})`,
+        dayTitle: headingLabel,
         totalVolume: Math.round(totalVolume),
         details: summaryLines
       });
 
       saveState();
       renderMain();
-      alert(`Mantap! ${dayObj.title} (Pertemuan ke-${appState.daySessionCounts[dayKey]}) tersimpan.\nTotal Volume: ${Math.round(totalVolume)} kg.`);
+      alert(`Mantap! ${headingLabel} tersimpan.\nTotal Volume: ${Math.round(totalVolume)} kg.`);
     }
 
     function openSwapModal(dayNum, exId) {
@@ -2107,8 +2183,10 @@
       } catch (e) {}
     }
 
-    function pulseVibrationOnce() {
-      if ("vibrate" in navigator) navigator.vibrate([450, 180, 450]);
+    function pulseExtremeVibration() {
+      if ("vibrate" in navigator) {
+        navigator.vibrate([1000, 90, 1000, 90, 1000]);
+      }
     }
 
     function triggerRestFinishedAlert() {
@@ -2119,7 +2197,7 @@
       document.getElementById("timerStartBtn").textContent = "Ulang";
 
       playSoftFinishBeep();
-      pulseVibrationOnce();
+      pulseExtremeVibration();
 
       clearInterval(vibrateLoopInterval);
       vibrateLoopInterval = setInterval(() => {
@@ -2127,8 +2205,8 @@
           stopAlertLoops();
           return;
         }
-        pulseVibrationOnce();
-      }, 2500);
+        pulseExtremeVibration();
+      }, 1400);
     }
 
     renderThemeConfigToDom(appState.theme);
