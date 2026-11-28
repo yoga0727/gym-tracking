@@ -220,7 +220,7 @@
     /* Header & Marquee */
     header {
       background: var(--card);
-      padding: 14px 16px 10px;
+      padding: 14px 16px 6px;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -422,7 +422,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 5px 0;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       position: relative;
     }
 
@@ -453,7 +453,8 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      overflow-y: visible;
+      padding: 4px 4px 12px;
       scrollbar-width: none;
     }
     .day-tabs::-webkit-scrollbar { display: none; }
@@ -488,11 +489,10 @@
     .day-banner {
       background: var(--card);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 16px var(--accent-soft);
+      box-shadow: inset 5px 0 0 var(--accent), 0 4px 16px var(--accent-soft);
     }
 
     .day-banner-top {
@@ -1669,7 +1669,7 @@
         <div class="profile-avatar-lg" id="profilePreviewAvatar">YN</div>
         <div>
           <div class="profile-hero-name" id="profilePreviewTitle">Yoga</div>
-          <div class="profile-hero-sub" id="profilePreviewMeta">Target: Bulking</div>
+          <div class="profile-hero-sub" id="profilePreviewMeta">Fokus: Bulking</div>
         </div>
       </div>
 
@@ -1685,32 +1685,33 @@
       </div>
 
       <div class="form-field" style="margin-bottom: 12px;">
-        <label>FOKUS / GOAL LATIHAN</label>
-        <select id="profileGoalInput" onchange="syncProfilePreview()">
-          <option value="Bulking">Bulking (Naik Massa Otot)</option>
-          <option value="Lean Bulk">Lean Bulk (Otot Naik, Lemak Terjaga)</option>
-          <option value="Strength">Strength (Fokus Kekuatan & Beban)</option>
-          <option value="Tone & Fit">Tone & Fit (Kencang & Bugar)</option>
-        </select>
+        <label>KETERANGAN FOKUS (BISA DIEDIT / DIHAPUS)</label>
+        <input type="text" id="profileGoalInput" list="goalSuggestionsList" placeholder="Kosongkan untuk menghapus keterangan fokus" maxlength="40" oninput="syncProfilePreview()" />
+        <datalist id="goalSuggestionsList">
+          <option value="Bulking"></option>
+          <option value="Lean Bulk"></option>
+          <option value="Strength"></option>
+          <option value="Tone & Fit"></option>
+        </datalist>
       </div>
 
       <hr style="border-color: var(--border); margin: 14px 0;">
 
-      <label style="font-size: 0.9rem; font-weight: 800;">Kustom Teks Bar Paling Atas:</label>
+      <label style="font-size: 0.9rem; font-weight: 800;">Kustom Judul & Tulisan Kecil Bar (Boleh Dikosongkan / Dihapus):</label>
       <div class="form-field" style="margin-top: 8px; margin-bottom: 10px;">
         <label>JUDUL UTAMA BAR</label>
-        <input type="text" id="customBrandTitleInput" placeholder="GYM TRACKER PRO" maxlength="40" />
+        <input type="text" id="customBrandTitleInput" placeholder="Kosongkan untuk menghapus judul bar" maxlength="45" />
       </div>
       <div class="form-field" style="margin-bottom: 12px;">
-        <label>KATA-KATA KECIL DI BAWAHNYA</label>
-        <input type="text" id="customBrandSubInput" placeholder="7 Days Program • Flexible Split" maxlength="65" />
+        <label>TULISAN KECIL DI BAWAHNYA</label>
+        <input type="text" id="customBrandSubInput" placeholder="Kosongkan untuk menghapus tulisan kecil" maxlength="70" />
       </div>
 
       <button type="button" class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 4px;" onclick="saveProfileAndBar()">
         ✅ Simpan Profil & Bar
       </button>
       <button type="button" class="secondary-action-btn" onclick="resetTopBarDefaults()">
-        ↩️ Balik ke Judul & Subjudul Bar Asli
+        ↩️ Balik ke Judul & Tulisan Kecil Bar Asli
       </button>
     </div>
   </div>
@@ -1783,13 +1784,13 @@
   <div class="modal-backdrop" id="editTitleModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>✏️ Ubah / Hapus Judul Hari</h3>
+        <h3>✏️ Edit / Hapus Judul & Tulisan Kecil</h3>
         <button class="close-modal" onclick="closeModal('editTitleModal')">✕</button>
       </div>
       <label style="font-size: 0.88rem; font-weight: 800;">Judul Hari (boleh dikosongin / dihapus):</label>
-      <input type="text" id="editDayTitleInput" class="custom-input" placeholder="Contoh: day 1 push+ trade mill" />
-      <label style="font-size: 0.88rem; font-weight: 800;">Subjudul / Fokus (opsional):</label>
-      <input type="text" id="editDaySubtitleInput" class="custom-input" placeholder="Contoh: Dada, Bahu, Triceps" />
+      <input type="text" id="editDayTitleInput" class="custom-input" placeholder="Kosongkan untuk menghapus judul hari" />
+      <label style="font-size: 0.88rem; font-weight: 800;">Tulisan Kecil / Subjudul (boleh dikosongin / dihapus):</label>
+      <input type="text" id="editDaySubtitleInput" class="custom-input" placeholder="Kosongkan untuk menghapus tulisan kecil" />
       <button class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 6px;" onclick="saveDayTitle()">
         ✅ Simpan Judul
       </button>
@@ -2414,7 +2415,7 @@
       } else {
         stateObj.profile.name = stateObj.profile.name !== undefined ? String(stateObj.profile.name) : "Yoga";
         stateObj.profile.age = stateObj.profile.age !== undefined ? String(stateObj.profile.age) : "";
-        stateObj.profile.goal = stateObj.profile.goal || "Bulking";
+        stateObj.profile.goal = stateObj.profile.goal !== undefined ? String(stateObj.profile.goal) : "Bulking";
         stateObj.profile.topTitle = stateObj.profile.topTitle !== undefined ? String(stateObj.profile.topTitle) : DEFAULT_TOP_TITLE;
         stateObj.profile.topSubtitle = stateObj.profile.topSubtitle !== undefined ? String(stateObj.profile.topSubtitle) : DEFAULT_TOP_SUBTITLE;
       }
@@ -2507,9 +2508,9 @@
     }
 
     function formatStyledTopTitle(rawTitle) {
-      const text = (rawTitle || "").trim();
-      if (!text) return `<span>${escapeHtml(DEFAULT_TOP_TITLE)}</span>`;
-      const words = text.split(/\s+/);
+      const text = rawTitle !== undefined ? String(rawTitle) : DEFAULT_TOP_TITLE;
+      if (!text.trim()) return "";
+      const words = text.trim().split(/\s+/);
       if (words.length >= 3) {
         const first = escapeHtml(words[0]);
         const mid = `<span style="color: var(--accent);">${escapeHtml(words[1])}</span>`;
@@ -2519,7 +2520,7 @@
       if (words.length === 2) {
         return `${escapeHtml(words[0])} <span style="color: var(--accent);">${escapeHtml(words[1])}</span>`;
       }
-      return `<span style="color: var(--accent);">${escapeHtml(text)}</span>`;
+      return `<span style="color: var(--accent);">${escapeHtml(text.trim())}</span>`;
     }
 
     function escapeHtml(str) {
@@ -2537,11 +2538,20 @@
       const hasAge = Number.isFinite(ageNum) && ageNum > 0;
       const goalText = (p.goal || "").trim();
 
-      const topTitleText = (p.topTitle || "").trim() || DEFAULT_TOP_TITLE;
+      const topTitleRaw = p.topTitle !== undefined ? String(p.topTitle) : DEFAULT_TOP_TITLE;
       const topSubText = p.topSubtitle !== undefined ? String(p.topSubtitle) : DEFAULT_TOP_SUBTITLE;
 
-      document.getElementById("topBarTitle").innerHTML = formatStyledTopTitle(topTitleText);
-      document.getElementById("gateBrandTitle").innerHTML = formatStyledTopTitle(topTitleText);
+      const titleEl = document.getElementById("topBarTitle");
+      const gateTitleEl = document.getElementById("gateBrandTitle");
+      if (topTitleRaw.trim()) {
+        titleEl.style.display = "block";
+        titleEl.innerHTML = formatStyledTopTitle(topTitleRaw);
+        gateTitleEl.style.display = "block";
+        gateTitleEl.innerHTML = formatStyledTopTitle(topTitleRaw);
+      } else {
+        titleEl.style.display = "none";
+        gateTitleEl.style.display = "none";
+      }
 
       const subEl = document.getElementById("topBarSubtitle");
       subEl.textContent = topSubText;
@@ -2555,7 +2565,8 @@
       if (hasAge) metaParts.push(`${ageNum} th`);
       if (goalText) metaParts.push(`Fokus ${goalText}`);
       const suffix = metaParts.length ? ` (${metaParts.join(" • ")})` : "";
-      const greetingMsg = `Hi, ${displayName}!${suffix}  ✦  ${topTitleText}  ✦  Tetap konsisten & jaga progresmu hari ini!`;
+      const brandLabel = topTitleRaw.trim() ? `  ✦  ${topTitleRaw.trim()}` : "";
+      const greetingMsg = `Hi, ${displayName}!${suffix}${brandLabel}  ✦  Tetap konsisten & jaga progresmu hari ini!`;
 
       document.getElementById("marqueeGreetingPrimary").textContent = greetingMsg;
       document.getElementById("marqueeGreetingSecondary").textContent = greetingMsg;
@@ -2564,13 +2575,13 @@
     window.syncProfilePreview = function () {
       const nameVal = (document.getElementById("profileNameInput").value || "").trim() || "Member";
       const ageVal = parseInt(document.getElementById("profileAgeInput").value, 10);
-      const goalVal = document.getElementById("profileGoalInput").value || "Bulking";
+      const goalVal = (document.getElementById("profileGoalInput").value || "").trim();
 
       document.getElementById("profilePreviewAvatar").textContent = getAvatarInitials(nameVal);
       document.getElementById("profilePreviewTitle").textContent = nameVal;
       const meta = [];
       if (Number.isFinite(ageVal) && ageVal > 0) meta.push(`${ageVal} tahun`);
-      meta.push(`Target: ${goalVal}`);
+      if (goalVal) meta.push(`Fokus: ${goalVal}`);
       document.getElementById("profilePreviewMeta").textContent = meta.join(" • ");
     };
 
@@ -2578,7 +2589,7 @@
       const p = appState.profile || {};
       document.getElementById("profileNameInput").value = p.name || "";
       document.getElementById("profileAgeInput").value = p.age || "";
-      document.getElementById("profileGoalInput").value = p.goal || "Bulking";
+      document.getElementById("profileGoalInput").value = p.goal !== undefined ? p.goal : "Bulking";
       document.getElementById("customBrandTitleInput").value = p.topTitle !== undefined ? p.topTitle : DEFAULT_TOP_TITLE;
       document.getElementById("customBrandSubInput").value = p.topSubtitle !== undefined ? p.topSubtitle : DEFAULT_TOP_SUBTITLE;
       window.syncProfilePreview();
@@ -2589,8 +2600,8 @@
       appState.profile = {
         name: document.getElementById("profileNameInput").value.trim(),
         age: document.getElementById("profileAgeInput").value.trim(),
-        goal: document.getElementById("profileGoalInput").value,
-        topTitle: document.getElementById("customBrandTitleInput").value.trim() || DEFAULT_TOP_TITLE,
+        goal: document.getElementById("profileGoalInput").value.trim(),
+        topTitle: document.getElementById("customBrandTitleInput").value.trim(),
         topSubtitle: document.getElementById("customBrandSubInput").value
       };
       saveState(true);
@@ -2725,8 +2736,8 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
     window.openEditTitleModal = function (dayNum) {
       const dayObj = appState.program.find(d => d.day === dayNum);
       if (!dayObj) return;
-      document.getElementById("editDayTitleInput").value = dayObj.title || "";
-      document.getElementById("editDaySubtitleInput").value = dayObj.subtitle || "";
+      document.getElementById("editDayTitleInput").value = dayObj.title !== undefined ? dayObj.title : "";
+      document.getElementById("editDaySubtitleInput").value = dayObj.subtitle !== undefined ? dayObj.subtitle : "";
       document.getElementById("editTitleModal").classList.add("open");
       setTimeout(() => document.getElementById("editDayTitleInput").focus(), 60);
     };
@@ -3246,6 +3257,8 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       const main = document.getElementById("mainContainer");
       const dayData = appState.program.find(d => d.day === currentDay);
       const sessionCount = appState.daySessionCounts[`day_${dayData.day}`] || 0;
+      const goalVal = (appState.profile?.goal || "").trim();
+      const goalSuffix = goalVal ? ` & ${goalVal}` : "";
 
       if (dayData.type === "rest") {
         const habits = appState.dailyHabits[`day_${dayData.day}`] || {};
@@ -3253,8 +3266,8 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
           <div class="day-banner">
             <div class="day-banner-top">
               <div class="day-banner-title-col">
-                <h2>${escapeHtml(dayData.title || "")}</h2>
-                ${dayData.subtitle ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
+                ${(dayData.title || "").trim() ? `<h2>${escapeHtml(dayData.title)}</h2>` : ""}
+                ${(dayData.subtitle || "").trim() ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
               </div>
               <div class="day-banner-right">
                 <span class="session-badge">Rest Day</span>
@@ -3270,7 +3283,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
             <h3>✅ Checklist Wajib (Tips Penting)</h3>
             <label class="habit-item">
               <input type="checkbox" ${habits.h1 ? 'checked' : ''} onchange="toggleHabit('day_${dayData.day}', 'h1', this.checked)">
-              <span>Jaga pola makan tinggi protein & surplus bulking</span>
+              <span>Jaga pola makan tinggi protein${escapeHtml(goalSuffix)}</span>
             </label>
             <label class="habit-item">
               <input type="checkbox" ${habits.h2 ? 'checked' : ''} onchange="toggleHabit('day_${dayData.day}', 'h2', this.checked)">
@@ -3305,8 +3318,8 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         <div class="day-banner">
           <div class="day-banner-top">
             <div class="day-banner-title-col">
-              <h2>${escapeHtml(dayData.title || "")}</h2>
-              ${dayData.subtitle ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
+              ${(dayData.title || "").trim() ? `<h2>${escapeHtml(dayData.title)}</h2>` : ""}
+              ${(dayData.subtitle || "").trim() ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
             </div>
             <div class="day-banner-right">
               <span class="session-badge">Pertemuan ke-${sessionCount + 1}</span>
@@ -3535,7 +3548,9 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         });
       }
 
-      const headingLabel = dayObj.title ? `${dayObj.title} (Pertemuan ke-${appState.daySessionCounts[dayKey]})` : `Day ${dayNum} (Pertemuan ke-${appState.daySessionCounts[dayKey]})`;
+      const headingLabel = (dayObj.title || "").trim()
+        ? `${dayObj.title.trim()} (Pertemuan ke-${appState.daySessionCounts[dayKey]})`
+        : `Day ${dayNum} (Pertemuan ke-${appState.daySessionCounts[dayKey]})`;
       appState.history.unshift({
         date: new Date().toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
         dayTitle: headingLabel,
