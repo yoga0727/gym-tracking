@@ -217,7 +217,7 @@
       text-align: center;
     }
 
-    /* Header & Marquee */
+    /* Header & Tabs */
     header {
       background: var(--card);
       padding: 14px 16px 6px;
@@ -232,7 +232,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       gap: 10px;
       min-width: 0;
     }
@@ -412,41 +412,6 @@
       background: rgba(34, 197, 94, 0.16);
       color: var(--green);
       border-color: var(--green);
-    }
-
-    /* Right-to-Left Greeting Marquee */
-    .greeting-marquee {
-      width: 100%;
-      overflow: hidden;
-      background: var(--card-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 0;
-      margin-bottom: 8px;
-      position: relative;
-    }
-
-    .greeting-track {
-      display: inline-flex;
-      white-space: nowrap;
-      will-change: transform;
-      animation: marqueeRightToLeft 15s linear infinite;
-    }
-
-    .greeting-marquee:hover .greeting-track {
-      animation-play-state: paused;
-    }
-
-    .greeting-text {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text);
-      padding-right: 48px;
-    }
-
-    @keyframes marqueeRightToLeft {
-      0% { transform: translateX(35%); }
-      100% { transform: translateX(-100%); }
     }
 
     .day-tabs {
@@ -1621,13 +1586,6 @@
       </div>
     </div>
 
-    <div class="greeting-marquee" aria-label="Sapaan pengguna">
-      <div class="greeting-track">
-        <span class="greeting-text" id="marqueeGreetingPrimary">Hi, Yoga!</span>
-        <span class="greeting-text" id="marqueeGreetingSecondary">Hi, Yoga!</span>
-      </div>
-    </div>
-
     <div class="day-tabs" id="dayTabs"></div>
   </header>
 
@@ -1676,7 +1634,7 @@
       <div class="form-grid-2">
         <div class="form-field">
           <label>NAMA PANGGILAN</label>
-          <input type="text" id="profileNameInput" placeholder="Contoh: rissa.cantikk!" maxlength="36" oninput="syncProfilePreview()" />
+          <input type="text" id="profileNameInput" placeholder="Contoh: Yoga" maxlength="36" oninput="syncProfilePreview()" />
         </div>
         <div class="form-field">
           <label>UMUR (TAHUN)</label>
@@ -2534,10 +2492,6 @@
     function applyProfileAndBarToDom() {
       const p = appState.profile || {};
       const displayName = (p.name || "").trim() || "Member";
-      const ageNum = parseInt(p.age, 10);
-      const hasAge = Number.isFinite(ageNum) && ageNum > 0;
-      const goalText = (p.goal || "").trim();
-
       const topTitleRaw = p.topTitle !== undefined ? String(p.topTitle) : DEFAULT_TOP_TITLE;
       const topSubText = p.topSubtitle !== undefined ? String(p.topSubtitle) : DEFAULT_TOP_SUBTITLE;
 
@@ -2560,16 +2514,6 @@
       const initials = getAvatarInitials(displayName);
       document.getElementById("headerAvatarBadge").textContent = initials;
       document.getElementById("headerAvatarName").textContent = displayName;
-
-      const metaParts = [];
-      if (hasAge) metaParts.push(`${ageNum} th`);
-      if (goalText) metaParts.push(`Fokus ${goalText}`);
-      const suffix = metaParts.length ? ` (${metaParts.join(" • ")})` : "";
-      const brandLabel = topTitleRaw.trim() ? `  ✦  ${topTitleRaw.trim()}` : "";
-      const greetingMsg = `Hi, ${displayName}!${suffix}${brandLabel}  ✦  Tetap konsisten & jaga progresmu hari ini!`;
-
-      document.getElementById("marqueeGreetingPrimary").textContent = greetingMsg;
-      document.getElementById("marqueeGreetingSecondary").textContent = greetingMsg;
     }
 
     window.syncProfilePreview = function () {
@@ -2606,6 +2550,7 @@
       };
       saveState(true);
       applyProfileAndBarToDom();
+      renderMain();
       closeModal("profileModal");
     };
 
