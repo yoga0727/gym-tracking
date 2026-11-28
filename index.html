@@ -35,36 +35,277 @@
       color: var(--text);
       padding-bottom: 168px;
       line-height: 1.45;
+      overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    body.gate-locked {
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    body.gate-locked header,
+    body.gate-locked main,
+    body.gate-locked .timer-dock {
+      display: none !important;
+    }
+
+    /* Professional Login Gate */
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 85% 12%, var(--accent-soft), transparent 48%),
+        radial-gradient(circle at 15% 90%, rgba(34, 197, 94, 0.08), transparent 45%),
+        var(--bg);
+      overflow-y: auto;
+    }
+
+    .login-gate.active {
+      display: flex;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .gate-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .gate-brand {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .gate-brand span {
+      color: var(--accent);
+    }
+
+    .gate-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+
+    .gate-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .gate-feat {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .gate-feat-icon {
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .gate-feat-text {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .gate-google-btn {
+      width: 100%;
+      background: var(--text);
+      color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .gate-google-btn:active {
+      transform: scale(0.98);
+    }
+
+    .gate-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .gate-divider::before,
+    .gate-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .auth-mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-mode-tab.active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .gate-status-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Header & Marquee */
     header {
       background: var(--card);
-      padding: 16px 16px 12px;
+      padding: 14px 16px 10px;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
+      max-width: 100%;
     }
 
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-block {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
     }
 
     .brand-title {
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-title span { color: var(--accent); }
-    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .brand-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .avatar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 9px 4px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      max-width: 120px;
+    }
+
+    .avatar-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .avatar-chip-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .menu-wrapper {
       position: relative;
@@ -73,8 +314,8 @@
 
     .hamburger-btn {
       position: relative;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
@@ -86,14 +327,8 @@
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .hamburger-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .hamburger-btn:active {
-      transform: scale(0.95);
-    }
-
+    .hamburger-btn:hover { border-color: var(--accent); }
+    .hamburger-btn:active { transform: scale(0.95); }
     .hamburger-btn.open {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -115,7 +350,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 224px;
+      width: 236px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -142,22 +377,20 @@
       background: transparent;
       border: none;
       color: var(--text);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       text-align: left;
       transition: background 0.14s ease;
     }
 
-    .dropdown-item:hover {
-      background: var(--card-elevated);
-    }
+    .dropdown-item:hover { background: var(--card-elevated); }
 
     .dropdown-item-left {
       display: flex;
@@ -179,6 +412,41 @@
       background: rgba(34, 197, 94, 0.16);
       color: var(--green);
       border-color: var(--green);
+    }
+
+    /* Right-to-Left Greeting Marquee */
+    .greeting-marquee {
+      width: 100%;
+      overflow: hidden;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 0;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .greeting-track {
+      display: inline-flex;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeRightToLeft 15s linear infinite;
+    }
+
+    .greeting-marquee:hover .greeting-track {
+      animation-play-state: paused;
+    }
+
+    .greeting-text {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      padding-right: 48px;
+    }
+
+    @keyframes marqueeRightToLeft {
+      0% { transform: translateX(35%); }
+      100% { transform: translateX(-100%); }
     }
 
     .day-tabs {
@@ -214,6 +482,7 @@
       max-width: 680px;
       margin: 0 auto;
       padding: 16px;
+      min-width: 0;
     }
 
     .day-banner {
@@ -231,6 +500,12 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
+      min-width: 0;
+    }
+
+    .day-banner-title-col {
+      min-width: 0;
+      flex: 1;
     }
 
     .day-banner-right {
@@ -250,17 +525,22 @@
       font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .day-banner h2 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
       color: var(--text);
       margin-bottom: 4px;
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
-    .day-banner p { font-size: 0.95rem; color: var(--muted); }
+    .day-banner p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
 
     .session-badge {
       background: var(--accent);
@@ -300,9 +580,10 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
       transition: border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
     }
 
     .exercise-card.alert-red {
@@ -349,8 +630,14 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .ex-title-col {
+      min-width: 0;
+      flex: 1;
     }
 
     .ex-num {
@@ -366,11 +653,12 @@
     }
 
     .ex-name {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--text);
       display: inline;
       vertical-align: middle;
+      overflow-wrap: anywhere;
     }
 
     .temp-tag {
@@ -387,7 +675,7 @@
     }
 
     .ex-meta {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text);
       opacity: 0.9;
       margin-top: 6px;
@@ -395,70 +683,77 @@
     }
 
     .ex-last-record {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       margin-top: 3px;
     }
 
-    .ex-card-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .ex-card-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .swap-btn {
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .del-btn {
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: var(--text);
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .weight-box {
       background: var(--card-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       margin: 12px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .weight-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       font-weight: 700;
       letter-spacing: 0.3px;
     }
 
     .weight-display {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--text);
     }
 
-    .weight-controls { display: flex; gap: 8px; align-items: center; }
+    .weight-controls { display: flex; gap: 6px; align-items: center; }
 
     .step-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      min-width: 68px;
-      height: 46px;
+      min-width: 60px;
+      height: 44px;
       border-radius: 11px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -480,12 +775,12 @@
 
     .set-row {
       display: grid;
-      grid-template-columns: 62px 1fr 44px 36px;
+      grid-template-columns: 56px 1fr 40px 34px;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--card-elevated);
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 12px;
     }
 
@@ -494,44 +789,44 @@
       border-color: var(--green);
     }
 
-    .set-title { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+    .set-title { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
     .set-row.done .set-title { color: var(--green); }
 
     .reps-control {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .rep-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .rep-val {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text);
-      min-width: 56px;
+      min-width: 52px;
       text-align: center;
     }
 
     .check-btn {
-      width: 42px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 900;
       cursor: pointer;
       justify-self: end;
@@ -544,13 +839,13 @@
     }
 
     .remove-set-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -617,9 +912,10 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
-    .special-card h3 { font-size: 1.15rem; margin-bottom: 0; color: var(--text); }
+    .special-card h3 { font-size: 1.12rem; margin-bottom: 0; color: var(--text); }
 
     .cardio-row {
       display: flex;
@@ -645,9 +941,10 @@
       flex: 1;
       min-width: 0;
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text);
+      overflow-wrap: anywhere;
     }
 
     .cardio-label input {
@@ -692,13 +989,13 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-top: 8px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
     }
 
-    .habit-item input { width: 22px; height: 22px; accent-color: var(--accent); }
+    .habit-item input { width: 22px; height: 22px; accent-color: var(--accent); flex-shrink: 0; }
 
     .rec-box {
       background: var(--card-elevated);
@@ -755,7 +1052,7 @@
       border: none;
       padding: 16px;
       border-radius: 14px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.4px;
       cursor: pointer;
@@ -800,7 +1097,7 @@
 
     .timer-inner {
       width: 100%;
-      max-width: 100%;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -885,7 +1182,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 120;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -896,7 +1193,7 @@
       color: var(--text);
       border-radius: 18px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 20px;
@@ -922,6 +1219,43 @@
       cursor: pointer;
     }
 
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-hero-name {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .profile-hero-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -938,11 +1272,11 @@
       margin-bottom: 4px;
     }
 
-    .form-field input {
+    .form-field input,
+    .form-field select {
       width: 100%;
-      padding: 11px 8px;
-      text-align: center;
-      font-size: 1.05rem;
+      padding: 11px 10px;
+      font-size: 0.98rem;
       font-weight: 800;
       background: var(--card-elevated);
       border: 1px solid var(--border);
@@ -1097,9 +1431,22 @@
       border: 1px solid var(--border);
       background: var(--card-elevated);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.96rem;
       margin-top: 6px;
       margin-bottom: 10px;
+    }
+
+    .prompt-preview {
+      width: 100%;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-elevated);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin: 8px 0 10px;
+      resize: vertical;
     }
 
     .time-inputs-grid {
@@ -1155,57 +1502,132 @@
 </head>
 <body>
 
+  <!-- Login Gate (Auto-Login when session exists) -->
+  <section class="login-gate" id="loginGateScreen" aria-label="Halaman Masuk">
+    <div class="gate-card">
+      <div class="gate-top-pill">☁️ Cloud Sync • Auto Login</div>
+      <div class="gate-brand" id="gateBrandTitle">GYM <span>TRACKER</span> PRO</div>
+      <p class="gate-subtitle">
+        Masuk dulu untuk membuka jadwal latihan, profil, dan riwayat tersinkron otomatis di semua perangkat.
+      </p>
+
+      <div class="gate-features">
+        <div class="gate-feat">
+          <span class="gate-feat-icon">⚡</span>
+          <span class="gate-feat-text">Auto Login</span>
+        </div>
+        <div class="gate-feat">
+          <span class="gate-feat-icon">🔄</span>
+          <span class="gate-feat-text">Cloud Sync</span>
+        </div>
+        <div class="gate-feat">
+          <span class="gate-feat-icon">🤖</span>
+          <span class="gate-feat-text">JSON AI</span>
+        </div>
+      </div>
+
+      <button type="button" class="gate-google-btn" onclick="loginWithGoogle()">
+        <span>🌐</span>
+        <span>Masuk dengan Google</span>
+      </button>
+
+      <div class="gate-divider">Atau Email & Password</div>
+
+      <div class="auth-mode-tabs">
+        <button type="button" class="auth-mode-tab active" id="gateTabLogin" onclick="switchGateAuthMode('login')">Masuk</button>
+        <button type="button" class="auth-mode-tab" id="gateTabRegister" onclick="switchGateAuthMode('register')">Daftar Akun</button>
+      </div>
+
+      <input type="email" id="gateEmailInput" class="custom-input" placeholder="nama@email.com" autocomplete="email" />
+      <input type="password" id="gatePasswordInput" class="custom-input" placeholder="Password (min. 6 karakter)" autocomplete="current-password" />
+
+      <button type="button" class="finish-btn" id="gateSubmitBtn" style="padding: 13px; font-size: 0.95rem; margin-top: 2px;" onclick="submitGateEmailAuth()">
+        🔓 Masuk Sekarang
+      </button>
+
+      <div class="gate-status-note" id="gateStatusNote">Memeriksa sesi login...</div>
+    </div>
+  </section>
+
   <header>
     <div class="header-top">
-      <div>
-        <div class="brand-title">GYM <span>TRACKER</span> PRO</div>
-        <div class="brand-sub">7 Days Program • Flexible Split</div>
+      <div class="brand-block">
+        <div class="brand-title" id="topBarTitle">GYM <span>TRACKER</span> PRO</div>
+        <div class="brand-sub" id="topBarSubtitle">7 Days Program • Flexible Split</div>
       </div>
-      <div class="menu-wrapper" id="headerMenuWrapper">
-        <button
-          type="button"
-          class="hamburger-btn"
-          id="hamburgerBtn"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          onclick="toggleHeaderMenu(event)"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+
+      <div class="header-right-group">
+        <button type="button" class="avatar-chip" id="headerAvatarChip" onclick="openProfileModal()" title="Buka Profil">
+          <span class="avatar-badge" id="headerAvatarBadge">YN</span>
+          <span class="avatar-chip-name" id="headerAvatarName">Yoga</span>
         </button>
 
-        <div class="dropdown-menu" id="headerDropdownMenu" role="menu">
-          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openAccountModal)">
-            <span class="dropdown-item-left">
-              <span>🔐</span>
-              <span>Akun</span>
-            </span>
-            <span class="dropdown-badge" id="accountMenuBadge">Off</span>
+        <div class="menu-wrapper" id="headerMenuWrapper">
+          <button
+            type="button"
+            class="hamburger-btn"
+            id="hamburgerBtn"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            onclick="toggleHeaderMenu(event)"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
           </button>
-          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openThemeModal)">
-            <span class="dropdown-item-left">
-              <span>🎨</span>
-              <span>Tema</span>
-            </span>
-          </button>
-          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openHistoryModal)">
-            <span class="dropdown-item-left">
-              <span>📜</span>
-              <span>Riwayat</span>
-            </span>
-          </button>
-          <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openBackupModal)">
-            <span class="dropdown-item-left">
-              <span>💾</span>
-              <span>Backup</span>
-            </span>
-          </button>
+
+          <div class="dropdown-menu" id="headerDropdownMenu" role="menu">
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openProfileModal)">
+              <span class="dropdown-item-left">
+                <span>👤</span>
+                <span>Profil & Bar</span>
+              </span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openAiJsonModal)">
+              <span class="dropdown-item-left">
+                <span>🤖</span>
+                <span>Prompt & JSON AI</span>
+              </span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openAccountModal)">
+              <span class="dropdown-item-left">
+                <span>🔐</span>
+                <span>Akun & Sync</span>
+              </span>
+              <span class="dropdown-badge" id="accountMenuBadge">Off</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openThemeModal)">
+              <span class="dropdown-item-left">
+                <span>🎨</span>
+                <span>Tema</span>
+              </span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openHistoryModal)">
+              <span class="dropdown-item-left">
+                <span>📜</span>
+                <span>Riwayat</span>
+              </span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openBackupModal)">
+              <span class="dropdown-item-left">
+                <span>💾</span>
+                <span>Backup</span>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="greeting-marquee" aria-label="Sapaan pengguna">
+      <div class="greeting-track">
+        <span class="greeting-text" id="marqueeGreetingPrimary">Hi, Yoga!</span>
+        <span class="greeting-text" id="marqueeGreetingSecondary">Hi, Yoga!</span>
+      </div>
+    </div>
+
     <div class="day-tabs" id="dayTabs"></div>
   </header>
 
@@ -1235,13 +1657,98 @@
     </div>
   </div>
 
+  <!-- Profile & Top Bar Customizer Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>👤 Profil & Kustom Bar</h3>
+        <button class="close-modal" onclick="closeModal('profileModal')">✕</button>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-avatar-lg" id="profilePreviewAvatar">YN</div>
+        <div>
+          <div class="profile-hero-name" id="profilePreviewTitle">Yoga</div>
+          <div class="profile-hero-sub" id="profilePreviewMeta">Target: Bulking</div>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>NAMA PANGGILAN</label>
+          <input type="text" id="profileNameInput" placeholder="Contoh: rissa.cantikk!" maxlength="36" oninput="syncProfilePreview()" />
+        </div>
+        <div class="form-field">
+          <label>UMUR (TAHUN)</label>
+          <input type="number" id="profileAgeInput" min="10" max="99" placeholder="Contoh: 22" oninput="syncProfilePreview()" />
+        </div>
+      </div>
+
+      <div class="form-field" style="margin-bottom: 12px;">
+        <label>FOKUS / GOAL LATIHAN</label>
+        <select id="profileGoalInput" onchange="syncProfilePreview()">
+          <option value="Bulking">Bulking (Naik Massa Otot)</option>
+          <option value="Lean Bulk">Lean Bulk (Otot Naik, Lemak Terjaga)</option>
+          <option value="Strength">Strength (Fokus Kekuatan & Beban)</option>
+          <option value="Tone & Fit">Tone & Fit (Kencang & Bugar)</option>
+        </select>
+      </div>
+
+      <hr style="border-color: var(--border); margin: 14px 0;">
+
+      <label style="font-size: 0.9rem; font-weight: 800;">Kustom Teks Bar Paling Atas:</label>
+      <div class="form-field" style="margin-top: 8px; margin-bottom: 10px;">
+        <label>JUDUL UTAMA BAR</label>
+        <input type="text" id="customBrandTitleInput" placeholder="GYM TRACKER PRO" maxlength="40" />
+      </div>
+      <div class="form-field" style="margin-bottom: 12px;">
+        <label>KATA-KATA KECIL DI BAWAHNYA</label>
+        <input type="text" id="customBrandSubInput" placeholder="7 Days Program • Flexible Split" maxlength="65" />
+      </div>
+
+      <button type="button" class="finish-btn" style="padding: 12px; font-size: 0.96rem; margin-top: 4px;" onclick="saveProfileAndBar()">
+        ✅ Simpan Profil & Bar
+      </button>
+      <button type="button" class="secondary-action-btn" onclick="resetTopBarDefaults()">
+        ↩️ Balik ke Judul & Subjudul Bar Asli
+      </button>
+    </div>
+  </div>
+
+  <!-- Copy Prompt & Auto-Import JSON Modal -->
+  <div class="modal-backdrop" id="aiJsonModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🤖 Prompt & Auto-Import JSON</h3>
+        <button class="close-modal" onclick="closeModal('aiJsonModal')">✕</button>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--muted);">
+        Punya jadwal baru dari chat, foto, atau PDF? Salin prompt di bawah ke AI, lalu <strong>paste hasil JSON-nya</strong> di kolom bawah agar otomatis masuk ke jadwal web.
+      </p>
+
+      <textarea id="aiPromptTemplateBox" class="prompt-preview" rows="6" readonly></textarea>
+      <button type="button" class="secondary-action-btn" style="margin-top: 0; margin-bottom: 14px;" onclick="copyAiPromptTemplate()">
+        📋 Copy Prompt JSON untuk AI
+      </button>
+
+      <label style="font-size: 0.88rem; font-weight: 800;">Paste Hasil JSON dari AI:</label>
+      <textarea id="aiJsonPasteInput" class="custom-input" rows="5" placeholder='Tempel JSON dari AI di sini (bisa 1 hari atau daftar hari)...'></textarea>
+
+      <button type="button" class="finish-btn" style="padding: 12px; font-size: 0.95rem; margin-top: 2px;" onclick="applyAiGeneratedJson()">
+        ⚡ Convert & Masukkan ke Jadwal Web
+      </button>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🔐 Akun & Sync Firebase</h3>
         <button class="close-modal" onclick="closeModal('accountModal')">✕</button>
       </div>
-      <div class="sync-pill" id="accountStatusBox">Status: Mode Lokal (Belum login Firebase)</div>
+      <div class="sync-pill" id="accountStatusBox">Status: Auto-login aktif saat sesi tersedia</div>
 
       <div id="loggedOutView">
         <label style="font-size: 0.88rem; font-weight: 800;">Email:</label>
@@ -1267,7 +1774,7 @@
           ⬇️ Tarik Data Terbaru dari Cloud
         </button>
         <button class="del-btn" style="width: 100%; padding: 12px; font-size: 0.92rem; font-weight: 800; margin-top: 10px;" onclick="logoutAccount()">
-          🚪 Keluar Akun
+          🚪 Keluar Akun (Kunci ke Halaman Login)
         </button>
       </div>
     </div>
@@ -1324,7 +1831,7 @@
       </div>
 
       <div class="rec-box">
-        <div class="rec-box-title" id="cardioRecTitle">💡 Rekomendasi Terbaik Setelah Gym (Bulking)</div>
+        <div class="rec-box-title" id="cardioRecTitle">💡 Rekomendasi Terbaik Setelah Gym</div>
         <div class="rec-box-desc" id="cardioRecDesc"></div>
         <div class="rec-chips" id="cardioRecChips"></div>
       </div>
@@ -1346,7 +1853,7 @@
       <label style="font-size: 0.88rem; font-weight: 800; color: var(--muted);">Preset Cepat (Sekali Klik):</label>
       <div class="theme-grid">
         <button class="theme-preset-btn" id="presetBlackBtn" onclick="applyPreset('black')">🖤 Hitam (Awal)</button>
-        <button class="theme-preset-btn" id="presetPinkBtn" onclick="applyPreset('pink')">🩷 Pink (Cewek)</button>
+        <button class="theme-preset-btn" id="presetPinkBtn" onclick="applyPreset('pink')">🩷 Pink</button>
         <button class="theme-preset-btn" id="presetDayBtn" onclick="applyPreset('day')">☀️ Siang</button>
         <button class="theme-preset-btn" id="presetSavedBtn" onclick="applyPreset('saved')">⭐ Racikan Gw</button>
       </div>
@@ -1473,6 +1980,8 @@
     import {
       getAuth,
       onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       signOut,
@@ -1500,19 +2009,46 @@
       FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("ISI_")
     );
 
+    const DEFAULT_TOP_TITLE = "GYM TRACKER PRO";
+    const DEFAULT_TOP_SUBTITLE = "7 Days Program • Flexible Split";
+
     let fbAuth = null;
     let fbDb = null;
     let currentUser = null;
+    let gateAuthMode = "login";
+
+    function syncLoginGateVisibility() {
+      const gate = document.getElementById("loginGateScreen");
+      const statusNote = document.getElementById("gateStatusNote");
+
+      if (!isFirebaseConfigured) {
+        gate.classList.remove("active");
+        document.body.classList.remove("gate-locked");
+        return;
+      }
+
+      if (currentUser) {
+        gate.classList.remove("active");
+        document.body.classList.remove("gate-locked");
+      } else {
+        gate.classList.add("active");
+        document.body.classList.add("gate-locked");
+        statusNote.textContent = "Auto-login aktif: sesi tersimpan akan masuk otomatis saat terdeteksi.";
+      }
+    }
 
     if (isFirebaseConfigured) {
       try {
         const fbApp = initializeApp(FIREBASE_CONFIG);
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
+        setPersistence(fbAuth, browserLocalPersistence).catch(() => {});
+        syncLoginGateVisibility();
 
         onAuthStateChanged(fbAuth, async (user) => {
           currentUser = user;
           updateAccountUI();
+          syncLoginGateVisibility();
           if (user) {
             await pullFromCloud(false);
           }
@@ -1521,6 +2057,37 @@
         console.warn("Firebase init gagal:", e);
       }
     }
+
+    window.switchGateAuthMode = function (mode) {
+      gateAuthMode = mode === "register" ? "register" : "login";
+      document.getElementById("gateTabLogin").classList.toggle("active", gateAuthMode === "login");
+      document.getElementById("gateTabRegister").classList.toggle("active", gateAuthMode === "register");
+      document.getElementById("gateSubmitBtn").textContent = gateAuthMode === "register"
+        ? "✨ Daftar & Masuk"
+        : "🔓 Masuk Sekarang";
+    };
+
+    window.submitGateEmailAuth = async function () {
+      const email = document.getElementById("gateEmailInput").value.trim();
+      const pass = document.getElementById("gatePasswordInput").value;
+      if (!email || pass.length < 6) {
+        alert("Isi email valid dan password minimal 6 karakter.");
+        return;
+      }
+      if (!isFirebaseConfigured || !fbAuth) {
+        alert("Konfigurasi Firebase belum aktif.");
+        return;
+      }
+      try {
+        if (gateAuthMode === "register") {
+          await createUserWithEmailAndPassword(fbAuth, email, pass);
+        } else {
+          await signInWithEmailAndPassword(fbAuth, email, pass);
+        }
+      } catch (e) {
+        alert("Gagal autentikasi: " + (e.message || e));
+      }
+    };
 
     function setHeaderMenuOpen(open) {
       const btn = document.getElementById("hamburgerBtn");
@@ -1566,7 +2133,7 @@
         btn.classList.remove("auth-active");
         badge.textContent = "Lokal";
         badge.classList.remove("active");
-        statusBox.textContent = "Status: FIREBASE_CONFIG belum diisi di kode (masih mode lokal)";
+        statusBox.textContent = "Status: Mode lokal";
         loggedOutView.style.display = "block";
         loggedInView.style.display = "none";
         return;
@@ -1577,14 +2144,14 @@
         btn.classList.add("auth-active");
         badge.textContent = "Aktif";
         badge.classList.add("active");
-        statusBox.textContent = `Login sebagai: ${label} • Cloud sync aktif`;
+        statusBox.textContent = `Auto-login aktif • ${label}`;
         loggedOutView.style.display = "none";
         loggedInView.style.display = "block";
       } else {
         btn.classList.remove("auth-active");
         badge.textContent = "Masuk";
         badge.classList.remove("active");
-        statusBox.textContent = "Status: Belum login (data tersimpan di HP ini saja)";
+        statusBox.textContent = "Status: Belum login";
         loggedOutView.style.display = "block";
         loggedInView.style.display = "none";
       }
@@ -1596,10 +2163,7 @@
     };
 
     window.loginWithEmail = async function () {
-      if (!isFirebaseConfigured || !fbAuth) {
-        alert("Isi dulu FIREBASE_CONFIG di kode index.html.");
-        return;
-      }
+      if (!isFirebaseConfigured || !fbAuth) return;
       const email = document.getElementById("authEmailInput").value.trim();
       const pass = document.getElementById("authPasswordInput").value;
       if (!email || !pass) {
@@ -1615,10 +2179,7 @@
     };
 
     window.registerWithEmail = async function () {
-      if (!isFirebaseConfigured || !fbAuth) {
-        alert("Isi dulu FIREBASE_CONFIG di kode index.html.");
-        return;
-      }
+      if (!isFirebaseConfigured || !fbAuth) return;
       const email = document.getElementById("authEmailInput").value.trim();
       const pass = document.getElementById("authPasswordInput").value;
       if (!email || pass.length < 6) {
@@ -1634,10 +2195,7 @@
     };
 
     window.loginWithGoogle = async function () {
-      if (!isFirebaseConfigured || !fbAuth) {
-        alert("Isi dulu FIREBASE_CONFIG di kode index.html.");
-        return;
-      }
+      if (!isFirebaseConfigured || !fbAuth) return;
       try {
         const provider = new GoogleAuthProvider();
         await signInWithPopup(fbAuth, provider);
@@ -1680,12 +2238,12 @@
           const cloudState = JSON.parse(snap.data().payloadJson);
           if (cloudState && cloudState.program) {
             appState = cloudState;
-            normalizeProgramCardio(appState.program);
-            if (!appState.theme || !appState.theme.accentRgb) appState.theme = cloneTheme(PRESET_CONFIGS.black);
+            normalizeAppState(appState);
             labDraft = cloneTheme(appState.theme);
             currentDay = appState.selectedDay || 1;
             restDuration = appState.restDuration || 180;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            applyProfileAndBarToDom();
             renderThemeConfigToDom(appState.theme);
             resetTimer();
             renderDayTabs();
@@ -1838,6 +2396,31 @@
       });
     }
 
+    function normalizeAppState(stateObj) {
+      if (!stateObj.daySessionCounts) stateObj.daySessionCounts = {};
+      if (!stateObj.stagnantTracker) stateObj.stagnantTracker = {};
+      if (!stateObj.tempOverrides) stateObj.tempOverrides = {};
+      if (!stateObj.theme || !stateObj.theme.accentRgb) {
+        stateObj.theme = cloneTheme(PRESET_CONFIGS.black);
+      }
+      if (!stateObj.profile || typeof stateObj.profile !== "object") {
+        stateObj.profile = {
+          name: "Yoga",
+          age: "",
+          goal: "Bulking",
+          topTitle: DEFAULT_TOP_TITLE,
+          topSubtitle: DEFAULT_TOP_SUBTITLE
+        };
+      } else {
+        stateObj.profile.name = stateObj.profile.name !== undefined ? String(stateObj.profile.name) : "Yoga";
+        stateObj.profile.age = stateObj.profile.age !== undefined ? String(stateObj.profile.age) : "";
+        stateObj.profile.goal = stateObj.profile.goal || "Bulking";
+        stateObj.profile.topTitle = stateObj.profile.topTitle !== undefined ? String(stateObj.profile.topTitle) : DEFAULT_TOP_TITLE;
+        stateObj.profile.topSubtitle = stateObj.profile.topSubtitle !== undefined ? String(stateObj.profile.topSubtitle) : DEFAULT_TOP_SUBTITLE;
+      }
+      normalizeProgramCardio(stateObj.program);
+    }
+
     let appState = loadState();
     let currentDay = appState.selectedDay || 1;
     let swapTarget = null;
@@ -1875,23 +2458,22 @@
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (!parsed.daySessionCounts) parsed.daySessionCounts = {};
-          if (!parsed.stagnantTracker) parsed.stagnantTracker = {};
-          if (!parsed.tempOverrides) parsed.tempOverrides = {};
-          if (!parsed.theme || !parsed.theme.accentRgb) {
-            parsed.theme = cloneTheme(PRESET_CONFIGS.black);
-          }
-          normalizeProgramCardio(parsed.program);
+          normalizeAppState(parsed);
           return parsed;
         } catch (e) {}
       }
-      const initialProg = JSON.parse(JSON.stringify(DEFAULT_PROGRAM));
-      normalizeProgramCardio(initialProg);
-      return {
+      const initial = {
         selectedDay: 1,
         restDuration: 180,
         theme: cloneTheme(PRESET_CONFIGS.black),
-        program: initialProg,
+        profile: {
+          name: "Yoga",
+          age: "",
+          goal: "Bulking",
+          topTitle: DEFAULT_TOP_TITLE,
+          topSubtitle: DEFAULT_TOP_SUBTITLE
+        },
+        program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
         sessionLogs: {},
         tempOverrides: {},
         overloadFlags: {},
@@ -1901,6 +2483,8 @@
         history: [],
         dailyHabits: {}
       };
+      normalizeAppState(initial);
+      return initial;
     }
 
     function saveState(shouldSyncCloud = false) {
@@ -1911,6 +2495,232 @@
         window.syncNowToCloud(false);
       }
     }
+
+    function getAvatarInitials(nameStr) {
+      const cleaned = (nameStr || "").replace(/[^a-zA-Z0-9\s]/g, " ").trim();
+      if (!cleaned) return "GT";
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return cleaned.slice(0, 2).toUpperCase();
+    }
+
+    function formatStyledTopTitle(rawTitle) {
+      const text = (rawTitle || "").trim();
+      if (!text) return `<span>${escapeHtml(DEFAULT_TOP_TITLE)}</span>`;
+      const words = text.split(/\s+/);
+      if (words.length >= 3) {
+        const first = escapeHtml(words[0]);
+        const mid = `<span style="color: var(--accent);">${escapeHtml(words[1])}</span>`;
+        const rest = escapeHtml(words.slice(2).join(" "));
+        return `${first} ${mid} ${rest}`;
+      }
+      if (words.length === 2) {
+        return `${escapeHtml(words[0])} <span style="color: var(--accent);">${escapeHtml(words[1])}</span>`;
+      }
+      return `<span style="color: var(--accent);">${escapeHtml(text)}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyProfileAndBarToDom() {
+      const p = appState.profile || {};
+      const displayName = (p.name || "").trim() || "Member";
+      const ageNum = parseInt(p.age, 10);
+      const hasAge = Number.isFinite(ageNum) && ageNum > 0;
+      const goalText = (p.goal || "").trim();
+
+      const topTitleText = (p.topTitle || "").trim() || DEFAULT_TOP_TITLE;
+      const topSubText = p.topSubtitle !== undefined ? String(p.topSubtitle) : DEFAULT_TOP_SUBTITLE;
+
+      document.getElementById("topBarTitle").innerHTML = formatStyledTopTitle(topTitleText);
+      document.getElementById("gateBrandTitle").innerHTML = formatStyledTopTitle(topTitleText);
+
+      const subEl = document.getElementById("topBarSubtitle");
+      subEl.textContent = topSubText;
+      subEl.style.display = topSubText.trim() ? "block" : "none";
+
+      const initials = getAvatarInitials(displayName);
+      document.getElementById("headerAvatarBadge").textContent = initials;
+      document.getElementById("headerAvatarName").textContent = displayName;
+
+      const metaParts = [];
+      if (hasAge) metaParts.push(`${ageNum} th`);
+      if (goalText) metaParts.push(`Fokus ${goalText}`);
+      const suffix = metaParts.length ? ` (${metaParts.join(" • ")})` : "";
+      const greetingMsg = `Hi, ${displayName}!${suffix}  ✦  ${topTitleText}  ✦  Tetap konsisten & jaga progresmu hari ini!`;
+
+      document.getElementById("marqueeGreetingPrimary").textContent = greetingMsg;
+      document.getElementById("marqueeGreetingSecondary").textContent = greetingMsg;
+    }
+
+    window.syncProfilePreview = function () {
+      const nameVal = (document.getElementById("profileNameInput").value || "").trim() || "Member";
+      const ageVal = parseInt(document.getElementById("profileAgeInput").value, 10);
+      const goalVal = document.getElementById("profileGoalInput").value || "Bulking";
+
+      document.getElementById("profilePreviewAvatar").textContent = getAvatarInitials(nameVal);
+      document.getElementById("profilePreviewTitle").textContent = nameVal;
+      const meta = [];
+      if (Number.isFinite(ageVal) && ageVal > 0) meta.push(`${ageVal} tahun`);
+      meta.push(`Target: ${goalVal}`);
+      document.getElementById("profilePreviewMeta").textContent = meta.join(" • ");
+    };
+
+    window.openProfileModal = function () {
+      const p = appState.profile || {};
+      document.getElementById("profileNameInput").value = p.name || "";
+      document.getElementById("profileAgeInput").value = p.age || "";
+      document.getElementById("profileGoalInput").value = p.goal || "Bulking";
+      document.getElementById("customBrandTitleInput").value = p.topTitle !== undefined ? p.topTitle : DEFAULT_TOP_TITLE;
+      document.getElementById("customBrandSubInput").value = p.topSubtitle !== undefined ? p.topSubtitle : DEFAULT_TOP_SUBTITLE;
+      window.syncProfilePreview();
+      document.getElementById("profileModal").classList.add("open");
+    };
+
+    window.saveProfileAndBar = function () {
+      appState.profile = {
+        name: document.getElementById("profileNameInput").value.trim(),
+        age: document.getElementById("profileAgeInput").value.trim(),
+        goal: document.getElementById("profileGoalInput").value,
+        topTitle: document.getElementById("customBrandTitleInput").value.trim() || DEFAULT_TOP_TITLE,
+        topSubtitle: document.getElementById("customBrandSubInput").value
+      };
+      saveState(true);
+      applyProfileAndBarToDom();
+      closeModal("profileModal");
+    };
+
+    window.resetTopBarDefaults = function () {
+      document.getElementById("customBrandTitleInput").value = DEFAULT_TOP_TITLE;
+      document.getElementById("customBrandSubInput").value = DEFAULT_TOP_SUBTITLE;
+      window.saveProfileAndBar();
+    };
+
+    const AI_PROMPT_TEXT = `Ubah jadwal latihan berikut menjadi JSON murni tanpa markdown (\`\`\`) dengan struktur:
+{
+  "targetDay": 1,
+  "title": "DAY 1 — JUDUL",
+  "subtitle": "Fokus Otot",
+  "cardios": ["Treadmill Incline Walk (Incline 6-8): 15 Menit"],
+  "exercises": [
+    {
+      "name": "Nama Gerakan",
+      "sets": 4,
+      "minReps": 8,
+      "maxReps": 10,
+      "weight": 20,
+      "alternatives": ["Variasi 1", "Variasi 2"]
+    }
+  ]
+}
+Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalnya dari teks/foto/PDF berikut:`;
+
+    window.openAiJsonModal = function () {
+      document.getElementById("aiPromptTemplateBox").value = AI_PROMPT_TEXT;
+      document.getElementById("aiJsonPasteInput").value = "";
+      document.getElementById("aiJsonModal").classList.add("open");
+    };
+
+    window.copyAiPromptTemplate = function () {
+      const txt = document.getElementById("aiPromptTemplateBox").value;
+      navigator.clipboard.writeText(txt).then(() => {
+        alert("Prompt JSON berhasil di-copy! Tempel ke chat AI lalu paste hasilnya di bawah.");
+      }).catch(() => {
+        prompt("Copy prompt berikut:", txt);
+      });
+    };
+
+    function parseAndApplyDaySchedule(dayObj, incoming) {
+      if (typeof incoming.title === "string") dayObj.title = incoming.title;
+      if (typeof incoming.subtitle === "string") dayObj.subtitle = incoming.subtitle;
+      if (Array.isArray(incoming.cardios)) {
+        dayObj.cardios = incoming.cardios
+          .map((item, i) => typeof item === "string"
+            ? { id: `c_${dayObj.day}_ai_${Date.now()}_${i}`, text: item.trim(), done: false }
+            : (item && item.text ? { id: `c_${dayObj.day}_ai_${Date.now()}_${i}`, text: String(item.text).trim(), done: false } : null)
+          )
+          .filter(Boolean);
+      }
+
+      if (Array.isArray(incoming.exercises)) {
+        dayObj.exercises = incoming.exercises.map((ex, idx) => {
+          const sets = Math.max(1, Math.min(20, parseInt(ex.sets, 10) || 3));
+          const minReps = Math.max(1, parseInt(ex.minReps ?? ex.reps ?? 10, 10) || 10);
+          const maxReps = Math.max(minReps, parseInt(ex.maxReps ?? ex.reps ?? minReps, 10) || minReps);
+          const weight = Math.max(0, Number(ex.weight) || 0);
+          const id = `d${dayObj.day}_ai_${Date.now()}_${idx}`;
+          appState.sessionLogs[id] = Array.from({ length: sets }, () => ({ reps: maxReps, done: false }));
+          return {
+            id,
+            name: String(ex.name || `Gerakan ${idx + 1}`).trim(),
+            sets,
+            minReps,
+            maxReps,
+            weight,
+            alternatives: Array.isArray(ex.alternatives) && ex.alternatives.length
+              ? ex.alternatives.map(a => String(a))
+              : ["Dumbbell Variation", "Cable Variation", "Machine Variation"]
+          };
+        });
+      }
+    }
+
+    window.applyAiGeneratedJson = function () {
+      let raw = document.getElementById("aiJsonPasteInput").value.trim();
+      if (!raw) {
+        alert("Paste dulu JSON dari AI di kolom tersebut.");
+        return;
+      }
+      raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+
+      try {
+        const parsed = JSON.parse(raw);
+
+        if (Array.isArray(parsed.days)) {
+          parsed.days.forEach(item => {
+            const dNum = parseInt(item.day ?? item.targetDay, 10);
+            const target = appState.program.find(d => d.day === dNum && d.type === "workout");
+            if (target) parseAndApplyDaySchedule(target, item);
+          });
+          const firstDay = parseInt(parsed.days[0]?.day ?? currentDay, 10);
+          if (appState.program.some(d => d.day === firstDay)) currentDay = firstDay;
+        } else if (Array.isArray(parsed)) {
+          parsed.forEach(item => {
+            const dNum = parseInt(item.day ?? item.targetDay, 10);
+            const target = appState.program.find(d => d.day === dNum && d.type === "workout");
+            if (target) parseAndApplyDaySchedule(target, item);
+          });
+        } else if (parsed && typeof parsed === "object") {
+          const dNum = parseInt(parsed.targetDay ?? parsed.day ?? currentDay, 10);
+          const target = appState.program.find(d => d.day === dNum && d.type === "workout")
+            || appState.program.find(d => d.day === currentDay && d.type === "workout");
+          if (!target) {
+            alert("Hari yang dipilih bukan hari latihan.");
+            return;
+          }
+          parseAndApplyDaySchedule(target, parsed);
+          currentDay = target.day;
+        } else {
+          throw new Error("Format JSON tidak dikenali");
+        }
+
+        saveState(true);
+        renderDayTabs();
+        renderMain();
+        closeModal("aiJsonModal");
+        alert("Jadwal latihan dari AI berhasil dikonversi & masuk ke aplikasi!");
+      } catch (e) {
+        alert("JSON tidak valid atau formatnya belum sesuai. Pastikan salin JSON dengan lengkap.");
+      }
+    };
 
     window.openEditTitleModal = function (dayNum) {
       const dayObj = appState.program.find(d => d.day === dayNum);
@@ -2442,9 +3252,9 @@
         main.innerHTML = `
           <div class="day-banner">
             <div class="day-banner-top">
-              <div>
-                <h2>${dayData.title || ""}</h2>
-                ${dayData.subtitle ? `<p>${dayData.subtitle}</p>` : ""}
+              <div class="day-banner-title-col">
+                <h2>${escapeHtml(dayData.title || "")}</h2>
+                ${dayData.subtitle ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
               </div>
               <div class="day-banner-right">
                 <span class="session-badge">Rest Day</span>
@@ -2454,7 +3264,7 @@
           </div>
           <div class="special-card">
             <h3>🛌 Fokus Pemulihan Hari Ini</h3>
-            <p style="color: var(--muted); font-size: 1rem; margin-top: 6px;">${dayData.note}</p>
+            <p style="color: var(--muted); font-size: 1rem; margin-top: 6px;">${escapeHtml(dayData.note)}</p>
           </div>
           <div class="special-card">
             <h3>✅ Checklist Wajib (Tips Penting)</h3>
@@ -2494,9 +3304,9 @@
       let html = `
         <div class="day-banner">
           <div class="day-banner-top">
-            <div>
-              <h2>${dayData.title || ""}</h2>
-              ${dayData.subtitle ? `<p>${dayData.subtitle}</p>` : ""}
+            <div class="day-banner-title-col">
+              <h2>${escapeHtml(dayData.title || "")}</h2>
+              ${dayData.subtitle ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
             </div>
             <div class="day-banner-right">
               <span class="session-badge">Pertemuan ke-${sessionCount + 1}</span>
@@ -2532,20 +3342,20 @@
           <div class="exercise-card ${alertInfo ? 'alert-' + alertInfo.level : ''}">
             ${alertInfo ? `
               <div class="alert-banner ${alertInfo.level}">
-                <span>${alertInfo.text}</span>
+                <span>${escapeHtml(alertInfo.text)}</span>
                 <button class="alert-apply-btn" onclick="applyOverload('${ex.id}')">+0.5 kg</button>
               </div>
             ` : ''}
 
             <div class="ex-header">
-              <div>
+              <div class="ex-title-col">
                 <span class="ex-num">${idx + 1}</span>
-                <h3 class="ex-name">${displayName}</h3>
-                ${tempName ? `<span class="temp-tag">Hari Ini Saja (Asli: ${ex.name})</span>` : ''}
+                <h3 class="ex-name">${escapeHtml(displayName)}</h3>
+                ${tempName ? `<span class="temp-tag">Hari Ini Saja (Asli: ${escapeHtml(ex.name)})</span>` : ''}
                 <div class="ex-meta">Target: ${targetText}</div>
                 <div class="ex-last-record">
                   ${lastRec
-                    ? `Terakhir: ${lastRec.weight} kg (${lastRec.repsSummary})${sameWeightCount > 1 ? ` • ${sameWeightCount}x sesi di beban ini` : ''}`
+                    ? `Terakhir: ${lastRec.weight} kg (${escapeHtml(lastRec.repsSummary)})${sameWeightCount > 1 ? ` • ${sameWeightCount}x sesi di beban ini` : ''}`
                     : 'Belum ada riwayat sebelumnya'}
                 </div>
               </div>
@@ -2614,7 +3424,7 @@
                 <div class="cardio-row ${c.done ? 'done' : ''}">
                   <label class="cardio-label">
                     <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCardioDone(${dayData.day}, '${c.id}', this.checked)">
-                    <span>${c.text}</span>
+                    <span>${escapeHtml(c.text)}</span>
                   </label>
                   <div class="cardio-actions">
                     <button type="button" class="mini-icon-btn" onclick="openCardioModal(${dayData.day}, '${c.id}')" title="Edit Cardio">✏️</button>
@@ -2748,13 +3558,13 @@
       if (appState.tempOverrides[exId]) {
         optionsHtml += `
           <button class="alt-option" style="border-color: var(--amber);" onclick="resetTempOverride()">
-            ↩️ Kembalikan ke Gerakan Asli (${ex.name})
+            ↩️ Kembalikan ke Gerakan Asli (${escapeHtml(ex.name)})
           </button>
         `;
       }
       optionsHtml += ex.alternatives.map(alt => `
         <button class="alt-option" onclick="applyExerciseSwap('${alt.replace(/'/g, "\\'")}')">
-          ⚡ ${alt}
+          ⚡ ${escapeHtml(alt)}
         </button>
       `).join("");
 
@@ -2814,9 +3624,9 @@
       } else {
         listEl.innerHTML = appState.history.map(h => `
           <div class="history-item">
-            <div class="history-date">${h.date} • Total Volume: ${h.totalVolume} kg</div>
-            <div class="history-title">${h.dayTitle}</div>
-            <div class="history-detail">${h.details.length ? h.details.join("<br>") : "Sesi selesai"}</div>
+            <div class="history-date">${escapeHtml(h.date)} • Total Volume: ${h.totalVolume} kg</div>
+            <div class="history-title">${escapeHtml(h.dayTitle)}</div>
+            <div class="history-detail">${h.details.length ? h.details.map(d => escapeHtml(d)).join("<br>") : "Sesi selesai"}</div>
           </div>
         `).join("");
       }
@@ -2876,6 +3686,7 @@
         selectedDay: 1,
         restDuration: restDuration || 180,
         theme: cloneTheme(appState.theme),
+        profile: { ...appState.profile },
         program: emptyProgram,
         sessionLogs: {},
         tempOverrides: {},
@@ -2902,12 +3713,12 @@
         const parsed = JSON.parse(raw);
         if (!parsed.program) throw new Error("Format tidak valid");
         appState = parsed;
-        normalizeProgramCardio(appState.program);
-        if (!appState.theme || !appState.theme.accentRgb) appState.theme = cloneTheme(PRESET_CONFIGS.black);
+        normalizeAppState(appState);
         labDraft = cloneTheme(appState.theme);
         currentDay = appState.selectedDay || 1;
         restDuration = appState.restDuration || 180;
         saveState(true);
+        applyProfileAndBarToDom();
         renderThemeConfigToDom(appState.theme);
         resetTimer();
         renderDayTabs();
@@ -3067,7 +3878,9 @@
       }, 1400);
     }
 
+    syncLoginGateVisibility();
     updateAccountUI();
+    applyProfileAndBarToDom();
     renderThemeConfigToDom(appState.theme);
     renderDayTabs();
     renderMain();
