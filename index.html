@@ -419,7 +419,7 @@
       gap: 8px;
       overflow-x: auto;
       overflow-y: visible;
-      padding: 4px 4px 12px;
+      padding: 6px 8px 16px;
       scrollbar-width: none;
     }
     .day-tabs::-webkit-scrollbar { display: none; }
@@ -441,7 +441,8 @@
       background: var(--accent);
       border-color: var(--accent);
       color: var(--on-accent);
-      box-shadow: 0 4px 14px var(--accent-glow);
+      box-shadow: none;
+      filter: drop-shadow(0 5px 10px var(--accent-glow));
     }
 
     .container {
