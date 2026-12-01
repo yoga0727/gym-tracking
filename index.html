@@ -1147,17 +1147,18 @@
       padding: 18px;
     }
 
-    /* Full-screen single-view 7D Poster Modal (No scroll needed) */
-    .modal-box.one-screen-poster-modal {
-      max-width: 960px;
+    /* Symmetrical One-Screen 7D Poster Modal (2x4 Grid, Zero Scroll) */
+    .modal-box.sym-poster-modal {
+      max-width: 460px;
       width: 100%;
-      max-height: 96vh;
+      height: 95vh;
+      max-height: 95vh;
       overflow: hidden;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .poster-modal-top {
@@ -1181,43 +1182,37 @@
       padding: 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
       overflow: hidden;
     }
 
-    .poster-grid-days {
+    .poster-grid-2x4 {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(4, 1fr);
       gap: 6px;
     }
 
-    @media (max-width: 640px) {
-      .poster-grid-days {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .poster-day-box {
-      border-radius: 8px;
+    .poster-cell {
+      border-radius: 9px;
       padding: 6px 7px;
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
       min-height: 0;
       overflow: hidden;
     }
 
-    .poster-day-num {
-      font-size: 0.72rem;
+    .poster-cell-day {
+      font-size: 0.68rem;
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       line-height: 1.15;
     }
 
-    .poster-day-title {
-      font-size: 0.66rem;
+    .poster-cell-title {
+      font-size: 0.62rem;
       font-weight: 800;
       line-height: 1.15;
       margin-top: 1px;
@@ -1226,36 +1221,36 @@
       text-overflow: ellipsis;
     }
 
-    .poster-day-sub {
-      font-size: 0.56rem;
-      opacity: 0.78;
+    .poster-cell-sub {
+      font-size: 0.54rem;
+      opacity: 0.72;
       line-height: 1.15;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .poster-ex-list {
+    .poster-cell-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1.5px;
       overflow: hidden;
     }
 
-    .poster-ex-list li {
-      font-size: 0.56rem;
-      line-height: 1.18;
+    .poster-cell-list li {
+      font-size: 0.52rem;
+      line-height: 1.16;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .poster-cardio-tag {
+    .poster-cell-cardio {
       margin-top: auto;
-      padding-top: 3px;
-      font-size: 0.54rem;
+      padding-top: 2px;
+      font-size: 0.51rem;
       font-weight: 700;
       opacity: 0.85;
       white-space: nowrap;
@@ -1263,21 +1258,21 @@
       text-overflow: ellipsis;
     }
 
-    .poster-rest-center {
+    .poster-cell-empty {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 0.58rem;
-      opacity: 0.75;
+      font-size: 0.56rem;
+      opacity: 0.65;
     }
 
     .poster-action-btn {
       border: none;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 9px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -1308,10 +1303,10 @@
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      font-size: 1.1rem;
+      font-size: 1rem;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -1816,9 +1811,9 @@
     </div>
   </div>
 
-  <!-- 7-Day Schedule One-Screen Modal -->
+  <!-- Symmetrical 7-Day Wallpaper Modal -->
   <div class="modal-backdrop" id="workoutPosterModal">
-    <div class="modal-box one-screen-poster-modal">
+    <div class="modal-box sym-poster-modal">
       <div class="poster-modal-top">
         <div class="poster-modal-btns">
           <button type="button" class="poster-action-btn share" onclick="shareWorkoutPoster()">Share</button>
@@ -2854,16 +2849,15 @@
       document.getElementById("headerAvatarName").textContent = displayName;
     }
 
-    /* 7-Day Clean Schedule (Day, Title, Subtitle, Exercise, Sets x Reps) matching active theme */
+    /* Symmetrical 2x4 Grid Wallpaper & One-Screen Preview */
     function getActivePosterPalette() {
       const rootStyle = getComputedStyle(document.documentElement);
       const bg = rootStyle.getPropertyValue("--bg").trim() || "#0a0a0c";
       const card = rootStyle.getPropertyValue("--card").trim() || "#131317";
-      const cardElev = rootStyle.getPropertyValue("--card-elevated").trim() || "#1b1b21";
       const border = rootStyle.getPropertyValue("--border").trim() || "#292932";
       const text = rootStyle.getPropertyValue("--text").trim() || "#ffffff";
       const accent = rootStyle.getPropertyValue("--accent").trim() || "#ef4444";
-      return { bg, card, cardElev, border, text, accent };
+      return { bg, card, border, text, accent };
     }
 
     function cleanDayHeadingForPoster(dayObj) {
@@ -2886,36 +2880,46 @@
       sheet.style.border = `1px solid ${pal.border}`;
       sheet.style.color = pal.text;
 
-      sheet.innerHTML = `
-        <div class="poster-grid-days">
-          ${appState.program.map(d => {
-            const heading = cleanDayHeadingForPoster(d);
-            const sub = (d.subtitle || "").trim();
-            const hasItems = (d.exercises && d.exercises.length > 0) || (d.cardios && d.cardios.length > 0);
+      const dayCellsHtml = appState.program.slice(0, 7).map(d => {
+        const heading = cleanDayHeadingForPoster(d);
+        const sub = (d.subtitle || "").trim();
+        const hasEx = Array.isArray(d.exercises) && d.exercises.length > 0;
+        const hasCardio = Array.isArray(d.cardios) && d.cardios.length > 0;
 
-            return `
-              <div class="poster-day-box" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
-                <div class="poster-day-num" style="color:${pal.accent};">DAY ${d.day}</div>
-                ${heading ? `<div class="poster-day-title">${escapeHtml(heading)}</div>` : ""}
-                ${sub ? `<div class="poster-day-sub">${escapeHtml(sub)}</div>` : ""}
-                ${hasItems
-                  ? `<ul class="poster-ex-list">
-                      ${d.exercises.map((ex, i) => `
-                        <li>${i + 1}. ${escapeHtml(ex.name)} (${formatRepsRangeForPoster(ex)})</li>
-                      `).join("")}
-                    </ul>
-                    ${d.cardios && d.cardios.length
-                      ? `<div class="poster-cardio-tag">${escapeHtml(d.cardios.map(c => c.text).join(" • "))}</div>`
-                      : ""
-                    }`
-                  : `<div class="poster-rest-center">${escapeHtml(sub || "—")}</div>`
-                }
-              </div>
-            `;
-          }).join("")}
+        return `
+          <div class="poster-cell" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
+            <div class="poster-cell-day" style="color:${pal.accent};">DAY ${d.day}</div>
+            ${heading ? `<div class="poster-cell-title">${escapeHtml(heading)}</div>` : ""}
+            ${sub ? `<div class="poster-cell-sub">${escapeHtml(sub)}</div>` : ""}
+            ${hasEx
+              ? `<ul class="poster-cell-list">
+                  ${d.exercises.map((ex, i) => `
+                    <li>${i + 1}. ${escapeHtml(ex.name)} (${formatRepsRangeForPoster(ex)})</li>
+                  `).join("")}
+                </ul>`
+              : (!hasCardio ? `<div class="poster-cell-empty">${escapeHtml(sub || "—")}</div>` : "")
+            }
+            ${hasCardio
+              ? `<div class="poster-cell-cardio">${escapeHtml(d.cardios.map(c => c.text).join(" • "))}</div>`
+              : ""
+            }
+          </div>
+        `;
+      }).join("");
+
+      const pName = (appState.profile?.name || "").trim();
+      const pGoal = (appState.profile?.goal || "").trim();
+      const slot8Html = `
+        <div class="poster-cell" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
+          <div class="poster-cell-day" style="color:${pal.accent};">7 DAYS</div>
+          <div class="poster-cell-empty" style="flex-direction:column; gap:2px;">
+            ${pName ? `<div style="font-weight:800; color:${pal.text}; opacity:0.9;">${escapeHtml(pName)}</div>` : ""}
+            ${pGoal ? `<div style="opacity:0.75;">${escapeHtml(pGoal)}</div>` : (!pName ? `<div>—</div>` : "")}
+          </div>
         </div>
       `;
 
+      sheet.innerHTML = `<div class="poster-grid-2x4">${dayCellsHtml}${slot8Html}</div>`;
       document.getElementById("workoutPosterModal").classList.add("open");
     };
 
@@ -2959,10 +2963,10 @@
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      const pad = 20;
-      const gap = 14;
-      const cols = 4;
-      const rows = 2;
+      const pad = 28;
+      const gap = 16;
+      const cols = 2;
+      const rows = 4;
       const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
       const cardH = (H - pad * 2 - gap * (rows - 1)) / rows;
 
@@ -2972,74 +2976,70 @@
         const x = pad + col * (cardW + gap);
         const y = pad + row * (cardH + gap);
 
-        drawRoundRect(ctx, x, y, cardW, cardH, 14);
+        drawRoundRect(ctx, x, y, cardW, cardH, 16);
         ctx.fillStyle = pal.card;
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.strokeStyle = pal.border;
         ctx.stroke();
 
-        let cy = y + 28;
+        const exCount = Array.isArray(d.exercises) ? d.exercises.length : 0;
+        const listFontPx = exCount >= 9 ? 14 : exCount >= 7 ? 15.5 : 17;
+        const lineStep = exCount >= 9 ? 18 : exCount >= 7 ? 20 : 22;
+
+        let cy = y + 32;
         ctx.textAlign = "left";
         ctx.fillStyle = pal.accent;
-        ctx.font = "900 21px sans-serif";
-        ctx.fillText(`DAY ${d.day}`, x + 12, cy);
+        ctx.font = "900 22px sans-serif";
+        ctx.fillText(`DAY ${d.day}`, x + 16, cy);
 
         const heading = cleanDayHeadingForPoster(d);
         if (heading) {
-          cy += 21;
+          cy += 22;
           ctx.fillStyle = pal.text;
-          ctx.font = "800 17px sans-serif";
-          wrapCanvasLines(ctx, heading, cardW - 24).slice(0, 2).forEach(line => {
-            ctx.fillText(line, x + 12, cy);
-            cy += 19;
+          ctx.font = "800 18px sans-serif";
+          wrapCanvasLines(ctx, heading, cardW - 32).slice(0, 1).forEach(line => {
+            ctx.fillText(line, x + 16, cy);
+            cy += 20;
           });
         }
 
         const sub = (d.subtitle || "").trim();
         if (sub) {
           ctx.fillStyle = pal.text;
-          ctx.globalAlpha = 0.72;
+          ctx.globalAlpha = 0.7;
           ctx.font = "600 14px sans-serif";
-          wrapCanvasLines(ctx, sub, cardW - 24).slice(0, 2).forEach(line => {
-            ctx.fillText(line, x + 12, cy);
-            cy += 17;
+          wrapCanvasLines(ctx, sub, cardW - 32).slice(0, 1).forEach(line => {
+            ctx.fillText(line, x + 16, cy);
+            cy += 18;
           });
           ctx.globalAlpha = 1;
         }
 
-        cy += 8;
+        cy += 6;
+        const cardioReserve = (d.cardios && d.cardios.length) ? 24 : 8;
         ctx.fillStyle = pal.text;
-        ctx.font = "700 14px sans-serif";
+        ctx.font = `700 ${listFontPx}px sans-serif`;
 
         d.exercises.forEach((ex, exIdx) => {
-          if (cy > y + cardH - 22) return;
+          if (cy + lineStep > y + cardH - cardioReserve) return;
           const lineText = `${exIdx + 1}. ${ex.name} (${formatRepsRangeForPoster(ex)})`;
-          const wrapped = wrapCanvasLines(ctx, lineText, cardW - 24).slice(0, 2);
-          wrapped.forEach(wl => {
-            if (cy > y + cardH - 22) return;
-            ctx.fillText(wl, x + 12, cy);
-            cy += 18;
-          });
+          ctx.fillText(lineText, x + 16, cy);
+          cy += lineStep;
         });
 
-        if (d.cardios && d.cardios.length && cy < y + cardH - 22) {
-          cy += 4;
+        if (d.cardios && d.cardios.length) {
           ctx.globalAlpha = 0.85;
-          ctx.font = "700 13px sans-serif";
-          wrapCanvasLines(ctx, d.cardios.map(c => c.text).join(" • "), cardW - 24).slice(0, 2).forEach(cl => {
-            if (cy > y + cardH - 14) return;
-            ctx.fillText(cl, x + 12, cy);
-            cy += 16;
-          });
+          ctx.font = "700 14px sans-serif";
+          const cardioStr = d.cardios.map(c => c.text).join(" • ");
+          ctx.fillText(cardioStr, x + 16, y + cardH - 14);
           ctx.globalAlpha = 1;
         }
       });
 
-      // 8th slot in 4x2 grid shows clean summary note or stays matched to theme
-      const slot8X = pad + 3 * (cardW + gap);
-      const slot8Y = pad + 1 * (cardH + gap);
-      drawRoundRect(ctx, slot8X, slot8Y, cardW, cardH, 14);
+      const slot8X = pad + 1 * (cardW + gap);
+      const slot8Y = pad + 3 * (cardH + gap);
+      drawRoundRect(ctx, slot8X, slot8Y, cardW, cardH, 16);
       ctx.fillStyle = pal.card;
       ctx.fill();
       ctx.lineWidth = 2;
@@ -3048,19 +3048,22 @@
 
       const pName = (appState.profile?.name || "").trim();
       const pGoal = (appState.profile?.goal || "").trim();
-      ctx.textAlign = "left";
+      ctx.textAlign = "center";
       ctx.fillStyle = pal.accent;
-      ctx.font = "900 19px sans-serif";
-      ctx.fillText("7 DAYS", slot8X + 12, slot8Y + 32);
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText("7 DAYS", slot8X + cardW / 2, slot8Y + cardH * 0.42);
+
       ctx.fillStyle = pal.text;
-      ctx.font = "700 15px sans-serif";
-      let sy = slot8Y + 62;
+      ctx.font = "700 17px sans-serif";
+      let sy = slot8Y + cardH * 0.56;
       if (pName) {
-        ctx.fillText(pName, slot8X + 12, sy);
-        sy += 22;
+        ctx.fillText(pName, slot8X + cardW / 2, sy);
+        sy += 24;
       }
       if (pGoal) {
-        ctx.fillText(pGoal, slot8X + 12, sy);
+        ctx.globalAlpha = 0.78;
+        ctx.fillText(pGoal, slot8X + cardW / 2, sy);
+        ctx.globalAlpha = 1;
       }
 
       return canvas;
