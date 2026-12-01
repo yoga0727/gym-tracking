@@ -3892,19 +3892,24 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
     }
 
     function initMainSwipeNavigation() {
-      const main = document.getElementById("mainContainer");
-      if (!main) return;
-
       let startX = 0;
       let startY = 0;
       let tracking = false;
 
-      main.addEventListener("touchstart", (e) => {
+      document.addEventListener("touchstart", (e) => {
+        if (document.body.classList.contains("gate-locked")) {
+          tracking = false;
+          return;
+        }
+        if (document.querySelector(".modal-backdrop.open")) {
+          tracking = false;
+          return;
+        }
         if (e.touches.length !== 1) {
           tracking = false;
           return;
         }
-        if (e.target.closest("button, input, textarea, select, label, .day-tabs")) {
+        if (e.target.closest("button, input, textarea, select, .day-tabs, .timer-dock, .dropdown-menu")) {
           tracking = false;
           return;
         }
@@ -3913,7 +3918,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         tracking = true;
       }, { passive: true });
 
-      main.addEventListener("touchend", (e) => {
+      document.addEventListener("touchend", (e) => {
         if (!tracking || !e.changedTouches.length) return;
         tracking = false;
 
@@ -3922,7 +3927,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         const absX = Math.abs(dx);
         const absY = Math.abs(dy);
 
-        if (absX >= 56 && absX > absY * 1.25) {
+        if (absX >= 34 && absX > absY * 1.05) {
           if (dx < 0) {
             swipeToAdjacentDay("left");
           } else {
