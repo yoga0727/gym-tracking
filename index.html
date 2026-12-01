@@ -350,7 +350,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 236px;
+      width: 244px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -550,46 +550,6 @@
       margin-bottom: 14px;
       transition: border-color 0.2s, box-shadow 0.2s;
       min-width: 0;
-    }
-
-    .exercise-card.alert-red {
-      border: 2px solid #ef4444;
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.16) 0%, var(--card) 55%);
-      box-shadow: 0 0 20px rgba(239, 68, 68, 0.22);
-    }
-
-    .exercise-card.alert-amber {
-      border: 2px solid var(--amber);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.15) 0%, var(--card) 55%);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
-    }
-
-    .alert-banner {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .alert-banner.red { background: #ef4444; color: #ffffff; }
-    .alert-banner.amber { background: var(--amber); color: #1c1202; }
-
-    .alert-apply-btn {
-      background: #ffffff;
-      color: #111111;
-      border: none;
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-weight: 900;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .ex-header {
@@ -1250,6 +1210,58 @@
       color: var(--text);
     }
 
+    .sound-option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sound-option-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .sound-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .sound-radio-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .sound-name-txt {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .sound-path-txt {
+      font-size: 0.75rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .sound-row-btns {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .theme-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1551,6 +1563,12 @@
                 <span>Profil & Bar</span>
               </span>
             </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openSoundModal)">
+              <span class="dropdown-item-left">
+                <span>🔊</span>
+                <span>Suara Cooldown</span>
+              </span>
+            </button>
             <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openAiJsonModal)">
               <span class="dropdown-item-left">
                 <span>🤖</span>
@@ -1595,7 +1613,7 @@
   <div class="timer-dock" id="timerDock">
     <div class="timer-inner">
       <div class="timer-left">
-        <div class="timer-status" id="timerStatus">⏱️ Cooldown Manual</div>
+        <div class="timer-status" id="timerStatus">⏱️ Cooldown Set Aktif</div>
         <div class="timer-clock-row">
           <div class="timer-clock" id="timerClock" onclick="openCustomTimerModal()">03:00</div>
           <button class="custom-time-btn" onclick="openCustomTimerModal()">⚙️ Atur (1d–1j)</button>
@@ -1616,11 +1634,45 @@
     </div>
   </div>
 
+  <!-- Sound Cooldown Modal -->
+  <div class="modal-backdrop" id="soundModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔊 Suara Cooldown</h3>
+        <button class="close-modal" onclick="closeModal('soundModal')">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+        Pilih file MP3 dari repo GitHub kamu. Keras pelannya mengikuti <strong>volume media HP</strong>.
+      </p>
+
+      <div id="soundListContainer"></div>
+
+      <button type="button" class="secondary-action-btn" style="margin-top: 4px; margin-bottom: 14px;" onclick="previewSelectedSound()">
+        ▶️ Tes Suara Terpilih
+      </button>
+
+      <hr style="border-color: var(--border); margin: 14px 0;">
+
+      <label style="font-size: 0.9rem; font-weight: 800;">+ Tambah Sound MP3 Baru (Tanpa Ubah Kode):</label>
+      <div class="form-field" style="margin-top: 8px; margin-bottom: 8px;">
+        <label>NAMA TAMPILAN</label>
+        <input type="text" id="newSoundLabelInput" placeholder="Contoh: Alarm Gym 4" maxlength="40" />
+      </div>
+      <div class="form-field" style="margin-bottom: 10px;">
+        <label>NAMA / PATH FILE MP3 DI REPO</label>
+        <input type="text" id="newSoundPathInput" placeholder="Contoh: alarm4.mp3 atau sounds/alarm4.mp3" maxlength="100" />
+      </div>
+      <button type="button" class="finish-btn" style="padding: 12px; font-size: 0.95rem; margin-top: 2px;" onclick="addCustomSoundOption()">
+        ➕ Simpan Sound ke Daftar
+      </button>
+    </div>
+  </div>
+
   <!-- Profile & Top Bar Customizer Modal -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>👤 Profil & Kustom Bar</h3>
+        <h3>👤 Profil Latihan & Bar</h3>
         <button class="close-modal" onclick="closeModal('profileModal')">✕</button>
       </div>
 
@@ -1628,7 +1680,7 @@
         <div class="profile-avatar-lg" id="profilePreviewAvatar">YN</div>
         <div>
           <div class="profile-hero-name" id="profilePreviewTitle">Yoga</div>
-          <div class="profile-hero-sub" id="profilePreviewMeta">Fokus: Bulking</div>
+          <div class="profile-hero-sub" id="profilePreviewMeta">Target: Bulking</div>
         </div>
       </div>
 
@@ -1638,20 +1690,26 @@
           <input type="text" id="profileNameInput" placeholder="Contoh: Yoga" maxlength="36" oninput="syncProfilePreview()" />
         </div>
         <div class="form-field">
-          <label>UMUR (TAHUN)</label>
-          <input type="number" id="profileAgeInput" min="10" max="99" placeholder="Contoh: 22" oninput="syncProfilePreview()" />
+          <label>TARGET LATIHAN</label>
+          <input type="text" id="profileGoalInput" list="goalSuggestionsList" placeholder="Kosongkan jika belum ada" maxlength="36" oninput="syncProfilePreview()" />
+          <datalist id="goalSuggestionsList">
+            <option value="Bulking"></option>
+            <option value="Cutting"></option>
+            <option value="Strength"></option>
+            <option value="Recomp"></option>
+          </datalist>
         </div>
       </div>
 
-      <div class="form-field" style="margin-bottom: 12px;">
-        <label>KETERANGAN FOKUS (BISA DIEDIT / DIHAPUS)</label>
-        <input type="text" id="profileGoalInput" list="goalSuggestionsList" placeholder="Kosongkan untuk menghapus keterangan fokus" maxlength="40" oninput="syncProfilePreview()" />
-        <datalist id="goalSuggestionsList">
-          <option value="Bulking"></option>
-          <option value="Lean Bulk"></option>
-          <option value="Strength"></option>
-          <option value="Tone & Fit"></option>
-        </datalist>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>BERAT BADAN (KG)</label>
+          <input type="number" id="profileWeightInput" step="0.1" min="20" max="300" placeholder="Contoh: 68.0" oninput="syncProfilePreview()" />
+        </div>
+        <div class="form-field">
+          <label>DEFAULT COOLDOWN (DETIK)</label>
+          <input type="number" id="profileCooldownInput" min="1" max="3600" placeholder="Contoh: 180" oninput="syncProfilePreview()" />
+        </div>
       </div>
 
       <hr style="border-color: var(--border); margin: 14px 0;">
@@ -1972,10 +2030,311 @@
     const DEFAULT_TOP_TITLE = "GYM TRACKER PRO";
     const DEFAULT_TOP_SUBTITLE = "7 Days Program • Flexible Split";
 
+    const DEFAULT_SOUNDS = [
+      { id: "snd_chime", label: "Burung Hantu / Chime", path: "burung-hantu-malam-alarm-iphone.mp3" },
+      { id: "snd_alarm1", label: "iPhone Alarm 1", path: "iphone_alarm1.mp3" },
+      { id: "snd_alarm0", label: "iPhone Alarm", path: "iphone_alarm.mp3" },
+      { id: "snd_mute", label: "Hening / Getar Saja", path: "" }
+    ];
+
+    const DEFAULT_PROGRAM = [
+      {
+        day: 1,
+        title: "DAY 1 — PUSH + TREADMILL",
+        subtitle: "Dada, Bahu, Triceps",
+        type: "workout",
+        cardios: [{ id: "c_1_1", text: "Treadmill (Fat Burn): 15-20 Menit (Incline 5-10)", done: false }],
+        exercises: [
+          { id: "d1_1", name: "Bench Press", sets: 4, minReps: 6, maxReps: 8, weight: 20, alternatives: ["Dumbbell Bench Press", "Machine Chest Press", "Smith Machine Bench Press", "Weighted Push Up"] },
+          { id: "d1_2", name: "Incline Dumbbell Press", sets: 4, minReps: 8, maxReps: 10, weight: 12, alternatives: ["Incline Barbell Press", "Incline Machine Press", "Low-to-High Cable Fly"] },
+          { id: "d1_3", name: "Overhead Press (OHP)", sets: 4, minReps: 6, maxReps: 8, weight: 15, alternatives: ["Seated Dumbbell Shoulder Press", "Machine Shoulder Press", "Arnold Press"] },
+          { id: "d1_4", name: "Cable / DB Front Raise", sets: 3, minReps: 12, maxReps: 12, weight: 5, alternatives: ["Plate Front Raise", "Alternating DB Front Raise", "Incline Front Raise"] },
+          { id: "d1_5", name: "Dumbbell Lateral Raise", sets: 5, minReps: 12, maxReps: 15, weight: 5, alternatives: ["Cable Lateral Raise", "Machine Lateral Raise", "Lean-Away DB Lateral Raise"] },
+          { id: "d1_6", name: "Dips", sets: 3, minReps: 8, maxReps: 10, weight: 0, alternatives: ["Assisted Dips Machine", "Decline Chest Press", "Close-Grip Bench Press"] },
+          { id: "d1_7", name: "Triceps Overhead Extension", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Cable Rope Pushdown", "Skull Crusher", "Single-Arm DB Extension"] }
+        ]
+      },
+      {
+        day: 2,
+        title: "DAY 2 — PULL + CORE & BRACHIALIS",
+        subtitle: "Punggung, Bahu Belakang, Biceps, Perut",
+        type: "workout",
+        cardios: [],
+        exercises: [
+          { id: "d2_1", name: "Pull Up / Lat Pulldown", sets: 4, minReps: 8, maxReps: 10, weight: 30, alternatives: ["Assisted Pull Up", "Neutral Grip Lat Pulldown", "Single-Arm Lat Pulldown"] },
+          { id: "d2_2", name: "Chest Supported Row", sets: 4, minReps: 10, maxReps: 10, weight: 20, alternatives: ["T-Bar Row", "Machine Row", "Incline Bench DB Row"] },
+          { id: "d2_3", name: "Seated Cable Row", sets: 3, minReps: 12, maxReps: 12, weight: 25, alternatives: ["One-Arm Dumbbell Row", "Close-Grip Pulldown", "Barbell Bent-Over Row"] },
+          { id: "d2_4", name: "Straight Arm Pulldown", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Dumbbell Pullover", "Cable Rope Pullover"] },
+          { id: "d2_5", name: "Rear Delt Fly (Bahu Belakang)", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck Machine", "Cable Rear Delt Fly", "Bent-Over DB Rear Raise"] },
+          { id: "d2_6", name: "Face Pull (Bahu Belakang)", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Rear Delt Cable Row", "Band Face Pull"] },
+          { id: "d2_7", name: "Barbell / DB Curl (Biceps)", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Preacher Curl", "Cable Bicep Curl", "Incline Dumbbell Curl", "Concentration Curl"] },
+          { id: "d2_8", name: "Hammer Curl (Brachialis)", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Rope Hammer Curl", "Cross-Body Hammer Curl", "Neutral Grip Preacher Curl"] },
+          { id: "d2_9", name: "Reverse Curl (Brachialis & Forearm)", sets: 3, minReps: 12, maxReps: 12, weight: 7.5, alternatives: ["EZ-Bar Reverse Curl", "Cable Reverse Curl", "Wrist Roller"] },
+          { id: "d2_10", name: "Hanging Leg Raise", sets: 3, minReps: 12, maxReps: 15, weight: 0, alternatives: ["Captain's Chair Knee Raise", "Lying Leg Raise", "Cable Crunch"] }
+        ]
+      },
+      {
+        day: 3,
+        title: "DAY 3 — LEGS & CORE + TREADMILL",
+        subtitle: "Kaki & Perut",
+        type: "workout",
+        cardios: [{ id: "c_3_1", text: "Treadmill (Cooling Down): 15 Menit", done: false }],
+        exercises: [
+          { id: "d3_1", name: "Back / Goblet Squat", sets: 4, minReps: 8, maxReps: 8, weight: 25, alternatives: ["Hack Squat", "Smith Machine Squat", "Leg Press"] },
+          { id: "d3_2", name: "Romanian Deadlift (RDL)", sets: 4, minReps: 8, maxReps: 10, weight: 25, alternatives: ["Dumbbell RDL", "Good Morning", "Hyperextension / Back Extension"] },
+          { id: "d3_3", name: "Leg Press", sets: 3, minReps: 12, maxReps: 12, weight: 60, alternatives: ["Belt Squat", "Bulgarian Split Squat", "Front Squat"] },
+          { id: "d3_4", name: "Leg Curl", sets: 3, minReps: 12, maxReps: 12, weight: 20, alternatives: ["Seated Leg Curl", "Swiss Ball Hamstring Curl", "Dumbbell Leg Curl"] },
+          { id: "d3_5", name: "Calf Raise", sets: 5, minReps: 15, maxReps: 15, weight: 20, alternatives: ["Seated Calf Raise", "Leg Press Calf Press", "Single-Leg Calf Raise"] },
+          { id: "d3_6", name: "Russian Twist / Sit-Up", sets: 3, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Cable Woodchopper", "Decline Sit-Up", "Ab Wheel Rollout"] }
+        ]
+      },
+      {
+        day: 4,
+        title: "DAY 4 — FLEXIBLE SPLIT",
+        subtitle: "Bisa Diisi Jadwal Bebas",
+        type: "workout",
+        cardios: [],
+        exercises: []
+      },
+      {
+        day: 5,
+        title: "DAY 5 — UPPER BODY & SHOULDERS + TREADMILL",
+        subtitle: "Upper Body Lengkap & Bahu",
+        type: "workout",
+        cardios: [{ id: "c_5_1", text: "Treadmill (Fat Burn): 15-20 Menit", done: false }],
+        exercises: [
+          { id: "d5_1", name: "Incline Smith / Bench Press", sets: 4, minReps: 10, maxReps: 10, weight: 20, alternatives: ["Incline Dumbbell Press", "Incline Chest Press Machine", "Flat Dumbbell Press"] },
+          { id: "d5_2", name: "Lat Pulldown / Pull-Up", sets: 4, minReps: 10, maxReps: 10, weight: 30, alternatives: ["V-Bar Lat Pulldown", "Machine Pulldown", "Chest Supported Row"] },
+          { id: "d5_3", name: "Cable Lateral Raise", sets: 4, minReps: 12, maxReps: 15, weight: 5, alternatives: ["Dumbbell Lateral Raise", "Machine Lateral Raise", "Lu Raises"] },
+          { id: "d5_4", name: "DB Shoulder Press", sets: 3, minReps: 10, maxReps: 10, weight: 12, alternatives: ["Machine Shoulder Press", "Barbell Overhead Press", "Landmine Press"] },
+          { id: "d5_5", name: "Rear Delt Cable Crossover", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck", "Dumbbell Rear Delt Fly", "Face Pull"] },
+          { id: "d5_6", name: "Zottman Curl (Brachialis / Tangan Kekar)", sets: 3, minReps: 10, maxReps: 12, weight: 8, alternatives: ["Hammer Curl", "Reverse EZ-Bar Curl", "Cross-Body Curl"] },
+          { id: "d5_7", name: "Cable Curl", sets: 3, minReps: 12, maxReps: 12, weight: 12.5, alternatives: ["Dumbbell Bicep Curl", "EZ-Bar Curl", "Preacher Curl"] },
+          { id: "d5_8", name: "Triceps Pushdown", sets: 3, minReps: 12, maxReps: 12, weight: 15, alternatives: ["Rope Pushdown", "Dips", "Overhead Cable Extension"] }
+        ]
+      },
+      {
+        day: 6,
+        title: "DAY 6 — LEGS & CORE",
+        subtitle: "Variasi Kaki & Perut",
+        type: "workout",
+        cardios: [],
+        exercises: [
+          { id: "d6_1", name: "Bulgarian Split Squat / Leg Press", sets: 3, minReps: 10, maxReps: 10, weight: 15, alternatives: ["Walking Lunges", "Step-Ups", "Goblet Squat"] },
+          { id: "d6_2", name: "DB / Barbell Deadlift", sets: 3, minReps: 8, maxReps: 8, weight: 30, alternatives: ["Trap Bar Deadlift", "Rack Pull", "Romanian Deadlift"] },
+          { id: "d6_3", name: "Leg Extension", sets: 3, minReps: 15, maxReps: 15, weight: 25, alternatives: ["Sissy Squat", "Goblet Squat Heels Elevated"] },
+          { id: "d6_4", name: "Seated Leg Curl", sets: 3, minReps: 15, maxReps: 15, weight: 20, alternatives: ["Lying Leg Curl", "Swiss Ball Curl"] },
+          { id: "d6_5", name: "Plank (Tahan Semaksimal Mungkin - detik)", sets: 3, minReps: 45, maxReps: 60, weight: 0, alternatives: ["RKC Plank", "Dead Bug", "Ab Wheel Rollout"] },
+          { id: "d6_6", name: "Hanging Leg Raise", sets: 3, minReps: 12, maxReps: 12, weight: 0, alternatives: ["Reverse Crunch", "Cable Crunch", "Lying Leg Raise"] }
+        ]
+      },
+      {
+        day: 7,
+        title: "DAY 7 — FLEXIBLE SPLIT",
+        subtitle: "Bisa Diisi Jadwal Bebas",
+        type: "workout",
+        cardios: [],
+        exercises: []
+      }
+    ];
+
+    function buildBlankAccountState() {
+      const blankProgram = Array.from({ length: 7 }, (_, idx) => ({
+        day: idx + 1,
+        title: `DAY ${idx + 1}`,
+        subtitle: "",
+        type: "workout",
+        cardios: [],
+        exercises: []
+      }));
+      return {
+        selectedDay: 1,
+        restDuration: 180,
+        theme: cloneTheme(PRESET_CONFIGS.black),
+        profile: {
+          name: "",
+          goal: "",
+          bodyWeight: "",
+          topTitle: DEFAULT_TOP_TITLE,
+          topSubtitle: DEFAULT_TOP_SUBTITLE
+        },
+        sounds: DEFAULT_SOUNDS.map(s => ({ ...s })),
+        selectedSoundId: DEFAULT_SOUNDS[0].id,
+        program: blankProgram,
+        sessionLogs: {},
+        tempOverrides: {},
+        daySessionCounts: {},
+        lastRecords: {},
+        history: [],
+        dailyHabits: {}
+      };
+    }
+
+    const STORAGE_KEY = "gym_tracker_yoga_final_v1";
+
+    const PRESET_CONFIGS = {
+      black: {
+        preset: "black",
+        accentRgb: { r: 239, g: 68, b: 68 },
+        bgRgb: { r: 10, g: 10, b: 12 },
+        textRgb: { r: 255, g: 255, b: 255 },
+        autoFont: false
+      },
+      pink: {
+        preset: "pink",
+        accentRgb: { r: 236, g: 72, b: 153 },
+        bgRgb: { r: 253, g: 242, b: 248 },
+        textRgb: { r: 59, g: 7, b: 36 },
+        autoFont: true
+      },
+      day: {
+        preset: "day",
+        accentRgb: { r: 220, g: 38, b: 38 },
+        bgRgb: { r: 244, g: 245, b: 247 },
+        textRgb: { r: 17, g: 24, b: 39 },
+        autoFont: true
+      }
+    };
+
+    function cloneTheme(t) {
+      const base = t || PRESET_CONFIGS.black;
+      return {
+        preset: base.preset || "black",
+        accentRgb: { ...(base.accentRgb || PRESET_CONFIGS.black.accentRgb) },
+        bgRgb: { ...(base.bgRgb || PRESET_CONFIGS.black.bgRgb) },
+        textRgb: { ...(base.textRgb || PRESET_CONFIGS.black.textRgb) },
+        autoFont: base.autoFont !== undefined ? !!base.autoFont : false,
+        savedCustom: base.savedCustom ? {
+          accentRgb: { ...base.savedCustom.accentRgb },
+          bgRgb: { ...base.savedCustom.bgRgb },
+          textRgb: { ...base.savedCustom.textRgb },
+          autoFont: !!base.savedCustom.autoFont
+        } : null
+      };
+    }
+
+    function normalizeProgramDays(programList) {
+      if (!Array.isArray(programList) || programList.length === 0) {
+        return buildBlankAccountState().program;
+      }
+      programList.forEach((d, i) => {
+        if (!d.day) d.day = i + 1;
+        d.type = "workout";
+        if (!Array.isArray(d.cardios)) {
+          d.cardios = d.treadmill
+            ? [{ id: `c_${d.day}_1`, text: d.treadmill, done: false }]
+            : [];
+        }
+        delete d.treadmill;
+        delete d.note;
+        if (!Array.isArray(d.exercises)) d.exercises = [];
+      });
+      return programList;
+    }
+
+    function normalizeAppState(stateObj) {
+      if (!stateObj.daySessionCounts) stateObj.daySessionCounts = {};
+      if (!stateObj.tempOverrides) stateObj.tempOverrides = {};
+      if (!stateObj.theme || !stateObj.theme.accentRgb) {
+        stateObj.theme = cloneTheme(PRESET_CONFIGS.black);
+      }
+      if (!stateObj.profile || typeof stateObj.profile !== "object") {
+        stateObj.profile = {
+          name: "",
+          goal: "",
+          bodyWeight: "",
+          topTitle: DEFAULT_TOP_TITLE,
+          topSubtitle: DEFAULT_TOP_SUBTITLE
+        };
+      } else {
+        stateObj.profile.name = stateObj.profile.name !== undefined ? String(stateObj.profile.name) : "";
+        stateObj.profile.goal = stateObj.profile.goal !== undefined ? String(stateObj.profile.goal) : "";
+        stateObj.profile.bodyWeight = stateObj.profile.bodyWeight !== undefined ? String(stateObj.profile.bodyWeight) : "";
+        stateObj.profile.topTitle = stateObj.profile.topTitle !== undefined ? String(stateObj.profile.topTitle) : DEFAULT_TOP_TITLE;
+        stateObj.profile.topSubtitle = stateObj.profile.topSubtitle !== undefined ? String(stateObj.profile.topSubtitle) : DEFAULT_TOP_SUBTITLE;
+      }
+      if (!Array.isArray(stateObj.sounds) || stateObj.sounds.length === 0) {
+        stateObj.sounds = DEFAULT_SOUNDS.map(s => ({ ...s }));
+      }
+      if (!stateObj.selectedSoundId || !stateObj.sounds.some(s => s.id === stateObj.selectedSoundId)) {
+        stateObj.selectedSoundId = stateObj.sounds[0].id;
+      }
+      stateObj.program = normalizeProgramDays(stateObj.program);
+      delete stateObj.overloadFlags;
+      delete stateObj.stagnantTracker;
+    }
+
+    function loadInitialState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          normalizeAppState(parsed);
+          return parsed;
+        } catch (e) {}
+      }
+      const initial = {
+        selectedDay: 1,
+        restDuration: 180,
+        theme: cloneTheme(PRESET_CONFIGS.black),
+        profile: {
+          name: "Yoga",
+          goal: "Bulking",
+          bodyWeight: "68",
+          topTitle: DEFAULT_TOP_TITLE,
+          topSubtitle: DEFAULT_TOP_SUBTITLE
+        },
+        sounds: DEFAULT_SOUNDS.map(s => ({ ...s })),
+        selectedSoundId: DEFAULT_SOUNDS[0].id,
+        program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
+        sessionLogs: {},
+        tempOverrides: {},
+        daySessionCounts: {},
+        lastRecords: {},
+        history: [],
+        dailyHabits: {}
+      };
+      normalizeAppState(initial);
+      return initial;
+    }
+
+    let appState = loadInitialState();
+    let currentDay = appState.selectedDay || 1;
+    let swapTarget = null;
+    let swapMode = "today";
+    let cardioModalTarget = null;
+    let rgbLabTarget = "accent";
+    let labDraft = cloneTheme(appState.theme);
+
+    let restDuration = appState.restDuration || 180;
+    let timeLeft = restDuration;
+    let timerEndTime = null;
+    let timerInterval = null;
+    let isTimerRunning = false;
+    let vibrateLoopInterval = null;
+    let alarmSoundLoopInterval = null;
+    let hasSentFinishNotification = false;
+    let activeAudioEl = null;
+
     let fbAuth = null;
     let fbDb = null;
     let currentUser = null;
     let gateAuthMode = "login";
+
+    function applyStateToRuntime(nextState) {
+      appState = nextState;
+      normalizeAppState(appState);
+      labDraft = cloneTheme(appState.theme);
+      currentDay = appState.selectedDay || 1;
+      restDuration = appState.restDuration || 180;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      applyProfileAndBarToDom();
+      renderThemeConfigToDom(appState.theme);
+      resetTimer();
+      renderDayTabs();
+      renderMain();
+      updateTimerUI();
+    }
 
     function syncLoginGateVisibility() {
       const gate = document.getElementById("loginGateScreen");
@@ -2006,10 +2365,21 @@
         syncLoginGateVisibility();
 
         onAuthStateChanged(fbAuth, async (user) => {
+          const prevUid = currentUser?.uid || null;
           currentUser = user;
           updateAccountUI();
           syncLoginGateVisibility();
           if (user) {
+            if (prevUid !== user.uid) {
+              const cachedForUser = localStorage.getItem(`${STORAGE_KEY}_uid_${user.uid}`);
+              if (cachedForUser) {
+                try {
+                  applyStateToRuntime(JSON.parse(cachedForUser));
+                } catch (e) {}
+              } else {
+                applyStateToRuntime(buildBlankAccountState());
+              }
+            }
             await pullFromCloud(false);
           }
         });
@@ -2078,6 +2448,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         setHeaderMenuOpen(false);
+        stopPreviewSound();
         document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
       }
     });
@@ -2197,262 +2568,29 @@
         if (snap.exists() && snap.data().payloadJson) {
           const cloudState = JSON.parse(snap.data().payloadJson);
           if (cloudState && cloudState.program) {
-            appState = cloudState;
-            normalizeAppState(appState);
-            labDraft = cloneTheme(appState.theme);
-            currentDay = appState.selectedDay || 1;
-            restDuration = appState.restDuration || 180;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            applyProfileAndBarToDom();
-            renderThemeConfigToDom(appState.theme);
-            resetTimer();
-            renderDayTabs();
-            renderMain();
-            if (showAlert) alert("Riwayat & jadwal terbaru berhasil ditarik dari cloud!");
+            localStorage.setItem(`${STORAGE_KEY}_uid_${currentUser.uid}`, JSON.stringify(cloudState));
+            applyStateToRuntime(cloudState);
+            if (showAlert) alert("Data terbaru berhasil ditarik dari cloud!");
           }
-        } else if (showAlert) {
-          alert("Belum ada data tersimpan di akun cloud ini. Data HP ini akan otomatis tersimpan saat latihan selesai.");
+        } else {
+          const blank = buildBlankAccountState();
+          localStorage.setItem(`${STORAGE_KEY}_uid_${currentUser.uid}`, JSON.stringify(blank));
+          applyStateToRuntime(blank);
+          if (showAlert) alert("Akun baru siap dengan profil dan jadwal kosong.");
         }
       } catch (e) {
         if (showAlert) alert("Gagal menarik data dari cloud: " + (e.message || e));
       }
     };
 
-    const DEFAULT_PROGRAM = [
-      {
-        day: 1,
-        title: "DAY 1 — PUSH + TREADMILL",
-        subtitle: "Dada, Bahu, Triceps",
-        type: "workout",
-        treadmill: "Treadmill (Fat Burn): 15-20 Menit (Incline 5-10)",
-        exercises: [
-          { id: "d1_1", name: "Bench Press", sets: 4, minReps: 6, maxReps: 8, weight: 20, alternatives: ["Dumbbell Bench Press", "Machine Chest Press", "Smith Machine Bench Press", "Weighted Push Up"] },
-          { id: "d1_2", name: "Incline Dumbbell Press", sets: 4, minReps: 8, maxReps: 10, weight: 12, alternatives: ["Incline Barbell Press", "Incline Machine Press", "Low-to-High Cable Fly"] },
-          { id: "d1_3", name: "Overhead Press (OHP)", sets: 4, minReps: 6, maxReps: 8, weight: 15, alternatives: ["Seated Dumbbell Shoulder Press", "Machine Shoulder Press", "Arnold Press"] },
-          { id: "d1_4", name: "Cable / DB Front Raise", sets: 3, minReps: 12, maxReps: 12, weight: 5, alternatives: ["Plate Front Raise", "Alternating DB Front Raise", "Incline Front Raise"] },
-          { id: "d1_5", name: "Dumbbell Lateral Raise", sets: 5, minReps: 12, maxReps: 15, weight: 5, alternatives: ["Cable Lateral Raise", "Machine Lateral Raise", "Lean-Away DB Lateral Raise"] },
-          { id: "d1_6", name: "Dips", sets: 3, minReps: 8, maxReps: 10, weight: 0, alternatives: ["Assisted Dips Machine", "Decline Chest Press", "Close-Grip Bench Press"] },
-          { id: "d1_7", name: "Triceps Overhead Extension", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Cable Rope Pushdown", "Skull Crusher", "Single-Arm DB Extension"] }
-        ]
-      },
-      {
-        day: 2,
-        title: "DAY 2 — PULL + CORE & BRACHIALIS",
-        subtitle: "Punggung, Bahu Belakang, Biceps, Perut",
-        type: "workout",
-        treadmill: null,
-        exercises: [
-          { id: "d2_1", name: "Pull Up / Lat Pulldown", sets: 4, minReps: 8, maxReps: 10, weight: 30, alternatives: ["Assisted Pull Up", "Neutral Grip Lat Pulldown", "Single-Arm Lat Pulldown"] },
-          { id: "d2_2", name: "Chest Supported Row", sets: 4, minReps: 10, maxReps: 10, weight: 20, alternatives: ["T-Bar Row", "Machine Row", "Incline Bench DB Row"] },
-          { id: "d2_3", name: "Seated Cable Row", sets: 3, minReps: 12, maxReps: 12, weight: 25, alternatives: ["One-Arm Dumbbell Row", "Close-Grip Pulldown", "Barbell Bent-Over Row"] },
-          { id: "d2_4", name: "Straight Arm Pulldown", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Dumbbell Pullover", "Cable Rope Pullover"] },
-          { id: "d2_5", name: "Rear Delt Fly (Bahu Belakang)", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck Machine", "Cable Rear Delt Fly", "Bent-Over DB Rear Raise"] },
-          { id: "d2_6", name: "Face Pull (Bahu Belakang)", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Rear Delt Cable Row", "Band Face Pull"] },
-          { id: "d2_7", name: "Barbell / DB Curl (Biceps)", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Preacher Curl", "Cable Bicep Curl", "Incline Dumbbell Curl", "Concentration Curl"] },
-          { id: "d2_8", name: "Hammer Curl (Brachialis)", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Rope Hammer Curl", "Cross-Body Hammer Curl", "Neutral Grip Preacher Curl"] },
-          { id: "d2_9", name: "Reverse Curl (Brachialis & Forearm)", sets: 3, minReps: 12, maxReps: 12, weight: 7.5, alternatives: ["EZ-Bar Reverse Curl", "Cable Reverse Curl", "Wrist Roller"] },
-          { id: "d2_10", name: "Hanging Leg Raise", sets: 3, minReps: 12, maxReps: 15, weight: 0, alternatives: ["Captain's Chair Knee Raise", "Lying Leg Raise", "Cable Crunch"] }
-        ]
-      },
-      {
-        day: 3,
-        title: "DAY 3 — LEGS & CORE + TREADMILL",
-        subtitle: "Kaki & Perut",
-        type: "workout",
-        treadmill: "Treadmill (Cooling Down): 15 Menit",
-        exercises: [
-          { id: "d3_1", name: "Back / Goblet Squat", sets: 4, minReps: 8, maxReps: 8, weight: 25, alternatives: ["Hack Squat", "Smith Machine Squat", "Leg Press"] },
-          { id: "d3_2", name: "Romanian Deadlift (RDL)", sets: 4, minReps: 8, maxReps: 10, weight: 25, alternatives: ["Dumbbell RDL", "Good Morning", "Hyperextension / Back Extension"] },
-          { id: "d3_3", name: "Leg Press", sets: 3, minReps: 12, maxReps: 12, weight: 60, alternatives: ["Belt Squat", "Bulgarian Split Squat", "Front Squat"] },
-          { id: "d3_4", name: "Leg Curl", sets: 3, minReps: 12, maxReps: 12, weight: 20, alternatives: ["Seated Leg Curl", "Swiss Ball Hamstring Curl", "Dumbbell Leg Curl"] },
-          { id: "d3_5", name: "Calf Raise", sets: 5, minReps: 15, maxReps: 15, weight: 20, alternatives: ["Seated Calf Raise", "Leg Press Calf Press", "Single-Leg Calf Raise"] },
-          { id: "d3_6", name: "Russian Twist / Sit-Up", sets: 3, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Cable Woodchopper", "Decline Sit-Up", "Ab Wheel Rollout"] }
-        ]
-      },
-      {
-        day: 4,
-        title: "DAY 4 — REST (ISTIRAHAT AKTIF)",
-        subtitle: "Pemulihan Otot & Mobilitas",
-        type: "rest",
-        note: "Jalan kaki santai atau stretching ringan agar otot bisa recovery maksimal."
-      },
-      {
-        day: 5,
-        title: "DAY 5 — UPPER BODY & SHOULDERS + TREADMILL",
-        subtitle: "Upper Body Lengkap & Bahu",
-        type: "workout",
-        treadmill: "Treadmill (Fat Burn): 15-20 Menit",
-        exercises: [
-          { id: "d5_1", name: "Incline Smith / Bench Press", sets: 4, minReps: 10, maxReps: 10, weight: 20, alternatives: ["Incline Dumbbell Press", "Incline Chest Press Machine", "Flat Dumbbell Press"] },
-          { id: "d5_2", name: "Lat Pulldown / Pull-Up", sets: 4, minReps: 10, maxReps: 10, weight: 30, alternatives: ["V-Bar Lat Pulldown", "Machine Pulldown", "Chest Supported Row"] },
-          { id: "d5_3", name: "Cable Lateral Raise", sets: 4, minReps: 12, maxReps: 15, weight: 5, alternatives: ["Dumbbell Lateral Raise", "Machine Lateral Raise", "Lu Raises"] },
-          { id: "d5_4", name: "DB Shoulder Press", sets: 3, minReps: 10, maxReps: 10, weight: 12, alternatives: ["Machine Shoulder Press", "Barbell Overhead Press", "Landmine Press"] },
-          { id: "d5_5", name: "Rear Delt Cable Crossover", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck", "Dumbbell Rear Delt Fly", "Face Pull"] },
-          { id: "d5_6", name: "Zottman Curl (Brachialis / Tangan Kekar)", sets: 3, minReps: 10, maxReps: 12, weight: 8, alternatives: ["Hammer Curl", "Reverse EZ-Bar Curl", "Cross-Body Curl"] },
-          { id: "d5_7", name: "Cable Curl", sets: 3, minReps: 12, maxReps: 12, weight: 12.5, alternatives: ["Dumbbell Bicep Curl", "EZ-Bar Curl", "Preacher Curl"] },
-          { id: "d5_8", name: "Triceps Pushdown", sets: 3, minReps: 12, maxReps: 12, weight: 15, alternatives: ["Rope Pushdown", "Dips", "Overhead Cable Extension"] }
-        ]
-      },
-      {
-        day: 6,
-        title: "DAY 6 — LEGS & CORE",
-        subtitle: "Variasi Kaki & Perut",
-        type: "workout",
-        treadmill: null,
-        exercises: [
-          { id: "d6_1", name: "Bulgarian Split Squat / Leg Press", sets: 3, minReps: 10, maxReps: 10, weight: 15, alternatives: ["Walking Lunges", "Step-Ups", "Goblet Squat"] },
-          { id: "d6_2", name: "DB / Barbell Deadlift", sets: 3, minReps: 8, maxReps: 8, weight: 30, alternatives: ["Trap Bar Deadlift", "Rack Pull", "Romanian Deadlift"] },
-          { id: "d6_3", name: "Leg Extension", sets: 3, minReps: 15, maxReps: 15, weight: 25, alternatives: ["Sissy Squat", "Goblet Squat Heels Elevated"] },
-          { id: "d6_4", name: "Seated Leg Curl", sets: 3, minReps: 15, maxReps: 15, weight: 20, alternatives: ["Lying Leg Curl", "Swiss Ball Curl"] },
-          { id: "d6_5", name: "Plank (Tahan Semaksimal Mungkin - detik)", sets: 3, minReps: 45, maxReps: 60, weight: 0, alternatives: ["RKC Plank", "Dead Bug", "Ab Wheel Rollout"] },
-          { id: "d6_6", name: "Hanging Leg Raise", sets: 3, minReps: 12, maxReps: 12, weight: 0, alternatives: ["Reverse Crunch", "Cable Crunch", "Lying Leg Raise"] }
-        ]
-      },
-      {
-        day: 7,
-        title: "DAY 7 — REST (ISTIRAHAT TOTAL)",
-        subtitle: "Waktunya Otot Istirahat & Menyerap Nutrisi",
-        type: "rest",
-        note: "Waktunya otot istirahat total dan tubuh menyerap nutrisi untuk pertumbuhan massa otot."
-      }
-    ];
-
-    const STORAGE_KEY = "gym_tracker_yoga_final_v1";
-
-    const PRESET_CONFIGS = {
-      black: {
-        preset: "black",
-        accentRgb: { r: 239, g: 68, b: 68 },
-        bgRgb: { r: 10, g: 10, b: 12 },
-        textRgb: { r: 255, g: 255, b: 255 },
-        autoFont: false
-      },
-      pink: {
-        preset: "pink",
-        accentRgb: { r: 236, g: 72, b: 153 },
-        bgRgb: { r: 253, g: 242, b: 248 },
-        textRgb: { r: 59, g: 7, b: 36 },
-        autoFont: true
-      },
-      day: {
-        preset: "day",
-        accentRgb: { r: 220, g: 38, b: 38 },
-        bgRgb: { r: 244, g: 245, b: 247 },
-        textRgb: { r: 17, g: 24, b: 39 },
-        autoFont: true
-      }
-    };
-
-    function normalizeProgramCardio(programList) {
-      if (!Array.isArray(programList)) return;
-      programList.forEach(d => {
-        if (d.type !== "workout") return;
-        if (!Array.isArray(d.cardios)) {
-          d.cardios = d.treadmill
-            ? [{ id: `c_${d.day}_1`, text: d.treadmill, done: false }]
-            : [];
-        }
-        delete d.treadmill;
-      });
-    }
-
-    function normalizeAppState(stateObj) {
-      if (!stateObj.daySessionCounts) stateObj.daySessionCounts = {};
-      if (!stateObj.stagnantTracker) stateObj.stagnantTracker = {};
-      if (!stateObj.tempOverrides) stateObj.tempOverrides = {};
-      if (!stateObj.theme || !stateObj.theme.accentRgb) {
-        stateObj.theme = cloneTheme(PRESET_CONFIGS.black);
-      }
-      if (!stateObj.profile || typeof stateObj.profile !== "object") {
-        stateObj.profile = {
-          name: "Yoga",
-          age: "",
-          goal: "Bulking",
-          topTitle: DEFAULT_TOP_TITLE,
-          topSubtitle: DEFAULT_TOP_SUBTITLE
-        };
-      } else {
-        stateObj.profile.name = stateObj.profile.name !== undefined ? String(stateObj.profile.name) : "Yoga";
-        stateObj.profile.age = stateObj.profile.age !== undefined ? String(stateObj.profile.age) : "";
-        stateObj.profile.goal = stateObj.profile.goal !== undefined ? String(stateObj.profile.goal) : "Bulking";
-        stateObj.profile.topTitle = stateObj.profile.topTitle !== undefined ? String(stateObj.profile.topTitle) : DEFAULT_TOP_TITLE;
-        stateObj.profile.topSubtitle = stateObj.profile.topSubtitle !== undefined ? String(stateObj.profile.topSubtitle) : DEFAULT_TOP_SUBTITLE;
-      }
-      normalizeProgramCardio(stateObj.program);
-    }
-
-    let appState = loadState();
-    let currentDay = appState.selectedDay || 1;
-    let swapTarget = null;
-    let swapMode = "today";
-    let cardioModalTarget = null;
-    let rgbLabTarget = "accent";
-    let labDraft = cloneTheme(appState.theme);
-
-    let restDuration = appState.restDuration || 180;
-    let timeLeft = restDuration;
-    let timerEndTime = null;
-    let timerInterval = null;
-    let isTimerRunning = false;
-    let vibrateLoopInterval = null;
-    let alarmSoundLoopInterval = null;
-    let hasSentFinishNotification = false;
-
-    function cloneTheme(t) {
-      const base = t || PRESET_CONFIGS.black;
-      return {
-        preset: base.preset || "black",
-        accentRgb: { ...(base.accentRgb || PRESET_CONFIGS.black.accentRgb) },
-        bgRgb: { ...(base.bgRgb || PRESET_CONFIGS.black.bgRgb) },
-        textRgb: { ...(base.textRgb || PRESET_CONFIGS.black.textRgb) },
-        autoFont: base.autoFont !== undefined ? !!base.autoFont : false,
-        savedCustom: base.savedCustom ? {
-          accentRgb: { ...base.savedCustom.accentRgb },
-          bgRgb: { ...base.savedCustom.bgRgb },
-          textRgb: { ...base.savedCustom.textRgb },
-          autoFont: !!base.savedCustom.autoFont
-        } : null
-      };
-    }
-
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved);
-          normalizeAppState(parsed);
-          return parsed;
-        } catch (e) {}
-      }
-      const initial = {
-        selectedDay: 1,
-        restDuration: 180,
-        theme: cloneTheme(PRESET_CONFIGS.black),
-        profile: {
-          name: "Yoga",
-          age: "",
-          goal: "Bulking",
-          topTitle: DEFAULT_TOP_TITLE,
-          topSubtitle: DEFAULT_TOP_SUBTITLE
-        },
-        program: JSON.parse(JSON.stringify(DEFAULT_PROGRAM)),
-        sessionLogs: {},
-        tempOverrides: {},
-        overloadFlags: {},
-        stagnantTracker: {},
-        daySessionCounts: {},
-        lastRecords: {},
-        history: [],
-        dailyHabits: {}
-      };
-      normalizeAppState(initial);
-      return initial;
-    }
-
     function saveState(shouldSyncCloud = false) {
       appState.selectedDay = currentDay;
       appState.restDuration = restDuration;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      const serialized = JSON.stringify(appState);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      if (currentUser) {
+        localStorage.setItem(`${STORAGE_KEY}_uid_${currentUser.uid}`, serialized);
+      }
       if (shouldSyncCloud && currentUser) {
         window.syncNowToCloud(false);
       }
@@ -2494,7 +2632,7 @@
 
     function applyProfileAndBarToDom() {
       const p = appState.profile || {};
-      const displayName = (p.name || "").trim() || "Member";
+      const displayName = (p.name || "").trim() || "Profil";
       const topTitleRaw = p.topTitle !== undefined ? String(p.topTitle) : DEFAULT_TOP_TITLE;
       const topSubText = p.topSubtitle !== undefined ? String(p.topSubtitle) : DEFAULT_TOP_SUBTITLE;
 
@@ -2520,23 +2658,26 @@
     }
 
     window.syncProfilePreview = function () {
-      const nameVal = (document.getElementById("profileNameInput").value || "").trim() || "Member";
-      const ageVal = parseInt(document.getElementById("profileAgeInput").value, 10);
+      const nameVal = (document.getElementById("profileNameInput").value || "").trim() || "Profil";
       const goalVal = (document.getElementById("profileGoalInput").value || "").trim();
+      const bwVal = (document.getElementById("profileWeightInput").value || "").trim();
+      const cdVal = parseInt(document.getElementById("profileCooldownInput").value, 10);
 
       document.getElementById("profilePreviewAvatar").textContent = getAvatarInitials(nameVal);
       document.getElementById("profilePreviewTitle").textContent = nameVal;
       const meta = [];
-      if (Number.isFinite(ageVal) && ageVal > 0) meta.push(`${ageVal} tahun`);
-      if (goalVal) meta.push(`Fokus: ${goalVal}`);
-      document.getElementById("profilePreviewMeta").textContent = meta.join(" • ");
+      if (goalVal) meta.push(`Target: ${goalVal}`);
+      if (bwVal) meta.push(`BB: ${bwVal} kg`);
+      if (Number.isFinite(cdVal) && cdVal > 0) meta.push(`Cooldown: ${cdVal}d`);
+      document.getElementById("profilePreviewMeta").textContent = meta.join(" • ") || "Belum diisi";
     };
 
     window.openProfileModal = function () {
       const p = appState.profile || {};
       document.getElementById("profileNameInput").value = p.name || "";
-      document.getElementById("profileAgeInput").value = p.age || "";
-      document.getElementById("profileGoalInput").value = p.goal !== undefined ? p.goal : "Bulking";
+      document.getElementById("profileGoalInput").value = p.goal || "";
+      document.getElementById("profileWeightInput").value = p.bodyWeight || "";
+      document.getElementById("profileCooldownInput").value = restDuration || 180;
       document.getElementById("customBrandTitleInput").value = p.topTitle !== undefined ? p.topTitle : DEFAULT_TOP_TITLE;
       document.getElementById("customBrandSubInput").value = p.topSubtitle !== undefined ? p.topSubtitle : DEFAULT_TOP_SUBTITLE;
       window.syncProfilePreview();
@@ -2544,16 +2685,23 @@
     };
 
     window.saveProfileAndBar = function () {
+      const cdInput = parseInt(document.getElementById("profileCooldownInput").value, 10);
+      if (Number.isFinite(cdInput) && cdInput >= 1 && cdInput <= 3600) {
+        restDuration = cdInput;
+        if (!isTimerRunning) {
+          timeLeft = restDuration;
+          updateTimerUI();
+        }
+      }
       appState.profile = {
         name: document.getElementById("profileNameInput").value.trim(),
-        age: document.getElementById("profileAgeInput").value.trim(),
         goal: document.getElementById("profileGoalInput").value.trim(),
+        bodyWeight: document.getElementById("profileWeightInput").value.trim(),
         topTitle: document.getElementById("customBrandTitleInput").value.trim(),
         topSubtitle: document.getElementById("customBrandSubInput").value
       };
       saveState(true);
       applyProfileAndBarToDom();
-      renderMain();
       closeModal("profileModal");
     };
 
@@ -2561,6 +2709,110 @@
       document.getElementById("customBrandTitleInput").value = DEFAULT_TOP_TITLE;
       document.getElementById("customBrandSubInput").value = DEFAULT_TOP_SUBTITLE;
       window.saveProfileAndBar();
+    };
+
+    /* Sound Cooldown Management */
+    function getSelectedSoundObj() {
+      const list = Array.isArray(appState.sounds) ? appState.sounds : DEFAULT_SOUNDS;
+      return list.find(s => s.id === appState.selectedSoundId) || list[0] || DEFAULT_SOUNDS[0];
+    }
+
+    function renderSoundListModal() {
+      const container = document.getElementById("soundListContainer");
+      const list = appState.sounds || [];
+      container.innerHTML = list.map(s => {
+        const isSel = s.id === appState.selectedSoundId;
+        const canRemove = s.id !== "snd_mute" && list.length > 1;
+        return `
+          <div class="sound-option-item ${isSel ? 'selected' : ''}">
+            <label class="sound-radio-label">
+              <input type="radio" name="cooldownSoundRadio" ${isSel ? 'checked' : ''} onchange="selectCooldownSound('${s.id}')">
+              <div>
+                <div class="sound-name-txt">${escapeHtml(s.label)}</div>
+                <div class="sound-path-txt">${s.path ? escapeHtml(s.path) : "Tanpa suara MP3 (getar saja)"}</div>
+              </div>
+            </label>
+            <div class="sound-row-btns">
+              ${s.path ? `<button type="button" class="mini-icon-btn" onclick="previewSoundById('${s.id}')" title="Tes">▶️</button>` : ""}
+              ${canRemove ? `<button type="button" class="mini-icon-btn danger" onclick="deleteSoundOption('${s.id}')" title="Hapus">🗑️</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openSoundModal = function () {
+      document.getElementById("newSoundLabelInput").value = "";
+      document.getElementById("newSoundPathInput").value = "";
+      renderSoundListModal();
+      document.getElementById("soundModal").classList.add("open");
+    };
+
+    window.selectCooldownSound = function (soundId) {
+      appState.selectedSoundId = soundId;
+      saveState(true);
+      renderSoundListModal();
+    };
+
+    window.addCustomSoundOption = function () {
+      const label = document.getElementById("newSoundLabelInput").value.trim();
+      const path = document.getElementById("newSoundPathInput").value.trim();
+      if (!label || !path) {
+        alert("Isi nama tampilan dan nama/path file MP3 dulu.");
+        return;
+      }
+      const id = `snd_custom_${Date.now()}`;
+      appState.sounds.push({ id, label, path });
+      appState.selectedSoundId = id;
+      saveState(true);
+      document.getElementById("newSoundLabelInput").value = "";
+      document.getElementById("newSoundPathInput").value = "";
+      renderSoundListModal();
+    };
+
+    window.deleteSoundOption = function (soundId) {
+      if (!confirm("Hapus pilihan sound ini dari daftar?")) return;
+      appState.sounds = appState.sounds.filter(s => s.id !== soundId);
+      if (appState.selectedSoundId === soundId) {
+        appState.selectedSoundId = appState.sounds[0]?.id || "snd_mute";
+      }
+      saveState(true);
+      renderSoundListModal();
+    };
+
+    function stopPreviewSound() {
+      if (activeAudioEl) {
+        try {
+          activeAudioEl.pause();
+          activeAudioEl.currentTime = 0;
+        } catch (e) {}
+        activeAudioEl = null;
+      }
+    }
+
+    function playMp3PathOnce(path) {
+      if (!path) return;
+      stopPreviewSound();
+      try {
+        const audio = new Audio(path);
+        audio.volume = 1.0;
+        activeAudioEl = audio;
+        audio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    window.previewSoundById = function (soundId) {
+      const found = (appState.sounds || []).find(s => s.id === soundId);
+      if (found && found.path) playMp3PathOnce(found.path);
+    };
+
+    window.previewSelectedSound = function () {
+      const sel = getSelectedSoundObj();
+      if (!sel || !sel.path) {
+        if ("vibrate" in navigator) navigator.vibrate([400, 120, 400]);
+        return;
+      }
+      playMp3PathOnce(sel.path);
     };
 
     const AI_PROMPT_TEXT = `Ubah jadwal latihan berikut menjadi JSON murni tanpa markdown (\`\`\`) dengan struktur:
@@ -2646,7 +2898,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         if (Array.isArray(parsed.days)) {
           parsed.days.forEach(item => {
             const dNum = parseInt(item.day ?? item.targetDay, 10);
-            const target = appState.program.find(d => d.day === dNum && d.type === "workout");
+            const target = appState.program.find(d => d.day === dNum);
             if (target) parseAndApplyDaySchedule(target, item);
           });
           const firstDay = parseInt(parsed.days[0]?.day ?? currentDay, 10);
@@ -2654,17 +2906,14 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         } else if (Array.isArray(parsed)) {
           parsed.forEach(item => {
             const dNum = parseInt(item.day ?? item.targetDay, 10);
-            const target = appState.program.find(d => d.day === dNum && d.type === "workout");
+            const target = appState.program.find(d => d.day === dNum);
             if (target) parseAndApplyDaySchedule(target, item);
           });
         } else if (parsed && typeof parsed === "object") {
           const dNum = parseInt(parsed.targetDay ?? parsed.day ?? currentDay, 10);
-          const target = appState.program.find(d => d.day === dNum && d.type === "workout")
-            || appState.program.find(d => d.day === currentDay && d.type === "workout");
-          if (!target) {
-            alert("Hari yang dipilih bukan hari latihan.");
-            return;
-          }
+          const target = appState.program.find(d => d.day === dNum)
+            || appState.program.find(d => d.day === currentDay);
+          if (!target) return;
           parseAndApplyDaySchedule(target, parsed);
           currentDay = target.day;
         } else {
@@ -2966,7 +3215,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       const sets = Math.max(1, Math.min(15, parseInt(document.getElementById("newExSets").value, 10) || 3));
       const reps = Math.max(1, Math.min(100, parseInt(document.getElementById("newExReps").value, 10) || 12));
       const dayObj = appState.program.find(d => d.day === currentDay);
-      if (!dayObj || dayObj.type !== "workout") return;
+      if (!dayObj) return;
 
       const newId = `d${currentDay}_custom_${Date.now()}`;
       dayObj.exercises.push({
@@ -2997,8 +3246,6 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       dayObj.exercises = dayObj.exercises.filter(e => e.id !== exId);
       delete appState.sessionLogs[exId];
       delete appState.tempOverrides[exId];
-      delete appState.overloadFlags[exId];
-      delete appState.stagnantTracker[exId];
       delete appState.lastRecords[exId];
 
       saveState(true);
@@ -3060,7 +3307,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       if (isLegDay) {
         return {
           title: "💡 Rekomendasi Setelah Leg Day (Recovery & Fat Control)",
-          desc: "Setelah latihan kaki berat, pilih jalan kaki santai datar atau sepeda statis ringan 10–15 menit. Hindari incline tinggi/lari biar otot kaki cepat pulih dan nggak overtraining.",
+          desc: "Setelah latihan kaki berat, pilih jalan kaki santai datar atau sepeda statis ringan 10–15 menit. Hindari incline tinggi/lari biar otot kaki cepat pulih.",
           options: [
             "Jalan Kaki Santai (Treadmill Datar Speed 4.5–5): 15 Menit",
             "Sepeda Statis Santai (Resistance Rendah): 15 Menit",
@@ -3069,8 +3316,8 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         };
       }
       return {
-        title: "💡 Rekomendasi Terbaik Setelah Upper/Push/Pull (Bulking)",
-        desc: "Untuk bulking tapi perut tetap terjaga, Incline Walk (jalan menanjak santai) jauh lebih bagus daripada lari: membakar lemak stabil tanpa menguras tenaga & otot yang baru dilatih.",
+        title: "💡 Rekomendasi Terbaik Setelah Upper/Push/Pull",
+        desc: "Incline Walk (jalan menanjak santai) membakar lemak stabil tanpa menguras tenaga & otot yang baru dilatih.",
         options: [
           "Treadmill Incline Walk (Incline 6–10 • Speed 4.5–5.5): 15–20 Menit",
           "Jalan Kaki Santai (Treadmill Datar / Outdoor): 20 Menit",
@@ -3175,81 +3422,10 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    function getExerciseAlert(ex) {
-      const hitMaxReps = !!appState.overloadFlags[ex.id];
-      const stag = appState.stagnantTracker[ex.id];
-      const sessionsAtSameWeight = (stag && stag.lastWeight === ex.weight) ? stag.sessionsAtWeight : 0;
-
-      if (sessionsAtSameWeight >= 8) {
-        return {
-          level: "red",
-          text: `🚨 Udah ${sessionsAtSameWeight}x pertemuan (~2 bulan) beban masih ${ex.weight} kg! Saatnya dorong +0.5 kg atau ganti variasi.`
-        };
-      }
-      if (hitMaxReps) {
-        return {
-          level: "red",
-          text: `🔥 Target reps sesi lalu tembus! Waktunya naik beban +0.5 kg.`
-        };
-      }
-      if (sessionsAtSameWeight >= 4) {
-        return {
-          level: "amber",
-          text: `⚠️ Udah ${sessionsAtSameWeight}x pertemuan (~1 bulan) di beban ${ex.weight} kg. Coba naik +0.5 kg kalau tenaga aman!`
-        };
-      }
-      return null;
-    }
-
     function renderMain() {
       const main = document.getElementById("mainContainer");
       const dayData = appState.program.find(d => d.day === currentDay);
       const sessionCount = appState.daySessionCounts[`day_${dayData.day}`] || 0;
-      const goalVal = (appState.profile?.goal || "").trim();
-      const goalSuffix = goalVal ? ` & ${goalVal}` : "";
-
-      if (dayData.type === "rest") {
-        const habits = appState.dailyHabits[`day_${dayData.day}`] || {};
-        main.innerHTML = `
-          <div class="day-banner">
-            <div class="day-banner-top">
-              <div class="day-banner-title-col">
-                ${(dayData.title || "").trim() ? `<h2>${escapeHtml(dayData.title)}</h2>` : ""}
-                ${(dayData.subtitle || "").trim() ? `<p>${escapeHtml(dayData.subtitle)}</p>` : ""}
-              </div>
-              <div class="day-banner-right">
-                <span class="session-badge">Rest Day</span>
-                <button class="edit-title-btn" onclick="openEditTitleModal(${dayData.day})">✏️ Edit Judul</button>
-              </div>
-            </div>
-          </div>
-          <div class="special-card">
-            <h3>🛌 Fokus Pemulihan Hari Ini</h3>
-            <p style="color: var(--muted); font-size: 1rem; margin-top: 6px;">${escapeHtml(dayData.note)}</p>
-          </div>
-          <div class="special-card">
-            <h3>✅ Checklist Wajib (Tips Penting)</h3>
-            <label class="habit-item">
-              <input type="checkbox" ${habits.h1 ? 'checked' : ''} onchange="toggleHabit('day_${dayData.day}', 'h1', this.checked)">
-              <span>Jaga pola makan tinggi protein${escapeHtml(goalSuffix)}</span>
-            </label>
-            <label class="habit-item">
-              <input type="checkbox" ${habits.h2 ? 'checked' : ''} onchange="toggleHabit('day_${dayData.day}', 'h2', this.checked)">
-              <span>Minum air putih yang cukup (minimal 2.5 - 3 liter)</span>
-            </label>
-            <label class="habit-item">
-              <input type="checkbox" ${habits.h3 ? 'checked' : ''} onchange="toggleHabit('day_${dayData.day}', 'h3', this.checked)">
-              <span>Tidur berkualitas minimal 7–8 jam</span>
-            </label>
-            ${dayData.day === 4 ? `
-            <label class="habit-item">
-              <input type="checkbox" ${habits.h4 ? 'checked' : ''} onchange="toggleHabit('day_${dayData.day}', 'h4', this.checked)">
-              <span>Jalan kaki santai / stretching ringan 15-20 menit</span>
-            </label>` : ''}
-          </div>
-        `;
-        return;
-      }
 
       if (!Array.isArray(dayData.cardios)) dayData.cardios = [];
 
@@ -3288,26 +3464,16 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
 
       dayData.exercises.forEach((ex, idx) => {
         const sets = appState.sessionLogs[ex.id];
-        const alertInfo = getExerciseAlert(ex);
         const lastRec = appState.lastRecords[ex.id];
         const tempName = appState.tempOverrides[ex.id];
         const displayName = tempName || ex.name;
-        const stag = appState.stagnantTracker[ex.id];
-        const sameWeightCount = (stag && stag.lastWeight === ex.weight) ? stag.sessionsAtWeight : 0;
 
         const targetText = ex.minReps === ex.maxReps
           ? `${ex.sets} Set × ${ex.maxReps} Reps`
           : `${ex.sets} Set × ${ex.minReps}–${ex.maxReps} Reps`;
 
         html += `
-          <div class="exercise-card ${alertInfo ? 'alert-' + alertInfo.level : ''}">
-            ${alertInfo ? `
-              <div class="alert-banner ${alertInfo.level}">
-                <span>${escapeHtml(alertInfo.text)}</span>
-                <button class="alert-apply-btn" onclick="applyOverload('${ex.id}')">+0.5 kg</button>
-              </div>
-            ` : ''}
-
+          <div class="exercise-card">
             <div class="ex-header">
               <div class="ex-title-col">
                 <span class="ex-num">${idx + 1}</span>
@@ -3316,7 +3482,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
                 <div class="ex-meta">Target: ${targetText}</div>
                 <div class="ex-last-record">
                   ${lastRec
-                    ? `Terakhir: ${lastRec.weight} kg (${escapeHtml(lastRec.repsSummary)})${sameWeightCount > 1 ? ` • ${sameWeightCount}x sesi di beban ini` : ''}`
+                    ? `Terakhir: ${lastRec.weight} kg (${escapeHtml(lastRec.repsSummary)})`
                     : 'Belum ada riwayat sebelumnya'}
                 </div>
               </div>
@@ -3418,16 +3584,6 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       renderMain();
     };
 
-    window.applyOverload = function (exId) {
-      const dayObj = appState.program.find(d => d.day === currentDay);
-      const ex = dayObj.exercises.find(e => e.id === exId);
-      ex.weight = Math.round((ex.weight + 0.5) * 10) / 10;
-      appState.overloadFlags[exId] = false;
-      appState.stagnantTracker[exId] = { lastWeight: ex.weight, sessionsAtWeight: 0 };
-      saveState(true);
-      renderMain();
-    };
-
     window.changeReps = function (exId, setIdx, delta) {
       const s = appState.sessionLogs[exId][setIdx];
       s.reps = Math.max(1, s.reps + delta);
@@ -3440,12 +3596,9 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       s.done = !s.done;
       saveState(false);
       renderMain();
-    };
-
-    window.toggleHabit = function (key, subKey, val) {
-      if (!appState.dailyHabits[key]) appState.dailyHabits[key] = {};
-      appState.dailyHabits[key][subKey] = val;
-      saveState(false);
+      if (s.done) {
+        startCooldownFresh();
+      }
     };
 
     window.finishWorkout = function (dayNum) {
@@ -3472,15 +3625,6 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
             date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
           };
           summaryLines.push(`${usedName}: ${ex.weight} kg (${repsSummary})`);
-
-          const allSetsDone = completedSets.length >= ex.sets;
-          const hitTopReps = completedSets.every(s => s.reps >= ex.maxReps);
-          appState.overloadFlags[ex.id] = (allSetsDone && hitTopReps);
-
-          const prevStag = appState.stagnantTracker[ex.id];
-          appState.stagnantTracker[ex.id] = (prevStag && prevStag.lastWeight === ex.weight)
-            ? { lastWeight: ex.weight, sessionsAtWeight: prevStag.sessionsAtWeight + 1 }
-            : { lastWeight: ex.weight, sessionsAtWeight: 1 };
         }
 
         appState.sessionLogs[ex.id] = Array.from({ length: ex.sets }, () => ({ reps: ex.maxReps, done: false }));
@@ -3543,7 +3687,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       document.getElementById("swapModeDesc").textContent =
         mode === "today"
           ? "Hanya berlaku untuk latihan hari ini. Sesi berikutnya otomatis kembali ke gerakan awal."
-          : "Mengganti gerakan utama di jadwal Day ini secara permanen karena lebih cocok / lebih pedes.";
+          : "Mengganti gerakan utama di jadwal Day ini secara permanen.";
     };
 
     window.resetTempOverride = function () {
@@ -3565,8 +3709,6 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         if (!ex.alternatives.includes(ex.name)) ex.alternatives.unshift(ex.name);
         ex.name = newName;
         delete appState.tempOverrides[ex.id];
-        appState.overloadFlags[ex.id] = false;
-        appState.stagnantTracker[ex.id] = { lastWeight: ex.weight, sessionsAtWeight: 0 };
       }
 
       saveState(swapMode === "permanent");
@@ -3583,7 +3725,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
     window.openHistoryModal = function () {
       const listEl = document.getElementById("historyList");
       if (!appState.history.length) {
-        listEl.innerHTML = `<p style="color: var(--muted);">Belum ada riwayat latihan tersimpan. Selesaikan latihan hari ini lalu tekan tombol di bagian bawah.</p>`;
+        listEl.innerHTML = `<p style="color: var(--muted);">Belum ada riwayat latihan tersimpan.</p>`;
       } else {
         listEl.innerHTML = appState.history.map(h => `
           <div class="history-item">
@@ -3602,6 +3744,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
     };
 
     window.closeModal = function (id) {
+      if (id === "soundModal") stopPreviewSound();
       document.getElementById(id).classList.remove("open");
     };
 
@@ -3622,7 +3765,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
     window.exportData = function () {
       const jsonStr = JSON.stringify(appState);
       navigator.clipboard.writeText(jsonStr).then(() => {
-        alert("Data backup JSON berhasil di-copy! Simpan di Notes atau WhatsApp pribadi.");
+        alert("Data backup JSON berhasil di-copy!");
       }).catch(() => {
         prompt("Copy kode backup di bawah ini:", jsonStr);
       });
@@ -3631,42 +3774,20 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
     window.resetAllEmptyFromScratch = function () {
       const yakin1 = confirm("Yakin mau mengosongkan SEMUA latihan (Day 1–7), riwayat, dan progres jadi kosong total?");
       if (!yakin1) return;
-      const yakin2 = confirm("Konfirmasi terakhir: semua data saat ini akan dihapus dan lu akan mulai isi satu per satu dari awal. Lanjutkan?");
+      const yakin2 = confirm("Konfirmasi terakhir: semua data saat ini akan dihapus. Lanjutkan?");
       if (!yakin2) return;
 
-      const emptyProgram = DEFAULT_PROGRAM.map(d => {
-        if (d.type === "rest") {
-          return { ...d };
-        }
-        return {
-          ...d,
-          exercises: [],
-          cardios: []
-        };
-      });
+      const fresh = buildBlankAccountState();
+      fresh.theme = cloneTheme(appState.theme);
+      fresh.profile = { ...appState.profile };
+      fresh.sounds = [...(appState.sounds || DEFAULT_SOUNDS)];
+      fresh.selectedSoundId = appState.selectedSoundId;
+      fresh.restDuration = restDuration || 180;
 
-      appState = {
-        selectedDay: 1,
-        restDuration: restDuration || 180,
-        theme: cloneTheme(appState.theme),
-        profile: { ...appState.profile },
-        program: emptyProgram,
-        sessionLogs: {},
-        tempOverrides: {},
-        overloadFlags: {},
-        stagnantTracker: {},
-        daySessionCounts: {},
-        lastRecords: {},
-        history: [],
-        dailyHabits: {}
-      };
-
-      currentDay = 1;
+      applyStateToRuntime(fresh);
       saveState(true);
-      renderDayTabs();
-      renderMain();
       closeModal("backupModal");
-      alert("Semua gerakan & riwayat sudah dikosongkan. Silakan tap '+ Tambah Gerakan' untuk mulai ngisi dari awal.");
+      alert("Semua gerakan & riwayat sudah dikosongkan.");
     };
 
     window.importData = function () {
@@ -3675,24 +3796,16 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       try {
         const parsed = JSON.parse(raw);
         if (!parsed.program) throw new Error("Format tidak valid");
-        appState = parsed;
-        normalizeAppState(appState);
-        labDraft = cloneTheme(appState.theme);
-        currentDay = appState.selectedDay || 1;
-        restDuration = appState.restDuration || 180;
+        applyStateToRuntime(parsed);
         saveState(true);
-        applyProfileAndBarToDom();
-        renderThemeConfigToDom(appState.theme);
-        resetTimer();
-        renderDayTabs();
-        renderMain();
         closeModal("backupModal");
         alert("Data backup berhasil dipulihkan!");
       } catch (e) {
-        alert("Kode JSON tidak valid. Pastikan semua teks backup ter-copy utuh.");
+        alert("Kode JSON tidak valid.");
       }
     };
 
+    /* Cooldown Timer & Selected MP3 Sound */
     function formatSeconds(totalSec) {
       const hrs = Math.floor(totalSec / 3600);
       const mins = Math.floor((totalSec % 3600) / 60);
@@ -3744,7 +3857,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         try {
           new Notification("GYM TRACKER PRO — Cooldown Selesai!", {
             body: "Waktu istirahat udah habis, waktunya lanjut set berikutnya!",
-            vibrate: [800, 120, 800, 120, 800],
+            vibrate: [700, 140, 700],
             tag: "gym-cooldown-alert",
             renotify: true
           });
@@ -3757,11 +3870,27 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       vibrateLoopInterval = null;
       clearInterval(alarmSoundLoopInterval);
       alarmSoundLoopInterval = null;
+      stopPreviewSound();
       if ("vibrate" in navigator) navigator.vibrate(0);
     }
 
+    function startCooldownFresh() {
+      requestNotificationPermissionIfNeeded();
+      stopAlertLoops();
+      timeLeft = restDuration;
+      timerEndTime = Date.now() + (restDuration * 1000);
+      hasSentFinishNotification = false;
+      isTimerRunning = true;
+      updateTimerUI();
+      const dock = document.getElementById("timerDock");
+      dock.classList.remove("finished");
+      dock.classList.add("running");
+      document.getElementById("timerStatus").textContent = "⏳ Sedang Istirahat...";
+      document.getElementById("timerStartBtn").textContent = "Jeda";
+      runTimerLoop();
+    }
+
     window.toggleTimer = function () {
-      initAudioContext();
       requestNotificationPermissionIfNeeded();
       stopAlertLoops();
 
@@ -3800,7 +3929,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       timeLeft = restDuration;
       const dock = document.getElementById("timerDock");
       dock.classList.remove("running", "finished");
-      document.getElementById("timerStatus").textContent = "⏱️ Cooldown Manual";
+      document.getElementById("timerStatus").textContent = "⏱️ Cooldown Set Aktif";
       document.getElementById("timerStartBtn").textContent = "Mulai";
       updateTimerUI();
     };
@@ -3830,42 +3959,16 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       }
     });
 
-    let audioCtx = null;
-    function initAudioContext() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-    }
-
-    function playAlarmChimeBurst() {
-      try {
-        initAudioContext();
-        if (!audioCtx) return;
-        const notes = [880, 1174.66, 880, 1174.66];
-        notes.forEach((freq, idx) => {
-          const startAt = audioCtx.currentTime + (idx * 0.14);
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, startAt);
-          gain.gain.setValueAtTime(0.001, startAt);
-          gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.12);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(startAt);
-          osc.stop(startAt + 0.13);
-        });
-      } catch (e) {}
-    }
-
     function pulseDoubleVibration() {
       if ("vibrate" in navigator) {
         navigator.vibrate([700, 140, 700, 140, 700]);
+      }
+    }
+
+    function playSelectedCooldownSound() {
+      const sel = getSelectedSoundObj();
+      if (sel && sel.path) {
+        playMp3PathOnce(sel.path);
       }
     }
 
@@ -3877,7 +3980,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       document.getElementById("timerStartBtn").textContent = "Ulang";
 
       sendFinishedSystemNotification();
-      playAlarmChimeBurst();
+      playSelectedCooldownSound();
       pulseDoubleVibration();
 
       clearInterval(vibrateLoopInterval);
@@ -3887,16 +3990,19 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
           return;
         }
         pulseDoubleVibration();
-      }, 1700);
-
-      clearInterval(alarmSoundLoopInterval);
-      alarmSoundLoopInterval = setInterval(() => {
-        if (!dock.classList.contains("finished")) {
-          stopAlertLoops();
-          return;
-        }
-        playAlarmChimeBurst();
       }, 1800);
+
+      const sel = getSelectedSoundObj();
+      if (sel && sel.path) {
+        clearInterval(alarmSoundLoopInterval);
+        alarmSoundLoopInterval = setInterval(() => {
+          if (!dock.classList.contains("finished")) {
+            stopAlertLoops();
+            return;
+          }
+          playMp3PathOnce(sel.path);
+        }, 4500);
+      }
     }
 
     syncLoginGateVisibility();
