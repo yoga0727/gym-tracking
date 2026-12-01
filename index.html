@@ -477,6 +477,18 @@
       margin: 0 auto;
       padding: 16px;
       min-width: 0;
+      touch-action: pan-y;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .container.swipe-anim-left {
+      transform: translateX(-18px);
+      opacity: 0.65;
+    }
+
+    .container.swipe-anim-right {
+      transform: translateX(18px);
+      opacity: 0.65;
     }
 
     .day-banner {
@@ -3297,7 +3309,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       if (Array.isArray(incoming.exercises)) {
         dayObj.exercises = incoming.exercises.map((ex, idx) => {
           const sets = Math.max(1, Math.min(20, parseInt(ex.sets, 10) || 3));
-          const minReps = Math.max(1, parseInt(ex.minReps ?? ex.reps ?? 10, 10) || 10);
+          const minReps = Math.max(1, Math.min(100, parseInt(ex.minReps ?? ex.reps ?? 10, 10) || 10));
           const maxReps = Math.max(minReps, parseInt(ex.maxReps ?? ex.reps ?? minReps, 10) || minReps);
           const weight = Math.max(0, Number(ex.weight) || 0);
           const id = `d${dayObj.day}_ai_${Date.now()}_${idx}`;
@@ -3845,15 +3857,80 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
           Day ${d.day}
         </button>
       `).join("");
+      const activeTab = tabsEl.querySelector(".day-tab.active");
+      if (activeTab) {
+        activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
     }
 
-    window.selectDay = function (dayNum) {
+    window.selectDay = function (dayNum, swipeDir = null) {
+      if (!appState.program.some(d => d.day === dayNum)) return;
       currentDay = dayNum;
       saveState(false);
       renderDayTabs();
       renderMain();
       window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (swipeDir) {
+        const main = document.getElementById("mainContainer");
+        const cls = swipeDir === "left" ? "swipe-anim-left" : "swipe-anim-right";
+        main.classList.add(cls);
+        requestAnimationFrame(() => {
+          setTimeout(() => main.classList.remove(cls), 140);
+        });
+      }
     };
+
+    function swipeToAdjacentDay(direction) {
+      const idx = appState.program.findIndex(d => d.day === currentDay);
+      if (idx === -1) return;
+      if (direction === "left" && idx < appState.program.length - 1) {
+        window.selectDay(appState.program[idx + 1].day, "left");
+      } else if (direction === "right" && idx > 0) {
+        window.selectDay(appState.program[idx - 1].day, "right");
+      }
+    }
+
+    function initMainSwipeNavigation() {
+      const main = document.getElementById("mainContainer");
+      if (!main) return;
+
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      main.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) {
+          tracking = false;
+          return;
+        }
+        if (e.target.closest("button, input, textarea, select, label, .day-tabs")) {
+          tracking = false;
+          return;
+        }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      main.addEventListener("touchend", (e) => {
+        if (!tracking || !e.changedTouches.length) return;
+        tracking = false;
+
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        if (absX >= 56 && absX > absY * 1.25) {
+          if (dx < 0) {
+            swipeToAdjacentDay("left");
+          } else {
+            swipeToAdjacentDay("right");
+          }
+        }
+      }, { passive: true });
+    }
 
     function renderMain() {
       const main = document.getElementById("mainContainer");
@@ -4437,6 +4514,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       }
     }
 
+    initMainSwipeNavigation();
     syncLoginGateVisibility();
     updateAccountUI();
     applyProfileAndBarToDom();
