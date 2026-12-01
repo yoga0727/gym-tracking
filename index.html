@@ -1010,6 +1010,75 @@
       background: var(--accent-soft);
     }
 
+    /* 1RM Calculator Styles */
+    .rm-result-card {
+      background: var(--card-elevated);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 10px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rm-result-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .rm-result-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .rm-result-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .rm-zone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .rm-zone-item {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rm-zone-pct {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .rm-zone-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .rm-zone-kg {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
     .finish-btn {
       width: 100%;
       background: var(--accent);
@@ -1744,6 +1813,12 @@
                 <span>Jadwal 7 Day</span>
               </span>
             </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openOneRmModal)">
+              <span class="dropdown-item-left">
+                <span>🧮</span>
+                <span>Kalkulator 1RM</span>
+              </span>
+            </button>
             <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openProfileModal)">
               <span class="dropdown-item-left">
                 <span>👤</span>
@@ -1818,6 +1893,50 @@
         <button class="t-btn t-start" id="timerStartBtn" onclick="toggleTimer()">Mulai</button>
         <button class="t-btn t-reset" onclick="resetTimer()">Reset</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 1RM Calculator Modal -->
+  <div class="modal-backdrop" id="oneRmModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🧮 Kalkulator 1RM</h3>
+        <button class="close-modal" onclick="closeModal('oneRmModal')">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">
+        Estimasi beban maksimal 1 repetisi (rumus Epley) dari beban & reps yang kamu angkat.
+      </p>
+
+      <div class="form-field" style="margin-bottom: 10px;">
+        <label>AMBIL DARI GERAKAN DAY INI</label>
+        <select id="rmExerciseSelect" onchange="onRmExerciseChange()"></select>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>BEBAN (KG)</label>
+          <input type="number" id="rmWeightInput" step="0.5" min="0" value="20" oninput="recalculateOneRm()" />
+        </div>
+        <div class="form-field">
+          <label>REPS DILAKUKAN</label>
+          <input type="number" id="rmRepsInput" min="1" max="30" value="8" oninput="recalculateOneRm()" />
+        </div>
+      </div>
+
+      <div class="rm-result-card">
+        <div>
+          <div class="rm-result-label">ESTIMASI 1RM</div>
+          <div class="rm-result-val" id="rmResultValue">25.3 kg</div>
+        </div>
+        <div class="rm-result-sub" id="rmResultFormula">20 × (1 + 8/30)</div>
+      </div>
+
+      <label style="font-size: 0.84rem; font-weight: 800; color: var(--muted);">Patokan Persentase Beban:</label>
+      <div class="rm-zone-grid" id="rmZonesContainer"></div>
+
+      <button type="button" class="secondary-action-btn" id="rmApplyToExBtn" onclick="applyOneRmWeightToExercise()">
+        ⚡ Pakai Beban 80% ke Gerakan Terpilih
+      </button>
     </div>
   </div>
 
@@ -2504,6 +2623,7 @@
     let cardioModalTarget = null;
     let rgbLabTarget = "accent";
     let labDraft = cloneTheme(appState.theme);
+    let currentOneRmKg = 25.3;
 
     let restDuration = appState.restDuration || 180;
     let timeLeft = restDuration;
@@ -2667,6 +2787,102 @@
         document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
       }
     });
+
+    /* 1RM Calculator Logic (Epley formula) */
+    function roundHalfKg(val) {
+      return Math.round(val * 2) / 2;
+    }
+
+    window.openOneRmModal = function () {
+      const dayData = appState.program.find(d => d.day === currentDay);
+      const selectEl = document.getElementById("rmExerciseSelect");
+      const applyBtn = document.getElementById("rmApplyToExBtn");
+      const exList = Array.isArray(dayData?.exercises) ? dayData.exercises : [];
+
+      if (exList.length > 0) {
+        selectEl.disabled = false;
+        applyBtn.style.display = "block";
+        selectEl.innerHTML = exList.map((ex, idx) => {
+          const label = appState.tempOverrides[ex.id] || ex.name;
+          return `<option value="${ex.id}">${idx + 1}. ${escapeHtml(label)} (${ex.weight} kg)</option>`;
+        }).join("");
+        selectEl.value = exList[0].id;
+        window.onRmExerciseChange();
+      } else {
+        selectEl.disabled = true;
+        applyBtn.style.display = "none";
+        selectEl.innerHTML = `<option value="">(Tidak ada gerakan di Day ${currentDay})</option>`;
+        window.recalculateOneRm();
+      }
+
+      document.getElementById("oneRmModal").classList.add("open");
+    };
+
+    window.onRmExerciseChange = function () {
+      const exId = document.getElementById("rmExerciseSelect").value;
+      const dayData = appState.program.find(d => d.day === currentDay);
+      const ex = dayData?.exercises?.find(e => e.id === exId);
+      if (!ex) {
+        window.recalculateOneRm();
+        return;
+      }
+
+      document.getElementById("rmWeightInput").value = ex.weight || 0;
+      const logs = appState.sessionLogs[ex.id];
+      const lastDone = Array.isArray(logs) ? [...logs].reverse().find(s => s.done) : null;
+      const suggestedReps = lastDone ? lastDone.reps : (ex.maxReps || ex.minReps || 8);
+      document.getElementById("rmRepsInput").value = suggestedReps;
+      window.recalculateOneRm();
+    };
+
+    window.recalculateOneRm = function () {
+      const w = Math.max(0, Number(document.getElementById("rmWeightInput").value) || 0);
+      const r = Math.max(1, Math.min(30, parseInt(document.getElementById("rmRepsInput").value, 10) || 1));
+
+      const rawRm = r === 1 ? w : w * (1 + r / 30);
+      const roundedRm = Math.round(rawRm * 10) / 10;
+      currentOneRmKg = roundedRm;
+
+      document.getElementById("rmResultValue").textContent = `${roundedRm.toFixed(1)} kg`;
+      document.getElementById("rmResultFormula").textContent = r === 1
+        ? `1 rep = ${w} kg`
+        : `${w} × (1 + ${r}/30)`;
+
+      const zones = [
+        { pct: 90, hint: "2–4 reps" },
+        { pct: 85, hint: "4–6 reps" },
+        { pct: 80, hint: "6–8 reps" },
+        { pct: 75, hint: "8–10 reps" },
+        { pct: 70, hint: "10–12 reps" },
+        { pct: 65, hint: "12–15 reps" }
+      ];
+
+      document.getElementById("rmZonesContainer").innerHTML = zones.map(z => {
+        const estKg = roundHalfKg(rawRm * (z.pct / 100));
+        return `
+          <div class="rm-zone-item">
+            <div>
+              <div class="rm-zone-pct">${z.pct}%</div>
+              <div class="rm-zone-hint">${z.hint}</div>
+            </div>
+            <div class="rm-zone-kg">${estKg.toFixed(1)} kg</div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.applyOneRmWeightToExercise = function () {
+      const exId = document.getElementById("rmExerciseSelect").value;
+      const dayData = appState.program.find(d => d.day === currentDay);
+      const ex = dayData?.exercises?.find(e => e.id === exId);
+      if (!ex) return;
+
+      const target80 = roundHalfKg(currentOneRmKg * 0.8);
+      ex.weight = Math.max(0, target80);
+      saveState(true);
+      renderMain();
+      closeModal("oneRmModal");
+    };
 
     function updateAccountUI() {
       const btn = document.getElementById("hamburgerBtn");
