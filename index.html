@@ -1152,24 +1152,18 @@
       padding: 18px;
     }
 
-    /* Compact Symmetrical Poster Modal (Smaller Height, Side Margins Kept, Bottom Full-Width Buttons) */
+    /* Compact Symmetrical Poster Modal (No Close X, Tap Anywhere Except Share/Download to Close) */
     .modal-box.sym-poster-modal {
       max-width: 390px;
       width: 100%;
       height: auto;
       max-height: 76vh;
       overflow: hidden;
-      padding: 8px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-    }
-
-    .poster-modal-head {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      flex-shrink: 0;
+      cursor: pointer;
     }
 
     .poster-sheet {
@@ -1815,18 +1809,14 @@
     </div>
   </div>
 
-  <!-- Compact Symmetrical 7-Day Wallpaper Modal -->
-  <div class="modal-backdrop" id="workoutPosterModal">
-    <div class="modal-box sym-poster-modal">
-      <div class="poster-modal-head">
-        <button class="close-modal" onclick="closeModal('workoutPosterModal')">✕</button>
-      </div>
-
+  <!-- Symmetrical 7-Day Wallpaper Modal (Tap Anywhere Except Share/Download to Close) -->
+  <div class="modal-backdrop" id="workoutPosterModal" onclick="handlePosterBackdropOrBoxTap(event)">
+    <div class="modal-box sym-poster-modal" id="posterModalBox">
       <div id="posterSheetPreview" class="poster-sheet"></div>
 
       <div class="poster-bottom-btns">
-        <button type="button" class="poster-action-btn share" onclick="shareWorkoutPoster()">Share</button>
-        <button type="button" class="poster-action-btn download" onclick="downloadWorkoutPosterJpg()">Download</button>
+        <button type="button" class="poster-action-btn share" onclick="event.stopPropagation(); shareWorkoutPoster();">Share</button>
+        <button type="button" class="poster-action-btn download" onclick="event.stopPropagation(); downloadWorkoutPosterJpg();">Download</button>
       </div>
     </div>
   </div>
@@ -2642,7 +2632,7 @@
       }
     });
 
-    /* Close modal when tapping outside modal-box on any backdrop */
+    /* Close modal when tapping outside modal-box on backdrops */
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
       backdrop.addEventListener("click", (event) => {
         if (event.target === backdrop) {
@@ -2651,6 +2641,12 @@
         }
       });
     });
+
+    /* For 7D poster modal: tap anywhere (backdrop or modal surface) except Share/Download closes it */
+    window.handlePosterBackdropOrBoxTap = function (event) {
+      if (event.target.closest(".poster-action-btn")) return;
+      closeModal("workoutPosterModal");
+    };
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
@@ -3012,7 +3008,6 @@
       }
     }
 
-    /* Clean 7-Day Image Without Action Buttons */
     function buildWorkoutPosterCanvas() {
       const W = 1080;
       const H = 1920;
