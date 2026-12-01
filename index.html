@@ -284,6 +284,7 @@
       font-weight: 800;
       cursor: pointer;
       max-width: 108px;
+      height: 40px;
     }
 
     .avatar-badge {
@@ -309,20 +310,24 @@
 
     .plan-poster-btn {
       height: 40px;
-      padding: 0 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
+      padding: 0 11px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      font-size: 0.78rem;
-      font-weight: 900;
+      font-size: 0.8rem;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.14s ease, background 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .plan-poster-btn:hover {
+      border-color: var(--accent);
     }
 
     .plan-poster-btn:active {
@@ -1205,6 +1210,7 @@
       font-weight: 900;
       letter-spacing: 0.3px;
       line-height: 1.1;
+      text-align: center;
     }
 
     .poster-cell-title {
@@ -1212,6 +1218,7 @@
       font-weight: 800;
       line-height: 1.1;
       margin-top: 1px;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1222,6 +1229,7 @@
       opacity: 0.72;
       line-height: 1.1;
       margin-bottom: 2px;
+      text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1233,11 +1241,13 @@
       flex-direction: column;
       gap: 1px;
       overflow: hidden;
+      text-align: left;
     }
 
     .poster-cell-list li {
       font-size: 0.46rem;
       line-height: 1.12;
+      text-align: left;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1248,6 +1258,7 @@
       font-size: 0.46rem;
       font-weight: 700;
       opacity: 0.85;
+      text-align: left;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2631,6 +2642,16 @@
       }
     });
 
+    /* Close modal when tapping outside modal-box on any backdrop */
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (event) => {
+        if (event.target === backdrop) {
+          if (backdrop.id === "soundModal") stopPreviewSound();
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         setHeaderMenuOpen(false);
@@ -2843,7 +2864,7 @@
       document.getElementById("headerAvatarName").textContent = displayName;
     }
 
-    /* Compact Symmetrical Poster: Day 1-6 (2x3) + Day 7 Full Width + Full-Width Share/Download Buttons */
+    /* Compact Symmetrical Poster: Day 1-6 (2x3) + Day 7 Full Width */
     function getActivePosterPalette() {
       const rootStyle = getComputedStyle(document.documentElement);
       const bg = rootStyle.getPropertyValue("--bg").trim() || "#0a0a0c";
@@ -2885,7 +2906,7 @@
               `).join("")}
             </ul>`
           : (!isFullWidth && !hasCardio && sub
-              ? `<div style="font-size:0.5rem; opacity:0.75; margin-top:2px;">${escapeHtml(sub)}</div>`
+              ? `<div style="font-size:0.5rem; opacity:0.75; margin-top:2px; text-align:center;">${escapeHtml(sub)}</div>`
               : "")
         }
         ${hasCardio
@@ -2943,19 +2964,20 @@
       const exCount = Array.isArray(d.exercises) ? d.exercises.length : 0;
       const listFontPx = isFullWidth ? 16 : (exCount >= 9 ? 13.5 : exCount >= 7 ? 15 : 16.5);
       const lineStep = isFullWidth ? 20 : (exCount >= 9 ? 17 : exCount >= 7 ? 19 : 21);
+      const cx = x + w / 2;
 
       let cy = y + 28;
-      ctx.textAlign = "left";
+      ctx.textAlign = "center";
       ctx.fillStyle = pal.accent;
       ctx.font = "900 20px sans-serif";
-      ctx.fillText(`DAY ${d.day}`, x + 16, cy);
+      ctx.fillText(`DAY ${d.day}`, cx, cy);
 
       const heading = cleanDayHeadingForPoster(d);
       if (heading) {
         cy += 20;
         ctx.fillStyle = pal.text;
         ctx.font = "800 17px sans-serif";
-        ctx.fillText(heading, x + 16, cy);
+        ctx.fillText(heading, cx, cy);
         cy += 18;
       }
 
@@ -2964,13 +2986,14 @@
         ctx.fillStyle = pal.text;
         ctx.globalAlpha = 0.72;
         ctx.font = "600 13.5px sans-serif";
-        ctx.fillText(sub, x + 16, cy);
+        ctx.fillText(sub, cx, cy);
         ctx.globalAlpha = 1;
         cy += 18;
       }
 
       cy += 4;
       const cardioReserve = (d.cardios && d.cardios.length) ? 22 : 10;
+      ctx.textAlign = "left";
       ctx.fillStyle = pal.text;
       ctx.font = `700 ${listFontPx}px sans-serif`;
 
@@ -2981,6 +3004,7 @@
       });
 
       if (d.cardios && d.cardios.length) {
+        ctx.textAlign = "left";
         ctx.globalAlpha = 0.85;
         ctx.font = "700 13.5px sans-serif";
         ctx.fillText(d.cardios.map(c => c.text).join(" • "), x + 16, y + h - 12);
@@ -2988,6 +3012,7 @@
       }
     }
 
+    /* Clean 7-Day Image Without Action Buttons */
     function buildWorkoutPosterCanvas() {
       const W = 1080;
       const H = 1920;
@@ -3003,12 +3028,11 @@
 
       const pad = 28;
       const gap = 14;
-      const btnH = 74;
-      const gridBottom = H - pad - btnH - gap;
       const gridTop = pad;
+      const gridBottom = H - pad;
       const totalGridH = gridBottom - gridTop;
 
-      const day7H = 190;
+      const day7H = 210;
       const rows1to6 = 3;
       const row1to6H = (totalGridH - day7H - gap * rows1to6) / rows1to6;
       const colW = (W - pad * 2 - gap) / 2;
@@ -3024,28 +3048,6 @@
       const day7 = appState.program[6] || { day: 7, title: "DAY 7", subtitle: "", exercises: [], cardios: [] };
       const day7Y = gridTop + rows1to6 * (row1to6H + gap);
       drawDayCardOnCanvas(ctx, day7, pad, day7Y, W - pad * 2, day7H, pal, true);
-
-      const btnY = gridBottom + gap;
-      const halfW = (W - pad * 2 - gap) / 2;
-
-      drawRoundRect(ctx, pad, btnY, halfW, btnH, 14);
-      ctx.fillStyle = pal.accent;
-      ctx.fill();
-      ctx.fillStyle = pal.onAccent;
-      ctx.font = "900 24px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Share", pad + halfW / 2, btnY + btnH / 2);
-
-      const rightBtnX = pad + halfW + gap;
-      drawRoundRect(ctx, rightBtnX, btnY, halfW, btnH, 14);
-      ctx.fillStyle = pal.elev;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = pal.border;
-      ctx.stroke();
-      ctx.fillStyle = pal.text;
-      ctx.fillText("Download", rightBtnX + halfW / 2, btnY + btnH / 2);
 
       return canvas;
     }
