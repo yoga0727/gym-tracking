@@ -50,7 +50,7 @@
       display: none !important;
     }
 
-    /* Professional Login Gate */
+    /* Login Gate */
     .login-gate {
       position: fixed;
       inset: 0;
@@ -1129,7 +1129,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 14px;
       z-index: 120;
     }
 
@@ -1147,74 +1147,70 @@
       padding: 18px;
     }
 
-    /* Symmetrical One-Screen 7D Poster Modal (2x4 Grid, Zero Scroll) */
+    /* Compact Symmetrical Poster Modal (Smaller Height, Side Margins Kept, Bottom Full-Width Buttons) */
     .modal-box.sym-poster-modal {
-      max-width: 460px;
+      max-width: 390px;
       width: 100%;
-      height: 95vh;
-      max-height: 95vh;
+      height: auto;
+      max-height: 76vh;
       overflow: hidden;
       padding: 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 6px;
     }
 
-    .poster-modal-top {
+    .poster-modal-head {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      gap: 8px;
       flex-shrink: 0;
     }
 
-    .poster-modal-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .poster-sheet {
-      flex: 1;
-      min-height: 0;
-      border-radius: 12px;
-      padding: 8px;
+      border-radius: 10px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
+      gap: 6px;
       overflow: hidden;
     }
 
-    .poster-grid-2x4 {
-      flex: 1;
-      min-height: 0;
+    .poster-grid-2x3 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .poster-cell {
-      border-radius: 9px;
-      padding: 6px 7px;
+      border-radius: 7px;
+      padding: 4px 6px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .poster-cell-full {
+      border-radius: 7px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
       min-height: 0;
       overflow: hidden;
     }
 
     .poster-cell-day {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      letter-spacing: 0.4px;
-      line-height: 1.15;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
     }
 
     .poster-cell-title {
-      font-size: 0.62rem;
+      font-size: 0.56rem;
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.1;
       margin-top: 1px;
       white-space: nowrap;
       overflow: hidden;
@@ -1222,10 +1218,10 @@
     }
 
     .poster-cell-sub {
-      font-size: 0.54rem;
+      font-size: 0.49rem;
       opacity: 0.72;
-      line-height: 1.15;
-      margin-bottom: 3px;
+      line-height: 1.1;
+      margin-bottom: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1235,22 +1231,21 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 1px;
       overflow: hidden;
     }
 
     .poster-cell-list li {
-      font-size: 0.52rem;
-      line-height: 1.16;
+      font-size: 0.46rem;
+      line-height: 1.12;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .poster-cell-cardio {
-      margin-top: auto;
-      padding-top: 2px;
-      font-size: 0.51rem;
+      margin-top: 2px;
+      font-size: 0.46rem;
       font-weight: 700;
       opacity: 0.85;
       white-space: nowrap;
@@ -1258,24 +1253,22 @@
       text-overflow: ellipsis;
     }
 
-    .poster-cell-empty {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.56rem;
-      opacity: 0.65;
+    .poster-bottom-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .poster-action-btn {
+      width: 100%;
       border: none;
-      padding: 6px 12px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 900;
       cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
     }
 
     .poster-action-btn.share {
@@ -1303,10 +1296,10 @@
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -1811,18 +1804,19 @@
     </div>
   </div>
 
-  <!-- Symmetrical 7-Day Wallpaper Modal -->
+  <!-- Compact Symmetrical 7-Day Wallpaper Modal -->
   <div class="modal-backdrop" id="workoutPosterModal">
     <div class="modal-box sym-poster-modal">
-      <div class="poster-modal-top">
-        <div class="poster-modal-btns">
-          <button type="button" class="poster-action-btn share" onclick="shareWorkoutPoster()">Share</button>
-          <button type="button" class="poster-action-btn download" onclick="downloadWorkoutPosterJpg()">Download</button>
-        </div>
+      <div class="poster-modal-head">
         <button class="close-modal" onclick="closeModal('workoutPosterModal')">✕</button>
       </div>
 
       <div id="posterSheetPreview" class="poster-sheet"></div>
+
+      <div class="poster-bottom-btns">
+        <button type="button" class="poster-action-btn share" onclick="shareWorkoutPoster()">Share</button>
+        <button type="button" class="poster-action-btn download" onclick="downloadWorkoutPosterJpg()">Download</button>
+      </div>
     </div>
   </div>
 
@@ -2849,7 +2843,7 @@
       document.getElementById("headerAvatarName").textContent = displayName;
     }
 
-    /* Symmetrical 2x4 Grid Wallpaper & One-Screen Preview */
+    /* Compact Symmetrical Poster: Day 1-6 (2x3) + Day 7 Full Width + Full-Width Share/Download Buttons */
     function getActivePosterPalette() {
       const rootStyle = getComputedStyle(document.documentElement);
       const bg = rootStyle.getPropertyValue("--bg").trim() || "#0a0a0c";
@@ -2857,7 +2851,9 @@
       const border = rootStyle.getPropertyValue("--border").trim() || "#292932";
       const text = rootStyle.getPropertyValue("--text").trim() || "#ffffff";
       const accent = rootStyle.getPropertyValue("--accent").trim() || "#ef4444";
-      return { bg, card, border, text, accent };
+      const onAccent = rootStyle.getPropertyValue("--on-accent").trim() || "#ffffff";
+      const elev = rootStyle.getPropertyValue("--card-elevated").trim() || "#1b1b21";
+      return { bg, card, border, text, accent, onAccent, elev };
     }
 
     function cleanDayHeadingForPoster(dayObj) {
@@ -2872,6 +2868,33 @@
         : `${ex.sets}×${ex.minReps}-${ex.maxReps}`;
     }
 
+    function renderDayCellContent(d, pal, isFullWidth = false) {
+      const heading = cleanDayHeadingForPoster(d);
+      const sub = (d.subtitle || "").trim();
+      const hasEx = Array.isArray(d.exercises) && d.exercises.length > 0;
+      const hasCardio = Array.isArray(d.cardios) && d.cardios.length > 0;
+
+      return `
+        <div class="poster-cell-day" style="color:${pal.accent};">DAY ${d.day}</div>
+        ${heading ? `<div class="poster-cell-title">${escapeHtml(heading)}</div>` : ""}
+        ${sub ? `<div class="poster-cell-sub">${escapeHtml(sub)}</div>` : ""}
+        ${hasEx
+          ? `<ul class="poster-cell-list">
+              ${d.exercises.map((ex, i) => `
+                <li>${i + 1}. ${escapeHtml(ex.name)} (${formatRepsRangeForPoster(ex)})</li>
+              `).join("")}
+            </ul>`
+          : (!isFullWidth && !hasCardio && sub
+              ? `<div style="font-size:0.5rem; opacity:0.75; margin-top:2px;">${escapeHtml(sub)}</div>`
+              : "")
+        }
+        ${hasCardio
+          ? `<div class="poster-cell-cardio">${escapeHtml(d.cardios.map(c => c.text).join(" • "))}</div>`
+          : ""
+        }
+      `;
+    }
+
     window.openWorkoutPosterModal = function () {
       const sheet = document.getElementById("posterSheetPreview");
       const pal = getActivePosterPalette();
@@ -2880,65 +2903,24 @@
       sheet.style.border = `1px solid ${pal.border}`;
       sheet.style.color = pal.text;
 
-      const dayCellsHtml = appState.program.slice(0, 7).map(d => {
-        const heading = cleanDayHeadingForPoster(d);
-        const sub = (d.subtitle || "").trim();
-        const hasEx = Array.isArray(d.exercises) && d.exercises.length > 0;
-        const hasCardio = Array.isArray(d.cardios) && d.cardios.length > 0;
+      const days1to6 = appState.program.slice(0, 6);
+      const day7 = appState.program[6] || { day: 7, title: "DAY 7", subtitle: "", exercises: [], cardios: [] };
 
-        return `
-          <div class="poster-cell" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
-            <div class="poster-cell-day" style="color:${pal.accent};">DAY ${d.day}</div>
-            ${heading ? `<div class="poster-cell-title">${escapeHtml(heading)}</div>` : ""}
-            ${sub ? `<div class="poster-cell-sub">${escapeHtml(sub)}</div>` : ""}
-            ${hasEx
-              ? `<ul class="poster-cell-list">
-                  ${d.exercises.map((ex, i) => `
-                    <li>${i + 1}. ${escapeHtml(ex.name)} (${formatRepsRangeForPoster(ex)})</li>
-                  `).join("")}
-                </ul>`
-              : (!hasCardio ? `<div class="poster-cell-empty">${escapeHtml(sub || "—")}</div>` : "")
-            }
-            ${hasCardio
-              ? `<div class="poster-cell-cardio">${escapeHtml(d.cardios.map(c => c.text).join(" • "))}</div>`
-              : ""
-            }
-          </div>
-        `;
-      }).join("");
-
-      const pName = (appState.profile?.name || "").trim();
-      const pGoal = (appState.profile?.goal || "").trim();
-      const slot8Html = `
+      const grid1to6Html = days1to6.map(d => `
         <div class="poster-cell" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
-          <div class="poster-cell-day" style="color:${pal.accent};">7 DAYS</div>
-          <div class="poster-cell-empty" style="flex-direction:column; gap:2px;">
-            ${pName ? `<div style="font-weight:800; color:${pal.text}; opacity:0.9;">${escapeHtml(pName)}</div>` : ""}
-            ${pGoal ? `<div style="opacity:0.75;">${escapeHtml(pGoal)}</div>` : (!pName ? `<div>—</div>` : "")}
-          </div>
+          ${renderDayCellContent(d, pal, false)}
+        </div>
+      `).join("");
+
+      const day7FullHtml = `
+        <div class="poster-cell-full" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
+          ${renderDayCellContent(day7, pal, true)}
         </div>
       `;
 
-      sheet.innerHTML = `<div class="poster-grid-2x4">${dayCellsHtml}${slot8Html}</div>`;
+      sheet.innerHTML = `<div class="poster-grid-2x3">${grid1to6Html}</div>${day7FullHtml}`;
       document.getElementById("workoutPosterModal").classList.add("open");
     };
-
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const words = String(text || "").split(/\s+/).filter(Boolean);
-      const lines = [];
-      let current = "";
-      words.forEach(w => {
-        const test = current ? `${current} ${w}` : w;
-        if (ctx.measureText(test).width > maxWidth && current) {
-          lines.push(current);
-          current = w;
-        } else {
-          current = test;
-        }
-      });
-      if (current) lines.push(current);
-      return lines;
-    }
 
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -2948,6 +2930,62 @@
       ctx.arcTo(x, y + h, x, y, r);
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
+    }
+
+    function drawDayCardOnCanvas(ctx, d, x, y, w, h, pal, isFullWidth = false) {
+      drawRoundRect(ctx, x, y, w, h, 14);
+      ctx.fillStyle = pal.card;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = pal.border;
+      ctx.stroke();
+
+      const exCount = Array.isArray(d.exercises) ? d.exercises.length : 0;
+      const listFontPx = isFullWidth ? 16 : (exCount >= 9 ? 13.5 : exCount >= 7 ? 15 : 16.5);
+      const lineStep = isFullWidth ? 20 : (exCount >= 9 ? 17 : exCount >= 7 ? 19 : 21);
+
+      let cy = y + 28;
+      ctx.textAlign = "left";
+      ctx.fillStyle = pal.accent;
+      ctx.font = "900 20px sans-serif";
+      ctx.fillText(`DAY ${d.day}`, x + 16, cy);
+
+      const heading = cleanDayHeadingForPoster(d);
+      if (heading) {
+        cy += 20;
+        ctx.fillStyle = pal.text;
+        ctx.font = "800 17px sans-serif";
+        ctx.fillText(heading, x + 16, cy);
+        cy += 18;
+      }
+
+      const sub = (d.subtitle || "").trim();
+      if (sub) {
+        ctx.fillStyle = pal.text;
+        ctx.globalAlpha = 0.72;
+        ctx.font = "600 13.5px sans-serif";
+        ctx.fillText(sub, x + 16, cy);
+        ctx.globalAlpha = 1;
+        cy += 18;
+      }
+
+      cy += 4;
+      const cardioReserve = (d.cardios && d.cardios.length) ? 22 : 10;
+      ctx.fillStyle = pal.text;
+      ctx.font = `700 ${listFontPx}px sans-serif`;
+
+      d.exercises.forEach((ex, exIdx) => {
+        if (cy + lineStep > y + h - cardioReserve) return;
+        ctx.fillText(`${exIdx + 1}. ${ex.name} (${formatRepsRangeForPoster(ex)})`, x + 16, cy);
+        cy += lineStep;
+      });
+
+      if (d.cardios && d.cardios.length) {
+        ctx.globalAlpha = 0.85;
+        ctx.font = "700 13.5px sans-serif";
+        ctx.fillText(d.cardios.map(c => c.text).join(" • "), x + 16, y + h - 12);
+        ctx.globalAlpha = 1;
+      }
     }
 
     function buildWorkoutPosterCanvas() {
@@ -2964,107 +3002,50 @@
       ctx.fillRect(0, 0, W, H);
 
       const pad = 28;
-      const gap = 16;
-      const cols = 2;
-      const rows = 4;
-      const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
-      const cardH = (H - pad * 2 - gap * (rows - 1)) / rows;
+      const gap = 14;
+      const btnH = 74;
+      const gridBottom = H - pad - btnH - gap;
+      const gridTop = pad;
+      const totalGridH = gridBottom - gridTop;
 
-      appState.program.slice(0, 7).forEach((d, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const x = pad + col * (cardW + gap);
-        const y = pad + row * (cardH + gap);
+      const day7H = 190;
+      const rows1to6 = 3;
+      const row1to6H = (totalGridH - day7H - gap * rows1to6) / rows1to6;
+      const colW = (W - pad * 2 - gap) / 2;
 
-        drawRoundRect(ctx, x, y, cardW, cardH, 16);
-        ctx.fillStyle = pal.card;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = pal.border;
-        ctx.stroke();
-
-        const exCount = Array.isArray(d.exercises) ? d.exercises.length : 0;
-        const listFontPx = exCount >= 9 ? 14 : exCount >= 7 ? 15.5 : 17;
-        const lineStep = exCount >= 9 ? 18 : exCount >= 7 ? 20 : 22;
-
-        let cy = y + 32;
-        ctx.textAlign = "left";
-        ctx.fillStyle = pal.accent;
-        ctx.font = "900 22px sans-serif";
-        ctx.fillText(`DAY ${d.day}`, x + 16, cy);
-
-        const heading = cleanDayHeadingForPoster(d);
-        if (heading) {
-          cy += 22;
-          ctx.fillStyle = pal.text;
-          ctx.font = "800 18px sans-serif";
-          wrapCanvasLines(ctx, heading, cardW - 32).slice(0, 1).forEach(line => {
-            ctx.fillText(line, x + 16, cy);
-            cy += 20;
-          });
-        }
-
-        const sub = (d.subtitle || "").trim();
-        if (sub) {
-          ctx.fillStyle = pal.text;
-          ctx.globalAlpha = 0.7;
-          ctx.font = "600 14px sans-serif";
-          wrapCanvasLines(ctx, sub, cardW - 32).slice(0, 1).forEach(line => {
-            ctx.fillText(line, x + 16, cy);
-            cy += 18;
-          });
-          ctx.globalAlpha = 1;
-        }
-
-        cy += 6;
-        const cardioReserve = (d.cardios && d.cardios.length) ? 24 : 8;
-        ctx.fillStyle = pal.text;
-        ctx.font = `700 ${listFontPx}px sans-serif`;
-
-        d.exercises.forEach((ex, exIdx) => {
-          if (cy + lineStep > y + cardH - cardioReserve) return;
-          const lineText = `${exIdx + 1}. ${ex.name} (${formatRepsRangeForPoster(ex)})`;
-          ctx.fillText(lineText, x + 16, cy);
-          cy += lineStep;
-        });
-
-        if (d.cardios && d.cardios.length) {
-          ctx.globalAlpha = 0.85;
-          ctx.font = "700 14px sans-serif";
-          const cardioStr = d.cardios.map(c => c.text).join(" • ");
-          ctx.fillText(cardioStr, x + 16, y + cardH - 14);
-          ctx.globalAlpha = 1;
-        }
+      appState.program.slice(0, 6).forEach((d, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const x = pad + col * (colW + gap);
+        const y = gridTop + row * (row1to6H + gap);
+        drawDayCardOnCanvas(ctx, d, x, y, colW, row1to6H, pal, false);
       });
 
-      const slot8X = pad + 1 * (cardW + gap);
-      const slot8Y = pad + 3 * (cardH + gap);
-      drawRoundRect(ctx, slot8X, slot8Y, cardW, cardH, 16);
-      ctx.fillStyle = pal.card;
+      const day7 = appState.program[6] || { day: 7, title: "DAY 7", subtitle: "", exercises: [], cardios: [] };
+      const day7Y = gridTop + rows1to6 * (row1to6H + gap);
+      drawDayCardOnCanvas(ctx, day7, pad, day7Y, W - pad * 2, day7H, pal, true);
+
+      const btnY = gridBottom + gap;
+      const halfW = (W - pad * 2 - gap) / 2;
+
+      drawRoundRect(ctx, pad, btnY, halfW, btnH, 14);
+      ctx.fillStyle = pal.accent;
+      ctx.fill();
+      ctx.fillStyle = pal.onAccent;
+      ctx.font = "900 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Share", pad + halfW / 2, btnY + btnH / 2);
+
+      const rightBtnX = pad + halfW + gap;
+      drawRoundRect(ctx, rightBtnX, btnY, halfW, btnH, 14);
+      ctx.fillStyle = pal.elev;
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = pal.border;
       ctx.stroke();
-
-      const pName = (appState.profile?.name || "").trim();
-      const pGoal = (appState.profile?.goal || "").trim();
-      ctx.textAlign = "center";
-      ctx.fillStyle = pal.accent;
-      ctx.font = "900 22px sans-serif";
-      ctx.fillText("7 DAYS", slot8X + cardW / 2, slot8Y + cardH * 0.42);
-
       ctx.fillStyle = pal.text;
-      ctx.font = "700 17px sans-serif";
-      let sy = slot8Y + cardH * 0.56;
-      if (pName) {
-        ctx.fillText(pName, slot8X + cardW / 2, sy);
-        sy += 24;
-      }
-      if (pGoal) {
-        ctx.globalAlpha = 0.78;
-        ctx.fillText(pGoal, slot8X + cardW / 2, sy);
-        ctx.globalAlpha = 1;
-      }
+      ctx.fillText("Download", rightBtnX + halfW / 2, btnY + btnH / 2);
 
       return canvas;
     }
@@ -3167,7 +3148,6 @@
       window.saveProfileAndBar();
     };
 
-    /* Sound Cooldown Management */
     function getSelectedSoundObj() {
       const list = Array.isArray(appState.sounds) ? appState.sounds : DEFAULT_SOUNDS;
       return list.find(s => s.id === appState.selectedSoundId) || list[0] || DEFAULT_SOUNDS[0];
@@ -4261,7 +4241,6 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       }
     };
 
-    /* Cooldown Timer & Selected MP3 Sound */
     function formatSeconds(totalSec) {
       const hrs = Math.floor(totalSec / 3600);
       const mins = Math.floor((totalSec % 3600) / 60);
