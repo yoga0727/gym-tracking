@@ -1129,7 +1129,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 10px;
       z-index: 120;
     }
 
@@ -1147,9 +1147,151 @@
       padding: 18px;
     }
 
-    .modal-box.wide-poster-modal {
-      max-width: 660px;
-      padding: 14px;
+    /* Full-screen single-view 7D Poster Modal (No scroll needed) */
+    .modal-box.one-screen-poster-modal {
+      max-width: 960px;
+      width: 100%;
+      max-height: 96vh;
+      overflow: hidden;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .poster-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .poster-modal-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .poster-sheet {
+      flex: 1;
+      min-height: 0;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .poster-grid-days {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .poster-grid-days {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .poster-day-box {
+      border-radius: 8px;
+      padding: 6px 7px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .poster-day-num {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+
+    .poster-day-title {
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-day-sub {
+      font-size: 0.56rem;
+      opacity: 0.78;
+      line-height: 1.15;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-ex-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    .poster-ex-list li {
+      font-size: 0.56rem;
+      line-height: 1.18;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-cardio-tag {
+      margin-top: auto;
+      padding-top: 3px;
+      font-size: 0.54rem;
+      font-weight: 700;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-rest-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.58rem;
+      opacity: 0.75;
+    }
+
+    .poster-action-btn {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .poster-action-btn.share {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .poster-action-btn.download {
+      background: var(--card-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .modal-header {
@@ -1172,247 +1314,6 @@
       font-size: 1.1rem;
       cursor: pointer;
       flex-shrink: 0;
-    }
-
-    /* 7-Day Workout Plan Poster Preview */
-    .poster-sheet {
-      background: radial-gradient(circle at 50% 0%, #232329 0%, #0d0d10 68%);
-      border: 1px solid #32323c;
-      border-radius: 14px;
-      padding: 14px 12px;
-      color: #ffffff;
-    }
-
-    .poster-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .poster-tagline {
-      font-size: 0.58rem;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      line-height: 1.25;
-      color: #d1d5db;
-      text-transform: uppercase;
-    }
-
-    .poster-main-title {
-      text-align: center;
-      font-size: 1.38rem;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 0.6px;
-      line-height: 1.05;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .poster-sub-banner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 6px 0 12px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #e5e7eb;
-    }
-
-    .poster-sub-banner::before,
-    .poster-sub-banner::after {
-      content: "";
-      height: 3px;
-      width: 36px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    .poster-grid-6 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    @media (min-width: 540px) {
-      .poster-grid-6 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .poster-day-box {
-      background: rgba(20, 20, 25, 0.92);
-      border: 1px solid #353540;
-      border-radius: 10px;
-      padding: 9px 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .poster-day-num {
-      text-align: center;
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: var(--accent);
-      letter-spacing: 0.4px;
-    }
-
-    .poster-day-title {
-      text-align: center;
-      font-size: 0.68rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-top: 1px;
-      line-height: 1.2;
-      text-transform: uppercase;
-    }
-
-    .poster-day-sub {
-      text-align: center;
-      font-size: 0.6rem;
-      color: #9ca3af;
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
-
-    .poster-ex-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .poster-ex-list li {
-      font-size: 0.64rem;
-      line-height: 1.25;
-      color: #f3f4f6;
-      display: flex;
-      align-items: flex-start;
-      gap: 4px;
-    }
-
-    .poster-ex-idx {
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 0.54rem;
-      font-weight: 900;
-      min-width: 13px;
-      height: 13px;
-      border-radius: 3px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-      flex-shrink: 0;
-    }
-
-    .poster-cardio-tag {
-      margin-top: 6px;
-      padding-top: 5px;
-      border-top: 1px dashed #374151;
-      font-size: 0.6rem;
-      font-weight: 700;
-      color: #d1d5db;
-      text-align: center;
-    }
-
-    .poster-rest-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px 4px;
-      color: #d1d5db;
-      font-size: 0.66rem;
-    }
-
-    .poster-day7-box {
-      background: rgba(20, 20, 25, 0.92);
-      border: 1px solid #353540;
-      border-radius: 10px;
-      padding: 9px 10px;
-      margin-bottom: 10px;
-    }
-
-    .poster-footer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 8px;
-      align-items: center;
-      border-top: 1px solid #2e2e38;
-      padding-top: 8px;
-    }
-
-    .poster-foot-head {
-      font-size: 0.68rem;
-      font-weight: 900;
-      color: var(--accent);
-      margin-bottom: 3px;
-    }
-
-    .poster-foot-list {
-      list-style: none;
-      font-size: 0.58rem;
-      color: #d1d5db;
-      line-height: 1.32;
-    }
-
-    .poster-quote {
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 900;
-      font-style: italic;
-      line-height: 1.08;
-      color: #ffffff;
-    }
-
-    .poster-quote span {
-      color: var(--accent);
-    }
-
-    .poster-share-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .wa-share-btn {
-      background: #22c55e;
-      color: #052e16;
-      border: none;
-      padding: 13px 10px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .jpg-dl-btn {
-      background: var(--accent);
-      color: var(--on-accent);
-      border: none;
-      padding: 13px 10px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
 
     .profile-hero {
@@ -1835,7 +1736,7 @@
             <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openWorkoutPosterModal)">
               <span class="dropdown-item-left">
                 <span>📋</span>
-                <span>Poster & Share 7 Day</span>
+                <span>Jadwal 7 Day</span>
               </span>
             </button>
             <button type="button" class="dropdown-item" role="menuitem" onclick="selectMenuAction(openProfileModal)">
@@ -1915,26 +1816,18 @@
     </div>
   </div>
 
-  <!-- 7-Day Workout Plan Poster & Share Modal -->
+  <!-- 7-Day Schedule One-Screen Modal -->
   <div class="modal-backdrop" id="workoutPosterModal">
-    <div class="modal-box wide-poster-modal">
-      <div class="modal-header">
-        <h3>📋 Weekly Workout Plan (7 Days)</h3>
+    <div class="modal-box one-screen-poster-modal">
+      <div class="poster-modal-top">
+        <div class="poster-modal-btns">
+          <button type="button" class="poster-action-btn share" onclick="shareWorkoutPoster()">Share</button>
+          <button type="button" class="poster-action-btn download" onclick="downloadWorkoutPosterJpg()">Download</button>
+        </div>
         <button class="close-modal" onclick="closeModal('workoutPosterModal')">✕</button>
       </div>
 
       <div id="posterSheetPreview" class="poster-sheet"></div>
-
-      <div class="poster-share-actions">
-        <button type="button" class="wa-share-btn" onclick="shareWorkoutPosterToWA()">
-          <span>💬</span>
-          <span>Share ke WA</span>
-        </button>
-        <button type="button" class="jpg-dl-btn" onclick="downloadWorkoutPosterJpg()">
-          <span>⬇️</span>
-          <span>Download JPG</span>
-        </button>
-      </div>
     </div>
   </div>
 
@@ -2347,7 +2240,7 @@
         title: "DAY 1 — PUSH + TREADMILL",
         subtitle: "Dada, Bahu, Triceps",
         type: "workout",
-        cardios: [{ id: "c_1_1", text: "Treadmill (Fat Burn): 15-20 Menit (Incline 5-10)", done: false }],
+        cardios: [{ id: "c_1_1", text: "Treadmill: 15-20 Menit", done: false }],
         exercises: [
           { id: "d1_1", name: "Bench Press", sets: 4, minReps: 6, maxReps: 8, weight: 20, alternatives: ["Dumbbell Bench Press", "Machine Chest Press", "Smith Machine Bench Press", "Weighted Push Up"] },
           { id: "d1_2", name: "Incline Dumbbell Press", sets: 4, minReps: 8, maxReps: 10, weight: 12, alternatives: ["Incline Barbell Press", "Incline Machine Press", "Low-to-High Cable Fly"] },
@@ -2369,11 +2262,11 @@
           { id: "d2_2", name: "Chest Supported Row", sets: 4, minReps: 10, maxReps: 10, weight: 20, alternatives: ["T-Bar Row", "Machine Row", "Incline Bench DB Row"] },
           { id: "d2_3", name: "Seated Cable Row", sets: 3, minReps: 12, maxReps: 12, weight: 25, alternatives: ["One-Arm Dumbbell Row", "Close-Grip Pulldown", "Barbell Bent-Over Row"] },
           { id: "d2_4", name: "Straight Arm Pulldown", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Dumbbell Pullover", "Cable Rope Pullover"] },
-          { id: "d2_5", name: "Rear Delt Fly (Bahu Belakang)", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck Machine", "Cable Rear Delt Fly", "Bent-Over DB Rear Raise"] },
-          { id: "d2_6", name: "Face Pull (Bahu Belakang)", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Rear Delt Cable Row", "Band Face Pull"] },
-          { id: "d2_7", name: "Barbell / DB Curl (Biceps)", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Preacher Curl", "Cable Bicep Curl", "Incline Dumbbell Curl", "Concentration Curl"] },
-          { id: "d2_8", name: "Hammer Curl (Brachialis)", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Rope Hammer Curl", "Cross-Body Hammer Curl", "Neutral Grip Preacher Curl"] },
-          { id: "d2_9", name: "Reverse Curl (Brachialis & Forearm)", sets: 3, minReps: 12, maxReps: 12, weight: 7.5, alternatives: ["EZ-Bar Reverse Curl", "Cable Reverse Curl", "Wrist Roller"] },
+          { id: "d2_5", name: "Rear Delt Fly", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck Machine", "Cable Rear Delt Fly", "Bent-Over DB Rear Raise"] },
+          { id: "d2_6", name: "Face Pull", sets: 3, minReps: 15, maxReps: 15, weight: 15, alternatives: ["Rear Delt Cable Row", "Band Face Pull"] },
+          { id: "d2_7", name: "Barbell / DB Curl", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Preacher Curl", "Cable Bicep Curl", "Incline Dumbbell Curl", "Concentration Curl"] },
+          { id: "d2_8", name: "Hammer Curl", sets: 3, minReps: 12, maxReps: 12, weight: 10, alternatives: ["Rope Hammer Curl", "Cross-Body Hammer Curl", "Neutral Grip Preacher Curl"] },
+          { id: "d2_9", name: "Reverse Curl", sets: 3, minReps: 12, maxReps: 12, weight: 7.5, alternatives: ["EZ-Bar Reverse Curl", "Cable Reverse Curl", "Wrist Roller"] },
           { id: "d2_10", name: "Hanging Leg Raise", sets: 3, minReps: 12, maxReps: 15, weight: 0, alternatives: ["Captain's Chair Knee Raise", "Lying Leg Raise", "Cable Crunch"] }
         ]
       },
@@ -2382,7 +2275,7 @@
         title: "DAY 3 — LEGS & CORE + TREADMILL",
         subtitle: "Kaki & Perut",
         type: "workout",
-        cardios: [{ id: "c_3_1", text: "Treadmill (Cooling Down): 15 Menit", done: false }],
+        cardios: [{ id: "c_3_1", text: "Treadmill: 15 Menit", done: false }],
         exercises: [
           { id: "d3_1", name: "Back / Goblet Squat", sets: 4, minReps: 8, maxReps: 8, weight: 25, alternatives: ["Hack Squat", "Smith Machine Squat", "Leg Press"] },
           { id: "d3_2", name: "Romanian Deadlift (RDL)", sets: 4, minReps: 8, maxReps: 10, weight: 25, alternatives: ["Dumbbell RDL", "Good Morning", "Hyperextension / Back Extension"] },
@@ -2394,25 +2287,25 @@
       },
       {
         day: 4,
-        title: "DAY 4 — REST (ISTIRAHAT AKTIF)",
-        subtitle: "Jalan kaki santai atau stretching ringan",
+        title: "DAY 4 — REST",
+        subtitle: "Istirahat Aktif",
         type: "workout",
         cardios: [],
         exercises: []
       },
       {
         day: 5,
-        title: "DAY 5 — UPPER BODY & SHOULDERS + TREADMILL",
-        subtitle: "Upper Body Lengkap & Bahu",
+        title: "DAY 5 — UPPER BODY & SHOULDERS",
+        subtitle: "Upper Body & Bahu",
         type: "workout",
-        cardios: [{ id: "c_5_1", text: "Treadmill (Fat Burn): 15-20 Menit", done: false }],
+        cardios: [{ id: "c_5_1", text: "Treadmill: 15-20 Menit", done: false }],
         exercises: [
           { id: "d5_1", name: "Incline Smith / Bench Press", sets: 4, minReps: 10, maxReps: 10, weight: 20, alternatives: ["Incline Dumbbell Press", "Incline Chest Press Machine", "Flat Dumbbell Press"] },
           { id: "d5_2", name: "Lat Pulldown / Pull-Up", sets: 4, minReps: 10, maxReps: 10, weight: 30, alternatives: ["V-Bar Lat Pulldown", "Machine Pulldown", "Chest Supported Row"] },
           { id: "d5_3", name: "Cable Lateral Raise", sets: 4, minReps: 12, maxReps: 15, weight: 5, alternatives: ["Dumbbell Lateral Raise", "Machine Lateral Raise", "Lu Raises"] },
           { id: "d5_4", name: "DB Shoulder Press", sets: 3, minReps: 10, maxReps: 10, weight: 12, alternatives: ["Machine Shoulder Press", "Barbell Overhead Press", "Landmine Press"] },
           { id: "d5_5", name: "Rear Delt Cable Crossover", sets: 4, minReps: 15, maxReps: 15, weight: 5, alternatives: ["Reverse Pec Deck", "Dumbbell Rear Delt Fly", "Face Pull"] },
-          { id: "d5_6", name: "Zottman Curl (Brachialis / Tangan Kekar)", sets: 3, minReps: 10, maxReps: 12, weight: 8, alternatives: ["Hammer Curl", "Reverse EZ-Bar Curl", "Cross-Body Curl"] },
+          { id: "d5_6", name: "Zottman Curl", sets: 3, minReps: 10, maxReps: 12, weight: 8, alternatives: ["Hammer Curl", "Reverse EZ-Bar Curl", "Cross-Body Curl"] },
           { id: "d5_7", name: "Cable Curl", sets: 3, minReps: 12, maxReps: 12, weight: 12.5, alternatives: ["Dumbbell Bicep Curl", "EZ-Bar Curl", "Preacher Curl"] },
           { id: "d5_8", name: "Triceps Pushdown", sets: 3, minReps: 12, maxReps: 12, weight: 15, alternatives: ["Rope Pushdown", "Dips", "Overhead Cable Extension"] }
         ]
@@ -2420,7 +2313,7 @@
       {
         day: 6,
         title: "DAY 6 — LEGS & CORE",
-        subtitle: "Variasi Kaki & Perut",
+        subtitle: "Kaki & Perut",
         type: "workout",
         cardios: [],
         exercises: [
@@ -2428,14 +2321,14 @@
           { id: "d6_2", name: "DB / Barbell Deadlift", sets: 3, minReps: 8, maxReps: 8, weight: 30, alternatives: ["Trap Bar Deadlift", "Rack Pull", "Romanian Deadlift"] },
           { id: "d6_3", name: "Leg Extension", sets: 3, minReps: 15, maxReps: 15, weight: 25, alternatives: ["Sissy Squat", "Goblet Squat Heels Elevated"] },
           { id: "d6_4", name: "Seated Leg Curl", sets: 3, minReps: 15, maxReps: 15, weight: 20, alternatives: ["Lying Leg Curl", "Swiss Ball Curl"] },
-          { id: "d6_5", name: "Plank (Tahan Semaksimal Mungkin - detik)", sets: 3, minReps: 45, maxReps: 60, weight: 0, alternatives: ["RKC Plank", "Dead Bug", "Ab Wheel Rollout"] },
+          { id: "d6_5", name: "Plank (detik)", sets: 3, minReps: 45, maxReps: 60, weight: 0, alternatives: ["RKC Plank", "Dead Bug", "Ab Wheel Rollout"] },
           { id: "d6_6", name: "Hanging Leg Raise", sets: 3, minReps: 12, maxReps: 12, weight: 0, alternatives: ["Reverse Crunch", "Cable Crunch", "Lying Leg Raise"] }
         ]
       },
       {
         day: 7,
-        title: "DAY 7 — REST (ISTIRAHAT TOTAL)",
-        subtitle: "Waktunya otot istirahat & menyerap nutrisi",
+        title: "DAY 7 — REST",
+        subtitle: "Istirahat Total",
         type: "workout",
         cardios: [],
         exercises: []
@@ -2961,129 +2854,65 @@
       document.getElementById("headerAvatarName").textContent = displayName;
     }
 
-    /* 7-Day Workout Plan Poster Preview, JPG Export & WhatsApp Share */
+    /* 7-Day Clean Schedule (Day, Title, Subtitle, Exercise, Sets x Reps) matching active theme */
+    function getActivePosterPalette() {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bg = rootStyle.getPropertyValue("--bg").trim() || "#0a0a0c";
+      const card = rootStyle.getPropertyValue("--card").trim() || "#131317";
+      const cardElev = rootStyle.getPropertyValue("--card-elevated").trim() || "#1b1b21";
+      const border = rootStyle.getPropertyValue("--border").trim() || "#292932";
+      const text = rootStyle.getPropertyValue("--text").trim() || "#ffffff";
+      const accent = rootStyle.getPropertyValue("--accent").trim() || "#ef4444";
+      return { bg, card, cardElev, border, text, accent };
+    }
+
     function cleanDayHeadingForPoster(dayObj) {
       const raw = (dayObj.title || "").trim();
       const stripped = raw.replace(/^DAY\s*\d+\s*[—–-]\s*/i, "").trim();
-      return stripped || (dayObj.exercises.length ? "WORKOUT SESSION" : "REST / FLEXIBLE");
+      return stripped || "";
     }
 
     function formatRepsRangeForPoster(ex) {
       return ex.minReps === ex.maxReps
-        ? `${ex.sets} × ${ex.maxReps}`
-        : `${ex.sets} × ${ex.minReps}-${ex.maxReps}`;
+        ? `${ex.sets}×${ex.maxReps}`
+        : `${ex.sets}×${ex.minReps}-${ex.maxReps}`;
     }
 
     window.openWorkoutPosterModal = function () {
       const sheet = document.getElementById("posterSheetPreview");
-      const days1to6 = appState.program.filter(d => d.day >= 1 && d.day <= 6);
-      const day7 = appState.program.find(d => d.day === 7);
-      const goalVal = (appState.profile?.goal || "").trim();
+      const pal = getActivePosterPalette();
 
-      const renderDayCardHtml = (d) => {
-        const heading = cleanDayHeadingForPoster(d);
-        const sub = (d.subtitle || "").trim();
-        const hasItems = (d.exercises && d.exercises.length > 0) || (d.cardios && d.cardios.length > 0);
-
-        if (!hasItems) {
-          return `
-            <div class="poster-day-box">
-              <div>
-                <div class="poster-day-num">DAY ${d.day}</div>
-                <div class="poster-day-title">${escapeHtml(heading)}</div>
-                ${sub ? `<div class="poster-day-sub">(${escapeHtml(sub)})</div>` : ""}
-              </div>
-              <div class="poster-rest-center">
-                <div style="font-size: 1.5rem; margin-bottom: 4px;">🛌</div>
-                <div>${escapeHtml(sub || "Istirahat & pemulihan otot")}</div>
-              </div>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="poster-day-box">
-            <div>
-              <div class="poster-day-num">DAY ${d.day}</div>
-              <div class="poster-day-title">${escapeHtml(heading)}</div>
-              ${sub ? `<div class="poster-day-sub">(${escapeHtml(sub)})</div>` : ""}
-              <ul class="poster-ex-list">
-                ${d.exercises.map((ex, i) => `
-                  <li>
-                    <span class="poster-ex-idx">${i + 1}</span>
-                    <span>${escapeHtml(ex.name)} – ${formatRepsRangeForPoster(ex)}</span>
-                  </li>
-                `).join("")}
-              </ul>
-            </div>
-            ${d.cardios && d.cardios.length ? `
-              <div class="poster-cardio-tag">
-                🏃 ${d.cardios.map(c => escapeHtml(c.text)).join(" • ")}
-              </div>
-            ` : ""}
-          </div>
-        `;
-      };
-
-      const d7Heading = day7 ? cleanDayHeadingForPoster(day7) : "REST";
-      const d7Sub = day7 ? (day7.subtitle || "").trim() : "";
-      const d7HasItems = day7 && ((day7.exercises && day7.exercises.length > 0) || (day7.cardios && day7.cardios.length > 0));
+      sheet.style.background = pal.bg;
+      sheet.style.border = `1px solid ${pal.border}`;
+      sheet.style.color = pal.text;
 
       sheet.innerHTML = `
-        <div class="poster-top-bar">
-          <div class="poster-tagline">TRAIN HARDER<br>GROW STRONGER</div>
-          <div class="poster-main-title">WEEKLY<br>WORKOUT PLAN</div>
-          <div class="poster-tagline" style="text-align:right;">NO EXCUSES<br>JUST PROGRESS</div>
-        </div>
-        <div class="poster-sub-banner">7 DAYS PROGRAM</div>
+        <div class="poster-grid-days">
+          ${appState.program.map(d => {
+            const heading = cleanDayHeadingForPoster(d);
+            const sub = (d.subtitle || "").trim();
+            const hasItems = (d.exercises && d.exercises.length > 0) || (d.cardios && d.cardios.length > 0);
 
-        <div class="poster-grid-6">
-          ${days1to6.map(renderDayCardHtml).join("")}
-        </div>
-
-        ${day7 ? `
-          <div class="poster-day7-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div>
-                <span style="font-size:0.88rem; font-weight:900; color:var(--accent);">DAY 7 — </span>
-                <span style="font-size:0.82rem; font-weight:900; color:#fff;">${escapeHtml(d7Heading)}</span>
-                ${d7Sub ? `<span style="font-size:0.7rem; color:#9ca3af;"> (${escapeHtml(d7Sub)})</span>` : ""}
+            return `
+              <div class="poster-day-box" style="background:${pal.card}; border:1px solid ${pal.border}; color:${pal.text};">
+                <div class="poster-day-num" style="color:${pal.accent};">DAY ${d.day}</div>
+                ${heading ? `<div class="poster-day-title">${escapeHtml(heading)}</div>` : ""}
+                ${sub ? `<div class="poster-day-sub">${escapeHtml(sub)}</div>` : ""}
+                ${hasItems
+                  ? `<ul class="poster-ex-list">
+                      ${d.exercises.map((ex, i) => `
+                        <li>${i + 1}. ${escapeHtml(ex.name)} (${formatRepsRangeForPoster(ex)})</li>
+                      `).join("")}
+                    </ul>
+                    ${d.cardios && d.cardios.length
+                      ? `<div class="poster-cardio-tag">${escapeHtml(d.cardios.map(c => c.text).join(" • "))}</div>`
+                      : ""
+                    }`
+                  : `<div class="poster-rest-center">${escapeHtml(sub || "—")}</div>`
+                }
               </div>
-              ${!d7HasItems ? `<div style="font-size:0.72rem; color:#d1d5db;">🛌 ${escapeHtml(d7Sub || "Waktunya otot istirahat total & pemulihan")}</div>` : ""}
-            </div>
-            ${d7HasItems ? `
-              <ul class="poster-ex-list" style="margin-top:6px;">
-                ${day7.exercises.map((ex, i) => `
-                  <li>
-                    <span class="poster-ex-idx">${i + 1}</span>
-                    <span>${escapeHtml(ex.name)} – ${formatRepsRangeForPoster(ex)}</span>
-                  </li>
-                `).join("")}
-              </ul>
-              ${day7.cardios.length ? `<div class="poster-cardio-tag">🏃 ${day7.cardios.map(c => escapeHtml(c.text)).join(" • ")}</div>` : ""}
-            ` : ""}
-          </div>
-        ` : ""}
-
-        <div class="poster-footer-grid">
-          <div>
-            <div class="poster-foot-head">TIPS PENTING:</div>
-            <ul class="poster-foot-list">
-              <li>✓ Konsisten sesuai jadwal</li>
-              <li>✓ Jaga pola makan & protein</li>
-              <li>✓ Minum air putih cukup</li>
-              <li>✓ Tidur minimal 7–8 jam</li>
-            </ul>
-          </div>
-          <div class="poster-quote">DISCIPLINE<br><span>BUILDS</span><br>FREEDOM</div>
-          <div style="text-align:right;">
-            <div class="poster-foot-head">GOALS:</div>
-            <ul class="poster-foot-list">
-              ${goalVal ? `<li>✓ Fokus: ${escapeHtml(goalVal)}</li>` : ""}
-              <li>✓ Massa Otot & Body Ideal</li>
-              <li>✓ Sehat, Bertenaga, Percaya Diri</li>
-            </ul>
-          </div>
+            `;
+          }).join("")}
         </div>
       `;
 
@@ -3119,232 +2948,120 @@
 
     function buildWorkoutPosterCanvas() {
       const W = 1080;
-      const H = 2160;
+      const H = 1920;
       const canvas = document.createElement("canvas");
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext("2d");
 
-      const a = appState.theme?.accentRgb || { r: 239, g: 68, b: 68 };
-      const accentHex = rgbToHex(a.r, a.g, a.b);
+      const pal = getActivePosterPalette();
 
-      const bgGrad = ctx.createRadialGradient(W / 2, 120, 60, W / 2, H / 2, H * 0.85);
-      bgGrad.addColorStop(0, "#24242b");
-      bgGrad.addColorStop(0.55, "#111115");
-      bgGrad.addColorStop(1, "#09090b");
-      ctx.fillStyle = bgGrad;
+      ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Top corner taglines
-      ctx.fillStyle = "#d1d5db";
-      ctx.font = "900 19px sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("TRAIN HARDER", 38, 72);
-      ctx.fillText("GROW STRONGER", 38, 96);
+      const pad = 20;
+      const gap = 14;
+      const cols = 4;
+      const rows = 2;
+      const cardW = (W - pad * 2 - gap * (cols - 1)) / cols;
+      const cardH = (H - pad * 2 - gap * (rows - 1)) / rows;
 
-      ctx.textAlign = "right";
-      ctx.fillText("NO EXCUSES", W - 38, 72);
-      ctx.fillText("JUST PROGRESS", W - 38, 96);
+      appState.program.slice(0, 7).forEach((d, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = pad + col * (cardW + gap);
+        const y = pad + row * (cardH + gap);
 
-      // Main Title
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "italic 900 66px sans-serif";
-      ctx.fillText("WEEKLY", W / 2, 126);
-      ctx.fillText("WORKOUT PLAN", W / 2, 194);
-
-      // Sub banner
-      ctx.fillStyle = accentHex;
-      ctx.fillRect(W / 2 - 260, 224, 72, 6);
-      ctx.fillRect(W / 2 + 188, 224, 72, 6);
-      ctx.fillStyle = "#e5e7eb";
-      ctx.font = "900 24px sans-serif";
-      ctx.fillText("7 DAYS PROGRAM", W / 2, 236);
-
-      // 3x2 Grid for Day 1 - Day 6
-      const days1to6 = appState.program.filter(d => d.day >= 1 && d.day <= 6);
-      const marginX = 32;
-      const gap = 18;
-      const colW = (W - marginX * 2 - gap * 2) / 3;
-      const rowH = 665;
-      const startY = 275;
-
-      days1to6.forEach((d, idx) => {
-        const col = idx % 3;
-        const row = Math.floor(idx / 3);
-        const x = marginX + col * (colW + gap);
-        const y = startY + row * (rowH + gap);
-
-        drawRoundRect(ctx, x, y, colW, rowH, 20);
-        ctx.fillStyle = "rgba(22, 22, 28, 0.94)";
+        drawRoundRect(ctx, x, y, cardW, cardH, 14);
+        ctx.fillStyle = pal.card;
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = "#34343f";
+        ctx.strokeStyle = pal.border;
         ctx.stroke();
 
-        let cy = y + 40;
-        ctx.textAlign = "center";
-        ctx.fillStyle = accentHex;
-        ctx.font = "900 28px sans-serif";
-        ctx.fillText(`DAY ${d.day}`, x + colW / 2, cy);
+        let cy = y + 28;
+        ctx.textAlign = "left";
+        ctx.fillStyle = pal.accent;
+        ctx.font = "900 21px sans-serif";
+        ctx.fillText(`DAY ${d.day}`, x + 12, cy);
 
-        cy += 28;
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "900 20px sans-serif";
-        const headingLines = wrapCanvasLines(ctx, cleanDayHeadingForPoster(d).toUpperCase(), colW - 24).slice(0, 2);
-        headingLines.forEach(line => {
-          ctx.fillText(line, x + colW / 2, cy);
-          cy += 23;
-        });
+        const heading = cleanDayHeadingForPoster(d);
+        if (heading) {
+          cy += 21;
+          ctx.fillStyle = pal.text;
+          ctx.font = "800 17px sans-serif";
+          wrapCanvasLines(ctx, heading, cardW - 24).slice(0, 2).forEach(line => {
+            ctx.fillText(line, x + 12, cy);
+            cy += 19;
+          });
+        }
 
         const sub = (d.subtitle || "").trim();
         if (sub) {
-          ctx.fillStyle = "#9ca3af";
-          ctx.font = "600 16px sans-serif";
-          wrapCanvasLines(ctx, `(${sub})`, colW - 24).slice(0, 2).forEach(line => {
-            ctx.fillText(line, x + colW / 2, cy);
-            cy += 20;
+          ctx.fillStyle = pal.text;
+          ctx.globalAlpha = 0.72;
+          ctx.font = "600 14px sans-serif";
+          wrapCanvasLines(ctx, sub, cardW - 24).slice(0, 2).forEach(line => {
+            ctx.fillText(line, x + 12, cy);
+            cy += 17;
           });
+          ctx.globalAlpha = 1;
         }
 
-        cy += 10;
-        const hasItems = (d.exercises && d.exercises.length > 0) || (d.cardios && d.cardios.length > 0);
-        if (!hasItems) {
-          ctx.fillStyle = "#d1d5db";
-          ctx.font = "700 19px sans-serif";
-          const restLines = wrapCanvasLines(ctx, sub || "Istirahat aktif & pemulihan otot maksimal.", colW - 36);
-          let ry = y + rowH / 2 + 10;
-          restLines.forEach(line => {
-            ctx.fillText(line, x + colW / 2, ry);
-            ry += 26;
-          });
-          return;
-        }
+        cy += 8;
+        ctx.fillStyle = pal.text;
+        ctx.font = "700 14px sans-serif";
 
-        ctx.textAlign = "left";
         d.exercises.forEach((ex, exIdx) => {
-          if (cy > y + rowH - 85) return;
-          drawRoundRect(ctx, x + 14, cy - 15, 22, 22, 5);
-          ctx.fillStyle = accentHex;
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 14px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(String(exIdx + 1), x + 25, cy + 1);
-
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#f3f4f6";
-          ctx.font = "700 16px sans-serif";
-          const exText = `${ex.name} – ${formatRepsRangeForPoster(ex)}`;
-          const lines = wrapCanvasLines(ctx, exText, colW - 56).slice(0, 2);
-          lines.forEach((ln, li) => {
-            ctx.fillText(ln, x + 44, cy + li * 20);
+          if (cy > y + cardH - 22) return;
+          const lineText = `${exIdx + 1}. ${ex.name} (${formatRepsRangeForPoster(ex)})`;
+          const wrapped = wrapCanvasLines(ctx, lineText, cardW - 24).slice(0, 2);
+          wrapped.forEach(wl => {
+            if (cy > y + cardH - 22) return;
+            ctx.fillText(wl, x + 12, cy);
+            cy += 18;
           });
-          cy += lines.length * 20 + 10;
         });
 
-        if (d.cardios && d.cardios.length > 0) {
-          const cardioY = y + rowH - 64;
-          ctx.strokeStyle = "#374151";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(x + 16, cardioY - 14);
-          ctx.lineTo(x + colW - 16, cardioY - 14);
-          ctx.stroke();
-
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#e5e7eb";
-          ctx.font = "800 16px sans-serif";
-          const cLines = wrapCanvasLines(ctx, d.cardios.map(c => c.text).join(" • "), colW - 28).slice(0, 2);
-          cLines.forEach((cl, ci) => {
-            ctx.fillText(cl, x + colW / 2, cardioY + 8 + ci * 20);
+        if (d.cardios && d.cardios.length && cy < y + cardH - 22) {
+          cy += 4;
+          ctx.globalAlpha = 0.85;
+          ctx.font = "700 13px sans-serif";
+          wrapCanvasLines(ctx, d.cardios.map(c => c.text).join(" • "), cardW - 24).slice(0, 2).forEach(cl => {
+            if (cy > y + cardH - 14) return;
+            ctx.fillText(cl, x + 12, cy);
+            cy += 16;
           });
+          ctx.globalAlpha = 1;
         }
       });
 
-      // Day 7 Wide Box
-      const d7Y = startY + (rowH + gap) * 2;
-      const d7H = 220;
-      const day7 = appState.program.find(d => d.day === 7);
-      drawRoundRect(ctx, marginX, d7Y, W - marginX * 2, d7H, 20);
-      ctx.fillStyle = "rgba(22, 22, 28, 0.94)";
+      // 8th slot in 4x2 grid shows clean summary note or stays matched to theme
+      const slot8X = pad + 3 * (cardW + gap);
+      const slot8Y = pad + 1 * (cardH + gap);
+      drawRoundRect(ctx, slot8X, slot8Y, cardW, cardH, 14);
+      ctx.fillStyle = pal.card;
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = "#34343f";
+      ctx.strokeStyle = pal.border;
       ctx.stroke();
 
-      if (day7) {
-        const d7Head = cleanDayHeadingForPoster(day7).toUpperCase();
-        const d7Sub = (day7.subtitle || "").trim();
-        ctx.textAlign = "left";
-        ctx.fillStyle = accentHex;
-        ctx.font = "900 28px sans-serif";
-        ctx.fillText("DAY 7", marginX + 26, d7Y + 46);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "900 21px sans-serif";
-        ctx.fillText(d7Head, marginX + 26, d7Y + 76);
-
-        if (d7Sub) {
-          ctx.fillStyle = "#9ca3af";
-          ctx.font = "600 17px sans-serif";
-          ctx.fillText(`(${d7Sub})`, marginX + 26, d7Y + 102);
-        }
-
-        const d7Items = (day7.exercises || []).map((ex, i) => `${i + 1}. ${ex.name} (${formatRepsRangeForPoster(ex)})`);
-        const rightText = d7Items.length
-          ? d7Items.join("   •   ")
-          : (d7Sub || "Waktunya otot istirahat total dan tubuh menyerap nutrisi.");
-        ctx.fillStyle = "#e5e7eb";
-        ctx.font = "700 19px sans-serif";
-        wrapCanvasLines(ctx, rightText, W - marginX * 2 - 360).slice(0, 4).forEach((ln, li) => {
-          ctx.fillText(ln, marginX + 330, d7Y + 60 + li * 28);
-        });
-      }
-
-      // Bottom Footer
-      const footY = d7Y + d7H + 46;
+      const pName = (appState.profile?.name || "").trim();
+      const pGoal = (appState.profile?.goal || "").trim();
       ctx.textAlign = "left";
-      ctx.fillStyle = accentHex;
-      ctx.font = "900 22px sans-serif";
-      ctx.fillText("TIPS PENTING:", marginX, footY);
-
-      ctx.fillStyle = "#e5e7eb";
-      ctx.font = "700 17px sans-serif";
-      [
-        "✓ Konsisten sesuai jadwal",
-        "✓ Jaga pola makan & protein",
-        "✓ Minum air putih yang cukup",
-        "✓ Tidur minimal 7–8 jam"
-      ].forEach((tip, ti) => {
-        ctx.fillText(tip, marginX, footY + 32 + ti * 26);
-      });
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "italic 900 32px sans-serif";
-      ctx.fillText("DISCIPLINE", W / 2, footY + 26);
-      ctx.fillStyle = accentHex;
-      ctx.fillText("BUILDS", W / 2, footY + 62);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText("FREEDOM", W / 2, footY + 98);
-
-      ctx.textAlign = "right";
-      ctx.fillStyle = accentHex;
-      ctx.font = "900 22px sans-serif";
-      ctx.fillText("GOALS:", W - marginX, footY);
-
-      const goalVal = (appState.profile?.goal || "").trim();
-      const goalsList = [
-        ...(goalVal ? [`✓ Fokus: ${goalVal}`] : []),
-        "✓ Massa Otot & Body Ideal",
-        "✓ Sehat, Bertenaga, Percaya Diri"
-      ];
-      ctx.fillStyle = "#e5e7eb";
-      ctx.font = "700 17px sans-serif";
-      goalsList.forEach((g, gi) => {
-        ctx.fillText(g, W - marginX, footY + 32 + gi * 26);
-      });
+      ctx.fillStyle = pal.accent;
+      ctx.font = "900 19px sans-serif";
+      ctx.fillText("7 DAYS", slot8X + 12, slot8Y + 32);
+      ctx.fillStyle = pal.text;
+      ctx.font = "700 15px sans-serif";
+      let sy = slot8Y + 62;
+      if (pName) {
+        ctx.fillText(pName, slot8X + 12, sy);
+        sy += 22;
+      }
+      if (pGoal) {
+        ctx.fillText(pGoal, slot8X + 12, sy);
+      }
 
       return canvas;
     }
@@ -3356,7 +3073,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "weekly-workout-plan-7days.jpg";
+        a.download = "jadwal-7-hari.jpg";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -3364,36 +3081,17 @@
       }, "image/jpeg", 0.94);
     };
 
-    function buildWorkoutTextSummary() {
-      const lines = ["*WEEKLY WORKOUT PLAN — 7 DAYS PROGRAM*"];
-      appState.program.forEach(d => {
-        lines.push(`\n*DAY ${d.day} — ${cleanDayHeadingForPoster(d)}*`);
-        if (d.exercises && d.exercises.length) {
-          d.exercises.forEach((ex, i) => {
-            lines.push(`${i + 1}. ${ex.name} (${formatRepsRangeForPoster(ex)})`);
-          });
-        } else {
-          lines.push(`• ${d.subtitle || "Rest / Istirahat"}`);
-        }
-        if (d.cardios && d.cardios.length) {
-          lines.push(`🏃 ${d.cardios.map(c => c.text).join(", ")}`);
-        }
-      });
-      return lines.join("\n");
-    }
-
-    window.shareWorkoutPosterToWA = function () {
+    window.shareWorkoutPoster = function () {
       const canvas = buildWorkoutPosterCanvas();
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const file = new File([blob], "weekly-workout-plan-7days.jpg", { type: "image/jpeg" });
+        const file = new File([blob], "jadwal-7-hari.jpg", { type: "image/jpeg" });
 
         if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
           try {
             await navigator.share({
               files: [file],
-              title: "Weekly Workout Plan (7 Days)",
-              text: "Jadwal Latihan 7 Hari"
+              title: "Jadwal 7 Hari"
             });
             return;
           } catch (e) {
@@ -3401,18 +3099,14 @@
           }
         }
 
-        // Fallback: download JPG & buka WhatsApp teks jadwal
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "weekly-workout-plan-7days.jpg";
+        a.download = "jadwal-7-hari.jpg";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1200);
-
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(buildWorkoutTextSummary())}`;
-        window.open(waUrl, "_blank");
       }, "image/jpeg", 0.94);
     };
 
