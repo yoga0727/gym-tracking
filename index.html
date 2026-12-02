@@ -309,8 +309,9 @@
     }
 
     .plan-poster-btn {
+      width: 40px;
       height: 40px;
-      padding: 0 11px;
+      padding: 0;
       background: var(--card-elevated);
       border: 1px solid var(--border);
       color: var(--text);
@@ -318,8 +319,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 0.8rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -1780,9 +1780,8 @@
       </div>
 
       <div class="header-right-group">
-        <button type="button" class="plan-poster-btn" onclick="openWorkoutPosterModal()" title="Lihat & Share Jadwal 7 Hari">
+        <button type="button" class="plan-poster-btn" onclick="openWorkoutPosterModal()" title="Menu Latihan 7 Hari" aria-label="Menu Latihan 7 Hari">
           <span>📋</span>
-          <span>7D</span>
         </button>
 
         <button type="button" class="avatar-chip" id="headerAvatarChip" onclick="openProfileModal()" title="Buka Profil">
