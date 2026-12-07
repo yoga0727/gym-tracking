@@ -4705,7 +4705,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       const dock = document.getElementById("timerDock");
       dock.classList.remove("running");
       dock.classList.add("finished");
-      document.getElementById("timerStatus").textContent = "🔥 WAKTU HABIS! (Tap Reset/Ulang)";
+      document.getElementById("timerStatus").textContent = "🔥 WAKTU HABIS! (Tap di mana aja untuk Reset)";
       document.getElementById("timerStartBtn").textContent = "Ulang";
 
       sendFinishedSystemNotification();
@@ -4733,6 +4733,14 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
         }, 4500);
       }
     }
+
+    document.addEventListener("click", (e) => {
+      const dock = document.getElementById("timerDock");
+      if (!dock || !dock.classList.contains("finished")) return;
+      // Ignore if tapping preset chips or Ulang button directly so they still do their specific action, otherwise reset anywhere
+      if (e.target.closest(".preset-chip") || e.target.id === "timerStartBtn") return;
+      resetTimer();
+    }, true);
 
     initMainSwipeNavigation();
     syncLoginGateVisibility();
