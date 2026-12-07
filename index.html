@@ -4705,7 +4705,7 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       const dock = document.getElementById("timerDock");
       dock.classList.remove("running");
       dock.classList.add("finished");
-      document.getElementById("timerStatus").textContent = "🔥 WAKTU HABIS! (Tap di mana aja untuk Reset)";
+      document.getElementById("timerStatus").textContent = "🔥 WAKTU HABIS! (Tap / Geser untuk Reset)";
       document.getElementById("timerStartBtn").textContent = "Ulang";
 
       sendFinishedSystemNotification();
@@ -4734,13 +4734,66 @@ Atau jika banyak hari, gunakan array "days": [ { "day": 1, ... } ]. Isi jadwalny
       }
     }
 
-    document.addEventListener("click", (e) => {
+    let finishedResetLock = false;
+    let finishedSwallowNextClick = false;
+    let finishedSwallowExpireAt = 0;
+
+    function isTimerFinishedState() {
       const dock = document.getElementById("timerDock");
-      if (!dock || !dock.classList.contains("finished")) return;
-      // Ignore if tapping preset chips or Ulang button directly so they still do their specific action, otherwise reset anywhere
-      if (e.target.closest(".preset-chip") || e.target.id === "timerStartBtn") return;
-      resetTimer();
-    }, true);
+      return Boolean(dock && dock.classList.contains("finished"));
+    }
+
+    function forceResetFromFinished(e) {
+      if (!isTimerFinishedState()) return false;
+      if (e && e.target && e.target.closest(".preset-chip")) return false;
+
+      if (!finishedResetLock) {
+        finishedResetLock = true;
+        finishedSwallowNextClick = true;
+        finishedSwallowExpireAt = Date.now() + 800;
+
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+
+        resetTimer();
+
+        setTimeout(() => {
+          finishedResetLock = false;
+        }, 250);
+      }
+
+      if (e) {
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+      }
+      return true;
+    }
+
+    function onFinishedInterceptEvent(e) {
+      if (isTimerFinishedState()) {
+        forceResetFromFinished(e);
+        return;
+      }
+
+      if (finishedSwallowNextClick && e && e.type === "click") {
+        finishedSwallowNextClick = false;
+        if (Date.now() <= finishedSwallowExpireAt) {
+          if (e.cancelable) e.preventDefault();
+          e.stopPropagation();
+          if (typeof e.stopImmediatePropagation === "function") {
+            e.stopImmediatePropagation();
+          }
+        }
+      }
+    }
+
+    ["pointerdown", "touchstart", "mousedown", "click"].forEach((evtName) => {
+      document.addEventListener(evtName, onFinishedInterceptEvent, { capture: true });
+    });
 
     initMainSwipeNavigation();
     syncLoginGateVisibility();
